@@ -8,26 +8,26 @@ sidebar_label: "Enable Customer Access to Security Information (Beta)"
 The Security Center is Beta. The features and functionality described on this page are subject to change.
 :::
 
-The Security Center allows you to provide security information to customers through Enterprise Portal (Classic) or Enterprise Portal (New). The configuration steps and customer experience differ between the two portals.
+The Security Center allows you to provide security information to customers through the Classic Enterprise Portal or the new Enterprise Portal. The configuration steps and customer experience differ between the two portals.
 
 Security Center access is disabled by default. You can enable access for individual customers or for all current and future customers. The app-level setting applies to both portal versions and overrides individual customer settings. Individual settings remain saved and take effect when you disable the app-level setting.
 
-## Enterprise Portal (Classic)
+## Classic Enterprise Portal {#enterprise-portal-classic}
 
-The **Security Center** tab in Enterprise Portal (Classic) displays security information for each available release version. Customers can:
+The **Security Center** tab in the Classic Enterprise Portal displays security information for each available release version. Customers can:
 
 * View a CVE report with the complete list of known vulnerabilities and their severity levels
 * View details about the vulnerabilities identified for each image
 * Understand how many CVEs are fixed by upgrading to newer versions
 * Download the Software Bill of Materials (SBOM) in SPDX format for compliance and security audits
 
-The following shows an example of the Security Center dashboard in Enterprise Portal (Classic):
+The following shows an example of the Security Center dashboard in the Classic Enterprise Portal:
 
-![Enterprise Portal (Classic) Security Center dashboard](/images/ep-security-center-dashboard.png)
+![Classic Enterprise Portal Security Center dashboard](/images/ep-security-center-dashboard.png)
 
 [View a larger version of this image](/images/ep-security-center-dashboard.png)
 
-### Enable the Security Center in Enterprise Portal (Classic)
+### Enable the Security Center in the Classic Enterprise Portal {#enable-the-security-center-in-enterprise-portal-classic}
 
 The **Security Center** tab is not enabled by default. If the Security Center feature flag is enabled for your team, you can enable the tab for one customer or all customers.
 
@@ -36,16 +36,16 @@ To enable the **Security Center** tab for one customer:
 1. In the Vendor Portal, go to **Customers > [Customer] > Enterprise Portal access**.
 1. Enable **Enable Security Center for this customer**.
 
-To enable Security Center for all customers across Enterprise Portal (Classic) and Enterprise Portal (New):
+To enable Security Center for all customers across the Classic Enterprise Portal and the new Enterprise Portal:
 
 1. In the Vendor Portal, go to **Enterprise Portal > Portal Settings**.
 1. Under **Optional Features**, enable **Enable Security Center**.
 
 This setting is the same app-level setting as **Enable Security Center for all customers** under **Enterprise Portal > Content > Portal Features**.
 
-## Enterprise Portal (New) (Beta) {#enterprise-portal-new}
+## New Enterprise Portal (Beta) {#enterprise-portal-new}
 
-In Enterprise Portal (New), you add a Security page to your content repository. The page can include a release selector, CVE report, and SBOM report. For more information, see [Security components](/vendor/enterprise-portal-v2-mdx-components#security-components) in _MDX component reference_.
+In the new Enterprise Portal, you add a Security page to your content repository. The page can include a release selector, CVE report, and SBOM report. For more information, see [Security components](/vendor/enterprise-portal-v2-mdx-components#security-components) in _MDX component reference_.
 
 Customers can select a release and review CVEs by severity, affected component, and container image. The CVE report identifies the earliest vendor release that resolves each CVE. Customers can also compare the selected release with the latest release, follow links to upgrade affected instances, and download an SBOM. When enabled in the Portal Features settings, customers can also download the raw Grype scan JSON for a release.
 
@@ -53,7 +53,7 @@ Security reports, including raw scan downloads, are available for Helm and Embed
 
 ### Configure Security Center display settings
 
-To configure how Security Center reports display in Enterprise Portal (New):
+To configure how Security Center reports display in the new Enterprise Portal:
 
 1. In the Vendor Portal, go to **Enterprise Portal > Content**.
 1. Under **Portal Features**, configure **Display only fixable CVEs in Security Center report**:
