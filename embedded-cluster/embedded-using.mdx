@@ -149,6 +149,8 @@ spec:
 
 A helper like `postgresql.v1.image` is only evaluated in the context of the `postgresql` chart where it is defined, so it resolves correctly even though other charts in the release do not define that helper.
 
+License fields work the same way. Only the chart that includes the Replicated SDK as a direct subchart gets the `global.replicated` values. If your spec reads `.Values.global.replicated.licenseFields`, put those collectors and analyzers inside a `.Chart.Name` block for that chart. When another chart renders a license field read, the spec fails to render, and the installation stops at application preflight checks with a failure that users can't bypass.
+
 ### Conditional checks with chart values {#conditional-preflights}
 
 You can use chart values to conditionally include or exclude preflight checks. For example, if your chart has an optional component that can be enabled or disabled through values, you can gate the related preflight checks on that value:

@@ -25,6 +25,11 @@ global:
 
 You can access the values in the `global.replicated.licenseFields` field from your Helm templates to check customer entitlements before installation.
 
+Which charts get these values depends on the installation method:
+
+* **Helm CLI:** the Replicated registry adds the values to every chart that customers pull from it.
+* **KOTS and Embedded Cluster:** only the chart that includes the Replicated SDK gets the values. Other charts in the release don't. With Embedded Cluster v3, the SDK must be a direct subchart of that chart, and `licenseFields` entries don't include the `signature` field.
+
 :::note
 These values are a snapshot taken when the chart was last pulled, and Helm templates are rendered during `helm install` and `helm upgrade`, so checks written this way are evaluated at deployment time. A license change reaches the instance the next time the customer pulls the chart and upgrades. To enforce an entitlement that must take effect without a new deployment, query the license at runtime instead. See [Query Entitlements with the Replicated SDK API](licenses-reference-sdk).
 :::

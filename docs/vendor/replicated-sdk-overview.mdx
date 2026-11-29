@@ -34,7 +34,7 @@ When serving requests, if the upstream APIs become unavailable, the SDK serves f
 ## Replicated SDK Helm values
 
 :::note
-The Replicated SDK `replicated` values are different from the `global.replicated` values that are injected by the Replicated registry as part of Helm CLI installations. The `global.replicated` values are injected regardless of if the Replicated SDK is distributed alongside the application as dependency. For more information about the `global.replicated` values, see [Helm global.replicated Values Schema](/vendor/helm-install-values-schema).
+The Replicated SDK `replicated` values are different from the `global.replicated` values. In Helm CLI installations, the Replicated registry injects the `global.replicated` values into every chart, whether or not it includes the Replicated SDK. KOTS and Embedded Cluster inject them only into the chart that includes the SDK. For more information about the `global.replicated` values, see [Helm global.replicated Values Schema](/vendor/helm-install-values-schema).
 :::
 
 <SdkValues/>
