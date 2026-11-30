@@ -16,21 +16,17 @@ The fields that Replicated may possess as identifiable to a physical person may 
 
 Note: This does not imply that all these fields are collected for each person. It also does not mean all these data points are used with each declared provider.
 
-## Replicated infrastructure and subprocessor providers
-
-Replicated might use the entities in the following sections to deliver our products and services.
-
-### Infrastructure and hosting
+## Infrastructure and hosting {#replicated-infrastructure-providers}
 
 | Entity Name | Purpose | Country where Infrastructure Resides | Notes |
 |-------------|---------|--------------------------------------|-------|
 | Amazon Web Services | Various IaaS | United States | Vendor Portal, registry, API, and supporting infrastructure services. |
 | Latitude.sh | Various IaaS | United States | Vendor Portal, registry, API, and supporting infrastructure services. |
-| Hetzner | Dedicated servers | Finland, United States | Dedicated servers used by Compatibility Matrix and SecureBuild. |
+| Hetzner | Dedicated servers | Finland, United States | Dedicated servers used by Compatibility Matrix (CMX) and SecureBuild. |
 | Cloudflare | Network security, DDoS mitigation, DNS | United States | |
 | Datadog | Performance monitoring | United States | |
 
-### Data and analytics
+## Data and analytics
 
 | Entity Name | Purpose | Country where Infrastructure Resides | Notes |
 |-------------|---------|--------------------------------------|-------|
@@ -40,7 +36,7 @@ Replicated might use the entities in the following sections to deliver our produ
 | Hex | Data transformation or migration | United States | |
 | Omni Analytics | Product usage metrics | United States | |
 
-### AI and LLM services
+## AI and LLM services
 
 | Entity Name | Purpose | Country where Infrastructure Resides | Notes |
 |-------------|---------|--------------------------------------|-------|
@@ -48,7 +44,7 @@ Replicated might use the entities in the following sections to deliver our produ
 | FireworksAI | Platform level services and LLMs | United States | |
 | Groq | Platform level services and LLMs | United States | Powers the Ask AI assistant in the Enterprise Portal. Receives end-customer questions and the portal content that the asking customer is entitled to see, including any customer name, email address, ID, or channel name that template variables render into that content. |
 
-### Communication and customer support
+## Communication and customer support
 
 | Entity Name | Purpose | Country where Infrastructure Resides | Notes |
 |-------------|---------|--------------------------------------|-------|
@@ -56,7 +52,7 @@ Replicated might use the entities in the following sections to deliver our produ
 | GitHub | Customer support | United States | Replicated's customers may engage with our customer support team using GitHub issues in a private repo. |
 | Slack | Customer and internal communication | United States | |
 
-### Business operations
+## Business operations
 
 | Entity Name | Purpose | Country where Infrastructure Resides | Notes |
 |-------------|---------|--------------------------------------|-------|
