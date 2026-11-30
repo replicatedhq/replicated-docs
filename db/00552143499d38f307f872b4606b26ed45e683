@@ -1,0 +1,25 @@
+docs/vendor/preflight-host-preflights.md
+  s_772f38bebbeaaa::t_dffc66ecb09334 5-6,186
+embedded-cluster/embedded-overview.mdx
+  s_772f38bebbeaaa::t_ba24b4cf73208c 135,195,204
+  s_772f38bebbeaaa::t_bef8723aee0ed2 133-134,137-152,154-173,177,184-186,189-193,196-203,205-209
+  s_772f38bebbeaaa::t_f8124114fc0ba0 174-176,178-183,187-188
+  s_772f38bebbeaaa::t_5bc09aa146f66a 153
+  s_772f38bebbeaaa::t_8264c7394af587 136,194
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "db00552143499d38f307f872b4606b26ed45e683",
+  "prompts": {},
+  "sessions": {
+    "s_772f38bebbeaaa": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1efbe-774d-7e71-aa90-26ec610df7f6",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": null
+    }
+  }
+}
