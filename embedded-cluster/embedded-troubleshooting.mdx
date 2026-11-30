@@ -5,6 +5,8 @@ import TroubleshootDns from "../docs/partials/embedded-cluster/_troubleshoot-dns
 import TroubleshootKubeletCertCause from "../docs/partials/embedded-cluster/_troubleshoot-kubelet-cert-cause.mdx"
 import TroubleshootKubeletCertClock from "../docs/partials/embedded-cluster/_troubleshoot-kubelet-cert-clock.mdx"
 import TroubleshootKubeletCertController from "../docs/partials/embedded-cluster/_troubleshoot-kubelet-cert-controller.mdx"
+import TroubleshootKubeletCertBackupDir from "../docs/partials/embedded-cluster/_troubleshoot-kubelet-cert-backup-dir.mdx"
+import TroubleshootKubeletCertRemove from "../docs/partials/embedded-cluster/_troubleshoot-kubelet-cert-remove.mdx"
 import TroubleshootKubeletCertVerify from "../docs/partials/embedded-cluster/_troubleshoot-kubelet-cert-verify.mdx"
 import TroubleshootKubeletCertCleanup from "../docs/partials/embedded-cluster/_troubleshoot-kubelet-cert-cleanup.mdx"
 import TroubleshootHttpsInspection from "../docs/partials/embedded-cluster/_troubleshoot-https-inspection.mdx"
@@ -356,13 +358,7 @@ In the following procedure, `DATA_DIR` is the Embedded Cluster data directory. T
         sudo systemctl stop k0sworker
         ```
 
-    1. Create a new backup directory:
-
-        ```bash
-        sudo mktemp -d /root/kubelet-backup-XXXXXX
-        ```
-
-        The command prints the path of the new directory, such as `/root/kubelet-backup-a1B2c3`. In the following steps, `BACKUP_DIR` is that path. Each run creates a separate directory, so if you repeat this procedure, the backup of the original files is kept.
+    1. <TroubleshootKubeletCertBackupDir/>
 
     1. Back up the kubelet configuration and certificates to the backup directory:
 
@@ -370,14 +366,7 @@ In the following procedure, `DATA_DIR` is the Embedded Cluster data directory. T
         sudo cp -a DATA_DIR/k0s/kubelet.conf DATA_DIR/k0s/kubelet/pki BACKUP_DIR/
         ```
 
-    1. Remove the kubelet configuration and the expired client certificates:
-
-        ```bash
-        sudo rm DATA_DIR/k0s/kubelet.conf
-        sudo sh -c 'rm DATA_DIR/k0s/kubelet/pki/kubelet-client-*'
-        ```
-
-        If either command reports `No such file or directory`, check that `DATA_DIR` is correct before you continue.
+    1. <TroubleshootKubeletCertRemove/>
 
     1. Start the k0s service:
 

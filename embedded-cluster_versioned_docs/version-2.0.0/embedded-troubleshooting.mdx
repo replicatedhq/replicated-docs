@@ -5,6 +5,8 @@ import TroubleshootDns from "../../docs/partials/embedded-cluster/_troubleshoot-
 import TroubleshootKubeletCertCause from "../../docs/partials/embedded-cluster/_troubleshoot-kubelet-cert-cause.mdx"
 import TroubleshootKubeletCertClock from "../../docs/partials/embedded-cluster/_troubleshoot-kubelet-cert-clock.mdx"
 import TroubleshootKubeletCertController from "../../docs/partials/embedded-cluster/_troubleshoot-kubelet-cert-controller.mdx"
+import TroubleshootKubeletCertBackupDir from "../../docs/partials/embedded-cluster/_troubleshoot-kubelet-cert-backup-dir.mdx"
+import TroubleshootKubeletCertRemove from "../../docs/partials/embedded-cluster/_troubleshoot-kubelet-cert-remove.mdx"
 import TroubleshootKubeletCertVerify from "../../docs/partials/embedded-cluster/_troubleshoot-kubelet-cert-verify.mdx"
 import TroubleshootKubeletCertCleanup from "../../docs/partials/embedded-cluster/_troubleshoot-kubelet-cert-cleanup.mdx"
 import TroubleshootHttpsInspection from "../../docs/partials/embedded-cluster/_troubleshoot-https-inspection.mdx"
@@ -325,6 +327,8 @@ Registry images and application data are not affected by these commands. The pur
 
 In the following procedure, `DATA_DIR` is the Embedded Cluster data directory. The default is `/var/lib/embedded-cluster`. If you installed with the `--data-dir` flag, `DATA_DIR` is that directory.
 
+If the cluster was first installed with an Embedded Cluster version earlier than 1.15.0, the k0s data directory is `/var/lib/k0s` instead of `DATA_DIR/k0s`. To check, run `systemctl cat k0scontroller` on a controller node or `systemctl cat k0sworker` on a worker node. If the output doesn't include a `--data-dir` flag, replace `DATA_DIR/k0s` with `/var/lib/k0s` in the following commands.
+
 1. <TroubleshootKubeletCertClock/>
 
 1. <TroubleshootKubeletCertController/>
@@ -343,13 +347,7 @@ In the following procedure, `DATA_DIR` is the Embedded Cluster data directory. T
         sudo systemctl stop k0sworker
         ```
 
-    1. Create a new backup directory:
-
-        ```bash
-        sudo mktemp -d /root/kubelet-backup-XXXXXX
-        ```
-
-        The command prints the path of the new directory, such as `/root/kubelet-backup-a1B2c3`. In the following steps, `BACKUP_DIR` is that path. Each run creates a separate directory, so if you repeat this procedure, the backup of the original files is kept.
+    1. <TroubleshootKubeletCertBackupDir/>
 
     1. Back up the kubelet configuration, the certificates, and the saved join token to the backup directory:
 
@@ -366,14 +364,7 @@ In the following procedure, `DATA_DIR` is the Embedded Cluster data directory. T
 
         Paste the token, and then end the input (Ctrl+D in most terminals). To confirm the permissions, run `sudo stat -c '%U %a' /etc/k0s/join-token`. The output must be `root 600`.
 
-    1. Remove the kubelet configuration and the expired client certificates:
-
-        ```bash
-        sudo rm DATA_DIR/k0s/kubelet.conf
-        sudo sh -c 'rm DATA_DIR/k0s/kubelet/pki/kubelet-client-*'
-        ```
-
-        If either command reports `No such file or directory`, check that `DATA_DIR` is correct before you continue.
+    1. <TroubleshootKubeletCertRemove/>
 
     1. Start the k0s service:
 
