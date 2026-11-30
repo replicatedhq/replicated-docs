@@ -9,6 +9,12 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.11.30-1<span data-release-version="v2026.11.30-1" />
+
+Released on November 30, 2026
+
+### Bug Fixes {#bug-fixes-v2026-11-30-1}
+* You can now return to completed steps in Enterprise Portal content setup to create a repository from the template after continuing.
 ## v2026.11.25-2<span data-release-version="v2026.11.25-2" />
 
 Released on November 25, 2026
