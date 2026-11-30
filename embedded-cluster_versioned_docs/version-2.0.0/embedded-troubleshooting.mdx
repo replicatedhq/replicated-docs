@@ -370,7 +370,7 @@ In the following procedure, `DATA_DIR` is the Embedded Cluster data directory. T
 
         ```bash
         sudo rm DATA_DIR/k0s/kubelet.conf
-        sudo rm DATA_DIR/k0s/kubelet/pki/kubelet-client-*
+        sudo sh -c 'rm DATA_DIR/k0s/kubelet/pki/kubelet-client-*'
         ```
 
         If either command reports `No such file or directory`, check that `DATA_DIR` is correct before you continue.
