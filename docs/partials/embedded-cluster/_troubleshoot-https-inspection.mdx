@@ -9,7 +9,7 @@ Embedded Cluster enforces name constraints. Adding the proxy's CA to the trusted
 1. To confirm the cause, check the proxy's CA certificates for a name constraints extension. The extension can be on the root CA or on an intermediate CA, so check each CA certificate in the chain that the proxy presents. To see the chain, run `openssl s_client -proxy PROXY_HOST:PROXY_PORT -connect replicated.app:443 -showcerts </dev/null` on the host. The proxy usually doesn't send its root CA, so check that certificate separately. For each CA certificate, run:
 
     ```bash
-    openssl x509 -in CA_CERT.pem -noout -ext nameConstraints
+    openssl x509 -in CA_CERT.pem -noout -text | grep -A4 'Name Constraints'
     ```
 
     Where `CA_CERT.pem` is one of the CA certificates. The name constraints cause the error if the output lists permitted domains that do not include the Replicated domains, or excluded domains that include them.
