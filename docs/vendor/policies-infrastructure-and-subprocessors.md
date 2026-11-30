@@ -16,6 +16,8 @@ The fields that Replicated may possess as identifiable to a physical person may 
 
 Note: This does not imply that all these fields are collected for each person. It also does not mean all these data points are used with each declared provider.
 
+Replicated might use the entities in the following sections to deliver our products and services.
+
 ## Infrastructure and hosting {#replicated-infrastructure-providers}
 
 | Entity Name | Purpose | Country where Infrastructure Resides | Notes |
