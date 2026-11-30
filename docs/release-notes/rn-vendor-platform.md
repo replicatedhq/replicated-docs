@@ -14,7 +14,7 @@ This topic contains release notes for the Replicated Vendor Platform, which incl
 Released on November 30, 2026
 
 ### New Features {#new-features-v2026-11-30-3}
-* Once enabled, Enterprise Portal users can switch from EP v2 to an eligible Classic account without signing in again.
+* Once enabled, Enterprise Portal users can switch between the new Enterprise Portal and Classic Enterprise Portal without signing in again.
 ## v2026.11.30-1<span data-release-version="v2026.11.30-1" />
 
 Released on November 30, 2026
