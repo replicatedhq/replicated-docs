@@ -130,6 +130,83 @@ Embedded Cluster processes your HostPreflight as a template before it runs the c
 
 For more information about writing collectors and analyzers, see [Host Collectors](https://troubleshoot.sh/docs/collect/host-collectors/) and [Host Analyzers](https://troubleshoot.sh/docs/analyze/host-analyzers/) in the Troubleshoot documentation.
 
+### Choose when custom host checks run {#host-preflight-template-values}
+
+The `.IsInstall` and `.IsUpgrade` values require Embedded Cluster VERSION or later.
+
+Embedded Cluster renders Go templates in your HostPreflight resource before running checks. Use the following values to choose which checks run for an operation:
+
+| Value | Description |
+| --- | --- |
+| `.IsInstall` | `true` when checking the initial installation host. `false` for joins and upgrades. |
+| `.IsUpgrade` | `true` when checking an upgrade, including validation before converting an Embedded Cluster v2 installation to v3. |
+| `.IsJoin` | `true` when checking a joining controller or worker. |
+| `.IsStandalone` | `true` when checks run through `install run-preflights` or `node join run-preflights`. `false` during installation, join, or upgrade. |
+| `.IsAirgap` | `true` when the operation uses air gap assets. |
+| `.DataDir` | The configured Embedded Cluster data directory. |
+| `.K0sDataDir` | The Kubernetes data directory within the Embedded Cluster data directory. |
+
+Exactly one of `.IsInstall`, `.IsUpgrade`, and `.IsJoin` is `true`. `.IsStandalone` is independent of these values. For example, `install run-preflights` on an Embedded Cluster v2 host sets both `.IsUpgrade` and `.IsStandalone` to `true`.
+
+To skip a check during upgrades, add `exclude: '{{ .IsUpgrade }}'` to both its collector and its analyzer. To run a check only on the initial installation host, use `exclude: '{{ not .IsInstall }}'` instead. Keep the quotes so the spec is valid YAML before rendering.
+
+For example, this check requires an application port to be available during installation and joins. It skips upgrades, when the application might already use the port:
+
+```yaml
+apiVersion: troubleshoot.sh/v1beta2
+kind: HostPreflight
+metadata:
+  name: application-port
+spec:
+  collectors:
+    - tcpPortStatus:
+        collectorName: application-port
+        port: 8080
+        exclude: '{{ .IsUpgrade }}'
+  analyzers:
+    - tcpPortStatus:
+        collectorName: application-port
+        checkName: Application port availability
+        exclude: '{{ .IsUpgrade }}'
+        outcomes:
+          - fail:
+              when: "connection-refused"
+              message: Cannot connect to port 8080. Check the host firewall.
+          - fail:
+              when: "address-in-use"
+              message: Port 8080 is already in use. Free the port before continuing.
+          - fail:
+              when: "connection-timeout"
+              message: Connection to port 8080 timed out. Check the host firewall.
+          - fail:
+              when: "error"
+              message: Cannot check port 8080. Review the collector output.
+          - pass:
+              when: "connected"
+              message: Port 8080 is available.
+          - fail:
+              message: Cannot check port 8080. Review the collector output.
+```
+
+Standalone commands still report vendor check failures as failures. Setting `.IsStandalone` does not make a check advisory.
+
+### Move custom preflight checks from kURL {#migrate-kurl-preflights}
+
+Migrating checks that use `{{kurl .IsUpgrade}}` requires Embedded Cluster VERSION or later. See [Choose when custom host checks run](#host-preflight-template-values).
+
+Embedded Cluster v3 does not read custom checks from `spec.kurl.hostPreflights` in a kURL Installer. Move those checks into a single `troubleshoot.sh/v1beta2` HostPreflight resource, saved as a separate YAML file at the root of your application release. Checks inside a Helm chart, ConfigMap, Secret, or subdirectory do not replace this release resource.
+
+Review the checks before moving them:
+
+| kURL behavior | Change for Embedded Cluster v3 |
+| --- | --- |
+| Custom CPU, memory, disk, or other application host requirements | Copy the collectors and analyzers into the release's HostPreflight resource. Review paths and thresholds for the target environment. |
+| `exclude: '{{kurl .IsUpgrade}}'` | Replace it with `exclude: '{{ .IsUpgrade }}'` on both the collector and analyzer. This skips upgrades and still checks joining nodes. |
+| Checks for ports used by kURL or its add-ons | Remove checks that do not apply to Embedded Cluster. Keep checks for ports your application requires. |
+| `excludeBuiltinHostPreflights` | No equivalent. Embedded Cluster always runs its built-in host checks. Custom checks can add stricter requirements but cannot replace the defaults. |
+
+Application preflight checks migrate separately from host checks. Embedded Cluster v3 requires `troubleshoot.sh/v1beta3` application Preflight resources and uses Helm template syntax instead of Replicated template syntax. See [Application preflight specs must use v1beta3](embedded-v3-migrate#preflight-specs-must-use-v1beta3) for the supported locations, rendering changes, connectivity checks, and air gap image requirements.
+
 ### Limitations
 
 Embedded Cluster host preflight checks have the following limitations:
