@@ -68,7 +68,7 @@ To install the SDK as a subchart:
 
 ## Install the SDK alongside a Kubernetes manifest-based application {#manifest-app}
 
-For applications that use Kubernetes manifest files instead of Helm charts, the SDK Helm chart can be added to a release and then installed by KOTS alongside the application.
+For applications that use Kubernetes manifest files instead of Helm charts, the SDK Helm chart can be added to a release and then installed alongside the application. This method is supported for installations with KOTS in an existing cluster, kURL, and Embedded Cluster v2.
 
 <KotsVerReq/>
 
@@ -128,7 +128,7 @@ To add the SDK Helm chart to a release for a Kubernetes manifest-based applicati
 1. Save and promote the release to an internal-only channel used for testing, such as the default Unstable channel.
 
 1. Install the release using a Replicated installer. For more information, see:
-     * [Online Installation with Embedded Cluster](/embedded-cluster/v3/installing-embedded)
+     * [Online Installation with Embedded Cluster v2](/embedded-cluster/v2/installing-embedded)
      * [Online Installation in Existing Clusters with KOTS](/enterprise/installing-existing-cluster)
      * [Online Installation with kURL](/enterprise/installing-kurl)
 
