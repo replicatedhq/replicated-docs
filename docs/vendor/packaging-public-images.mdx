@@ -10,6 +10,8 @@ You can use the Replicated proxy registry to pull both public and private images
 
 :::note
 Before you can pull public images through the proxy registry, add each upstream registry that you pull from (for example, Docker Hub or `public.ecr.aws`) as an external registry in the Vendor Portal. The proxy registry rejects pulls from registries that you haven't added. See [Add and manage external registries](packaging-private-images).
+
+The Vendor Portal requires a username and password for every external registry. For a public registry that does not require a login, such as `registry.k8s.io`, select **Other** as the provider and enter any placeholder username and password.
 :::
 
 To pull public images through the Replicated proxy registry, use the following `docker` commands:
