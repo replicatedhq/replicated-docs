@@ -26,7 +26,7 @@ Replicated might use the entities in the following sections to deliver our produ
 |-------------|---------|--------------------------------------|-------|
 | Amazon Web Services | Various IaaS | United States | Vendor Portal, registry, API, and supporting infrastructure services. |
 | Latitude.sh | Various IaaS | United States | Vendor Portal, registry, API, and supporting infrastructure services. |
-| Hetzner | Dedicated servers | Finland | Dedicated servers used by Compatibility Matrix and SecureBuild. |
+| Hetzner | Dedicated servers | Finland, United States | Dedicated servers used by Compatibility Matrix and SecureBuild. |
 | Cloudflare | Network security, DDoS mitigation, DNS | United States | |
 | Datadog | Performance monitoring | United States | |
 
