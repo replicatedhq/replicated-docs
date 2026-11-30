@@ -1,12 +1,12 @@
 # Check entitlements in Helm charts before deployment
 
-This topic describes how to check license entitlements before a Helm chart is installed or upgraded. The information in this topic applies to Helm charts installed with Replicated KOTS or Helm.
+This topic describes how to check license entitlements before a Helm chart is installed or upgraded. The information in this topic applies to Helm charts installed with Replicated KOTS, Embedded Cluster, or Helm.
 
 The Replicated SDK API can be used to check entitlements at runtime. For more information, see [Query Entitlements with the Replicated SDK API](licenses-reference-sdk).
 
 ## Overview
 
-The Replicated registry automatically injects customer entitlement information in the `global.replicated.licenseFields` field of your Helm chart values. For example:
+Replicated injects customer entitlement information in the `global.replicated.licenseFields` field of your Helm chart values. For example:
 
 ```yaml
 # Helm chart values.yaml
@@ -28,17 +28,17 @@ You can access the values in the `global.replicated.licenseFields` field from yo
 Which charts get these values depends on the installation method:
 
 * **Helm CLI:** the Replicated registry adds the values to every chart that customers pull from it.
-* **KOTS and Embedded Cluster:** only the chart that includes the Replicated SDK gets the values. Other charts in the release don't. With Embedded Cluster v3, the SDK must be a direct subchart of that chart, and `licenseFields` entries don't include the `signature` field.
+* **KOTS and Embedded Cluster:** only the chart that includes the Replicated SDK gets the values. Other charts in the release don't. With Embedded Cluster v3, the SDK must be a direct subchart of that chart.
 
 :::note
-These values are a snapshot taken when the chart was last pulled, and Helm templates are rendered during `helm install` and `helm upgrade`, so checks written this way are evaluated at deployment time. A license change reaches the instance the next time the customer pulls the chart and upgrades. To enforce an entitlement that must take effect without a new deployment, query the license at runtime instead. See [Query Entitlements with the Replicated SDK API](licenses-reference-sdk).
+Helm templates are rendered during installation and upgrade, so checks written this way are evaluated at deployment time. In Helm CLI installations, the values are a snapshot taken when the chart was last pulled, so a license change reaches the instance the next time the customer pulls the chart and upgrades. To enforce an entitlement that must take effect without a new deployment, query the license at runtime instead. See [Query Entitlements with the Replicated SDK API](licenses-reference-sdk).
 :::
 
 ## Prerequisite
 
 Add the Replicated SDK to your application:
 * For Helm-based applications, see [Install the SDK as a Subchart](/vendor/replicated-sdk-installing#install-the-sdk-as-a-subchart) in _Installing the Replicated SDK_
-* For applications that use standard Kubernetes manifests, see [Install the SDK Alongside a Kubernetes Manifest-Based Application](/vendor/replicated-sdk-installing#manifest-app) in _Installing the Replicated SDK_
+* For applications that use standard Kubernetes manifests, the method in this topic doesn't apply, because manifests aren't Helm templates. To check entitlements, see [Query Entitlements with the Replicated SDK API](licenses-reference-sdk).
 
 ## Check entitlements before installation or upgrade
 
@@ -50,7 +50,7 @@ To check entitlements before installation:
 
    1. Edit the built-in license fields or add custom fields for the customer. For example, you can set a license expiration date in the **Expiration policy** field. Or, you can create a custom field that limits the number of nodes a user is permitted in their cluster. For more information, see [Manage Customer License Fields](/vendor/licenses-adding-custom-fields).
 
-1. In your Helm chart, update the Helm templates with one or more directives to access the license field. For example, you can access the built-in `expires_at` field with `{{ .Values.global.replicated.licenseFields.expires_at }}`. Add the desired logic to control application behavior based on the values of license fields.
+1. In your Helm chart, update the Helm templates with one or more directives to access the license field. For example, you can access the built-in `expires_at` field with `{{ .Values.global.replicated.licenseFields.expires_at }}`. Add the desired logic to control application behavior based on the values of license fields. With KOTS and Embedded Cluster, only the chart that includes the Replicated SDK gets these values, so add these directives to that chart's templates.
 
    For more information about accessing values files from Helm templates, see [Values Files](https://helm.sh/docs/chart_template_guide/values_files/) in the _Chart Template Guide_ section of the Helm documentation.
 
