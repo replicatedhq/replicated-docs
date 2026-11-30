@@ -27,6 +27,35 @@ The following shows an example of the **Release History** page for a channel:
 
 [View a larger version of this image](/images/channel-release-history.png)
 
+#### View the images in an air gap bundle
+
+Each air gap bundle includes an `airgap.yaml` file that lists the images saved in the bundle. You can view this list without extracting the bundle. This is useful for confirming that an image is included before you send a bundle to a customer.
+
+To view the images in an air gap bundle, run:
+
+```bash
+tar -Oxzf BUNDLE_FILE airgap.yaml
+```
+
+Replace `BUNDLE_FILE` with the path to the `.airgap` file.
+
+The `savedImages` field lists the images in the bundle. For example:
+
+```yaml
+apiVersion: kots.io/v1beta1
+kind: Airgap
+spec:
+  appSlug: my-app
+  channelName: Stable
+  versionLabel: 1.2.0
+  savedImages:
+  - docker.io/library/nginx:1.27.0
+  - proxy.replicated.com/library/replicated-sdk-image:1.19.14
+  - proxy.replicated.com/proxy/my-app/ghcr.io/my-org/my-app:1.2.0
+```
+
+To list the images in a release without downloading the air gap bundle, use the [`replicated release image ls`](/reference/replicated-cli-release-image-ls) command.
+
 ### HelmChart `builder` key
 
 <HelmCrBuilderIntro/>
