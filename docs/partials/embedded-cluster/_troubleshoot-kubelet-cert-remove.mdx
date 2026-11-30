@@ -1,0 +1,8 @@
+Remove the kubelet configuration and the expired client certificates:
+
+```bash
+sudo rm DATA_DIR/k0s/kubelet.conf
+sudo sh -c 'rm DATA_DIR/k0s/kubelet/pki/kubelet-client-*'
+```
+
+If either command reports `No such file or directory`, check that `DATA_DIR` is correct before you continue.

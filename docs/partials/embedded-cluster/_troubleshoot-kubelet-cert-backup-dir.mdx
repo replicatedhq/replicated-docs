@@ -1,0 +1,7 @@
+Create a new backup directory:
+
+```bash
+sudo mktemp -d /root/kubelet-backup-XXXXXX
+```
+
+The command prints the path of the new directory, such as `/root/kubelet-backup-a1B2c3`. In the following steps, `BACKUP_DIR` is that path. Each run creates a separate directory, so if you repeat this procedure, the backup of the original files is kept.
