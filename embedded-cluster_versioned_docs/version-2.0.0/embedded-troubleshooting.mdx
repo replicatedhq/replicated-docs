@@ -383,7 +383,7 @@ In the following procedure, `DATA_DIR` is the Embedded Cluster data directory. T
 
         The node returns to `Ready` within about a minute.
 
-    1. Restore the original join token so that the new token does not stay on the node:
+    1. After the node is `Ready`, restore the original join token so that the new token does not stay on the node:
 
         ```bash
         sudo cp BACKUP_DIR/join-token /etc/k0s/join-token
