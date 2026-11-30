@@ -22,7 +22,10 @@ Replicated might use the entities in the following sections to deliver our produ
 
 | Entity Name | Purpose | Country where Infrastructure Resides | Notes |
 |-------------|---------|--------------------------------------|-------|
-| Amazon Web Services | Various IaaS | United States | Vendor Portal, registry, API, and supporting infrastructure services. |
+| Amazon Web Services | Various IaaS | United States | Vendor Portal, registry, API, and supporting infrastructure services. Also hosts optional [EKS clusters](/vendor/testing-supported-clusters#eks) that vendors create with Compatibility Matrix (CMX). |
+| Google Cloud | Optional CMX clusters | United States | Hosts optional [GKE clusters](/vendor/testing-supported-clusters#gke) that vendors create with Compatibility Matrix (CMX). |
+| Microsoft Azure | Optional CMX clusters | United States | Hosts optional [AKS clusters](/vendor/testing-supported-clusters#aks) that vendors create with Compatibility Matrix (CMX). |
+| Oracle Cloud Infrastructure | Optional CMX clusters | United States | Hosts optional [OKE clusters](/vendor/testing-supported-clusters#oke-deprecated) that vendors create with Compatibility Matrix (CMX). |
 | Latitude.sh | Various IaaS | United States | Vendor Portal, registry, API, and supporting infrastructure services. |
 | Hetzner | Dedicated servers | Finland, United States | Dedicated servers used by Compatibility Matrix (CMX) and SecureBuild. |
 | Cloudflare | Network security, DDoS mitigation, DNS | United States | |
