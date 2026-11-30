@@ -138,7 +138,7 @@ Embedded Cluster renders Go templates in your HostPreflight resource before runn
 
 | Value | Description |
 | --- | --- |
-| `.IsInstall` | `true` when checking the initial installation host. `false` for joins and upgrades. |
+| `.IsInstall` | `true` when checking the initial installation host, including a host being restored from a backup. `false` for joins and upgrades. |
 | `.IsUpgrade` | `true` when checking an upgrade, including validation before converting an Embedded Cluster v2 installation to v3. |
 | `.IsJoin` | `true` when checking a joining controller or worker. |
 | `.IsStandalone` | `true` when checks run through `install run-preflights` or `node join run-preflights`. `false` during installation, join, or upgrade. |
@@ -170,17 +170,8 @@ spec:
         exclude: '{{ .IsUpgrade }}'
         outcomes:
           - fail:
-              when: "connection-refused"
-              message: Cannot connect to port 8080. Check the host firewall.
-          - fail:
               when: "address-in-use"
               message: Port 8080 is already in use. Free the port before continuing.
-          - fail:
-              when: "connection-timeout"
-              message: Connection to port 8080 timed out. Check the host firewall.
-          - fail:
-              when: "error"
-              message: Cannot check port 8080. Review the collector output.
           - pass:
               when: "connected"
               message: Port 8080 is available.
@@ -188,13 +179,13 @@ spec:
               message: Cannot check port 8080. Review the collector output.
 ```
 
-Standalone commands still report vendor check failures as failures. Setting `.IsStandalone` does not make a check advisory.
+Vendor check failures still fail in standalone runs. `.IsStandalone` does not make a check advisory.
 
-### Move custom preflight checks from kURL {#migrate-kurl-preflights}
+### Prepare custom host checks from a kURL-based release {#kurl-release-host-preflights}
 
-Migrating checks that use `{{kurl .IsUpgrade}}` requires Embedded Cluster VERSION or later. See [Choose when custom host checks run](#host-preflight-template-values).
+Replacing `{{kurl .IsUpgrade}}` requires Embedded Cluster VERSION or later. See [Choose when custom host checks run](#host-preflight-template-values).
 
-Embedded Cluster v3 does not read custom checks from `spec.kurl.hostPreflights` in a kURL Installer. Move those checks into a single `troubleshoot.sh/v1beta2` HostPreflight resource, saved as a separate YAML file at the root of your application release. Checks inside a Helm chart, ConfigMap, Secret, or subdirectory do not replace this release resource.
+Embedded Cluster v3 does not read custom checks from `spec.kurl.hostPreflights` in a kURL Installer. Move those checks into your release's HostPreflight resource, saved as a separate YAML file at the root of the release. Embedded Cluster does not read HostPreflight specs inside a Helm chart, ConfigMap, Secret, or subdirectory.
 
 Review the checks before moving them:
 
@@ -203,7 +194,7 @@ Review the checks before moving them:
 | Custom CPU, memory, disk, or other application host requirements | Copy the collectors and analyzers into the release's HostPreflight resource. Review paths and thresholds for the target environment. |
 | `exclude: '{{kurl .IsUpgrade}}'` | Replace it with `exclude: '{{ .IsUpgrade }}'` on both the collector and analyzer. This skips upgrades and still checks joining nodes. |
 | Checks for ports used by kURL or its add-ons | Remove checks that do not apply to Embedded Cluster. Keep checks for ports your application requires. |
-| `excludeBuiltinHostPreflights` | No equivalent. Embedded Cluster always runs its built-in host checks. Custom checks can add stricter requirements but cannot replace the defaults. |
+| `excludeBuiltinHostPreflights` | No equivalent. See [Limitations](#limitations). |
 
 Application preflight checks migrate separately from host checks. Embedded Cluster v3 requires `troubleshoot.sh/v1beta3` application Preflight resources and uses Helm template syntax instead of Replicated template syntax. See [Application preflight specs must use v1beta3](embedded-v3-migrate#preflight-specs-must-use-v1beta3) for the supported locations, rendering changes, connectivity checks, and air gap image requirements.
 
