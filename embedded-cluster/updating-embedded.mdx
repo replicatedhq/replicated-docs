@@ -105,13 +105,14 @@ To perform a headless upgrade from the CLI:
 
    * Use `upgrade` instead of `install`.
    * Pass `--headless` to run without the interactive installer UI.
+   * Pass `--yes` to accept prompts automatically. For example, if the installer's certificate is missing or invalid, the command prompts to generate a new self-signed certificate. Without `--yes`, the command stops and waits for input.
    * (Optional) Pass `--config-values` with the path to your [ConfigValues](/reference/custom-resource-configvalues) file to replace configuration; omitted overrides are discarded. If you omit this flag, the existing configuration is preserved.
    * (Optional) Pass `--installer-password` to change the installer password.
 
    Example:
 
    ```bash
-   sudo ./APP_SLUG upgrade --license LICENSE_FILE --headless
+   sudo ./APP_SLUG upgrade --license LICENSE_FILE --headless --yes
    ```
 
 1. Monitor the command output until the upgrade completes.
@@ -199,10 +200,10 @@ Without the console, use the installed version's installer and air gap bundles w
 
 ### Headless air-gapped upgrade
 
-To perform a headless upgrade in an air-gapped environment, pass `--headless` along with the upgrade command:
+To perform a headless upgrade in an air-gapped environment, pass `--headless` and `--yes` along with the upgrade command:
 
 ```bash
-sudo ./APP_SLUG upgrade --license LICENSE_FILE --headless
+sudo ./APP_SLUG upgrade --license LICENSE_FILE --headless --yes
 ```
 
 Optionally pass `--config-values` with the path to your [ConfigValues](/reference/custom-resource-configvalues) file to replace configuration during the upgrade; omitted overrides are discarded. If you omit this flag, the existing configuration is preserved. Embedded Cluster automatically detects the air gap installation.
