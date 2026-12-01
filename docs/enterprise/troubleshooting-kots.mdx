@@ -10,7 +10,7 @@ This topic provides troubleshooting information for common issues with KOTS inst
 
 ### Symptom
 
-The storage that the Admin Console uses keeps growing. For example, the MinIO volume, or the Admin Console volume in installations without MinIO, runs low on space or fills up.
+The storage that the Admin Console uses keeps growing. For example, the object store (MinIO, or Rook/Ceph on some kURL installations), or the Admin Console volume in installations without object storage, runs low on space or fills up.
 
 ### Cause
 
@@ -23,7 +23,7 @@ KOTS 1.130.9 and later include an opt-in prune policy. When the prune policy is 
 Replicated recommends enabling the prune policy for installations where Admin Console storage is running low.
 
 :::important
-Pruning permanently deletes support bundles and application version archives from the cluster and from object storage. You cannot recover them. Before you enable the prune policy, download any support bundles that you want to keep.
+Pruning permanently deletes support bundles and application version archives from Admin Console storage. You cannot recover them. Pruned versions are also removed from the version history, so you cannot roll back to or redeploy them. Before you enable the prune policy, download any support bundles that you want to keep, and set `prune-app-version-count` high enough to keep the versions you might roll back to.
 :::
 
 #### How pruning works
@@ -31,10 +31,10 @@ Pruning permanently deletes support bundles and application version archives fro
 When the prune policy is enabled, the Admin Console does the following for each installed application:
 
 * Keeps the newest support bundles, up to the support bundle count, and deletes the rest.
-* Never deletes the currently deployed version or any newer version, such as a version that is downloaded but not yet deployed.
-* Of the versions older than the deployed version, keeps the newest ones, up to the application version count, and deletes the rest.
+* Never deletes the deployed version or any version with a higher sequence, such as a version that is downloaded but not yet deployed.
+* Of the versions with a lower sequence than the deployed version, keeps the newest ones, up to the application version count, and deletes the rest. Versions are ordered by sequence, not by version label. For example, a backport release that was pulled before the deployed version is treated as older, even if its version label is higher.
 
-The Admin Console runs a prune pass when it starts, and then once a day. Each deletion removes both the record and the archive, so the storage is reclaimed. Pruning does not delete container images or snapshots.
+The Admin Console runs a prune pass when it starts, and then daily. Each deletion removes both the record and the archive, so the storage is reclaimed. Pruning does not delete container images or snapshots.
 
 #### Enable pruning
 
@@ -56,7 +56,7 @@ To enable pruning:
 
     | Key | Description |
     |---|---|
-    | `prune-enabled` | Set to `"true"` to enable the prune policy. Default: `"false"`. |
+    | `prune-enabled` | Set to `"true"` to enable the prune policy. Default: `"false"`. A value that is not `"true"` or `"false"`, such as `"yes"`, leaves pruning disabled and does not log a warning. |
     | `prune-support-bundle-count` | The number of support bundles to keep for each application. Default: `"25"`. |
     | `prune-app-version-count` | The number of application versions older than the deployed version to keep for each application. Default: `"50"`. |
 
@@ -68,11 +68,16 @@ To enable pruning:
     kubectl -n $NAMESPACE get deployment,statefulset kotsadm
     ```
 
+    The command returns a `NotFound` error for the resource type that your installation does not use. This is expected.
+
     Then restart it:
 
     ```bash
     kubectl -n $NAMESPACE rollout restart deployment/kotsadm
+    kubectl -n $NAMESPACE rollout status deployment/kotsadm
     ```
+
+    The `rollout status` command returns when the restarted Admin Console pod is ready. For a Deployment, the output ends with `deployment "kotsadm" successfully rolled out`. For a StatefulSet, it ends with `statefulset rolling update complete`.
 
     For a StatefulSet, use `statefulset/kotsadm` instead of `deployment/kotsadm`.
 
@@ -92,7 +97,7 @@ To enable pruning:
     {"level":"info","ts":"2026-11-20T18:52:57Z","msg":"prune: deleting support bundle 3mno0kjsbm5c3nfs3x2qzekd1rn for app 3MNnZCrnAgUgziRy0jM4ZbEnT3Z"}
     ```
 
-    If the log shows only the `prune enabled` line, no application has more support bundles or older versions than the counts allow.
+    The first prune pass runs in the background, so deletion lines can appear a few seconds after the `prune enabled` line. If no deletion lines appear, either no application has more support bundles or older versions than the counts allow, or the application has no deployed version yet. KOTS does not prune versions for an application with no deployed version.
 
 #### Disable pruning
 
