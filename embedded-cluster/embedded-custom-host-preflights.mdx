@@ -52,7 +52,7 @@ Embedded Cluster host preflight checks have the following limitations:
 
 ## Choose when custom host checks run {#host-preflight-template-values}
 
-The `.IsInstall` and `.IsUpgrade` values require Embedded Cluster VERSION or later.
+The `.IsInstall` and `.IsUpgrade` values require Embedded Cluster 3.22.0 or later.
 
 Embedded Cluster renders Go templates in your HostPreflight resource before running checks. Use the following values to choose which checks run for an operation:
 
@@ -103,7 +103,7 @@ Vendor check failures still fail in standalone runs. `.IsStandalone` does not ma
 
 ## Prepare custom host checks from a kURL-based release {#kurl-release-host-preflights}
 
-Replacing `{{kurl .IsUpgrade}}` requires Embedded Cluster VERSION or later. See [Choose when custom host checks run](#host-preflight-template-values).
+Replacing `{{kurl .IsUpgrade}}` requires Embedded Cluster 3.22.0 or later. See [Choose when custom host checks run](#host-preflight-template-values).
 
 Embedded Cluster v3 does not read custom checks from `spec.kurl.hostPreflights` in a kURL Installer. Move those checks into your release's [HostPreflight resource](#custom-host-preflight-checks), saved as a separate YAML file at the root of the release. Embedded Cluster does not read HostPreflight specs inside a Helm chart, ConfigMap, Secret, or subdirectory.
 
