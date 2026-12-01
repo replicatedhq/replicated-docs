@@ -12,6 +12,38 @@ Additionally, these release notes list the versions of Kubernetes that are avail
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
 
+## 3.22.0<span data-release-version="3.22.0" />
+
+Released on December 1, 2026
+
+<table>
+  <tr>
+    <th>Version</th>
+    <td id="center">3.22.0+k8s-1.37</td>
+    <td id="center">3.22.0+k8s-1.36</td>
+    <td id="center">3.22.0+k8s-1.35</td>
+  </tr>
+  <tr>
+    <th>Kubernetes Version</th>
+    <td id="center">1.37.1</td>
+    <td id="center">1.36.5</td>
+    <td id="center">1.35.8</td>
+  </tr>
+</table>
+### New Features {#new-features-3-22-0}
+* Adds ability to review Preflight Checks and ability to see deployment progress when deploying configuration changes.
+* Host preflight templates now support IsInstall and IsUpgrade values to control when checks run.
+
+### Improvements {#improvements-3-22-0}
+* Shows when no app preflight checks run and logs warnings for skipped v1beta2 specs during installation and upgrades.
+* Host preflight check results are now included in support bundles.
+
+### Bug Fixes {#bug-fixes-3-22-0}
+* Fixes an issue where rebooting a node during an application upgrade could leave the Helm release stuck in `pending-upgrade`.
+* Fixes a bug that caused Replicated SDK pods to be deployed with namespace scoped instead of cluster scoped access.
+* Fixes a bug that prevented Preflight status from being reported to Vendor Portal.
+* Fixes a bug that could result in SupportBundle spec defined on release level to be ignored.
+
 ## 3.21.0<span data-release-version="3.21.0" />
 
 Released on November 21, 2026
