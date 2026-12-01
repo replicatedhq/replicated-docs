@@ -194,8 +194,10 @@ failed dependency check: found in Chart.yaml, but missing in charts/ directory: 
 
 To find the images for a release, Replicated renders each Helm chart in the release. This error means that the chart lists the Replicated SDK as a dependency in `Chart.yaml`, but the SDK subchart could not be loaded from the chart's `charts/` directory. This can happen when:
 
-- A pattern in the chart's `.helmignore` file matches the SDK subchart. For example, the pattern `*/replicated` matches the subchart when it is saved as a `charts/replicated/` directory. Helm ignores files that match `.helmignore` when it loads the chart.
-- The chart was packaged without running `helm dependency update`, so the `charts/` directory does not include the SDK.
+- A pattern in the chart's `.helmignore` file matches the SDK subchart. A packaged chart always stores the SDK as a `charts/replicated/` directory, even if your local `charts/` directory contains a `replicated-x.y.z.tgz` file. Any pattern that matches `charts/replicated`, such as `*/replicated` or `replicated`, excludes the subchart, because Helm ignores files that match `.helmignore` when it loads the chart.
+- The chart was archived without the SDK subchart in its `charts/` directory, for example with `tar` instead of `helm package`.
+
+The same error can occur for any subchart in your chart. The error message names the subchart that's missing.
 
 #### Solution
 
@@ -205,6 +207,6 @@ To solve this issue:
 
 1. Run `helm dependency update` for your Helm chart.
 
-1. Package the chart with `helm package`. If the SDK subchart is still missing, `helm package` returns the same `missing in charts/ directory` error.
+1. Package the chart with `helm package`. To confirm that the SDK subchart loads, extract the packaged `.tgz` file and run `helm template` on the extracted chart directory. If the SDK subchart is still missing or ignored, `helm template` returns the same `missing in charts/ directory` error.
 
 1. Create a new release with the packaged chart.
