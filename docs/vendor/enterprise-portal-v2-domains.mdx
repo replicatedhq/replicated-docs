@@ -4,13 +4,13 @@
 The Enterprise Portal is Beta. Features described on this page are subject to change.
 :::
 
-Every Enterprise Portal has a default domain that is always available. You can also add your own custom domain so that customers access the portal at a branded URL.
+Each Enterprise Portal has a default domain. You can add a custom domain to give customers a branded address.
 
 You manage new Enterprise Portal domains from **Enterprise Portal > Domains**, not from the Vendor Portal **Custom Domains** page. The **Custom Domains** page covers the Classic Enterprise Portal, the Download Portal, and other Replicated endpoints. For those endpoints, see [Use Custom Domains](/vendor/custom-domains-using).
 
 ## Default domain
 
-Replicated assigns every portal a default domain in the form `{appSlug}.enterpriseportal.app` and configures it automatically. This domain is always available, including after you add a custom domain, so any links that use it continue to work.
+Replicated configures a default domain in the form `{appSlug}.enterpriseportal.app`. Adding a custom domain keeps the default domain available for the current app slug. The default domain can change if your app slug changes. Use a custom domain if you need an address independent of the app slug.
 
 ## Add a custom domain
 
@@ -34,11 +34,9 @@ When verification succeeds, the status changes to **Valid Configuration** and cu
 
 ## Transitioning from the Classic Enterprise Portal or Download Portal
 
-If you already serve the Classic Enterprise Portal or the Download Portal on a custom domain, that same domain cannot also serve the new Enterprise Portal. A single custom domain maps to one portal.
+Keep your existing Classic Enterprise Portal or Download Portal custom domain and DNS in place so customers can still open their published entry links. Use the default domain for the new Enterprise Portal, or add and verify a separate custom domain before you move customers.
 
-To move customers over gradually, add a second, separate custom domain for the new Enterprise Portal and keep your existing domain in place. Both portals then run at the same time, each at its own domain. Customers you move to the new Enterprise Portal reach it at the new domain. Customers still on the Classic Enterprise Portal or Download Portal continue to use your existing domain.
-
-Moving a customer changes the address they use to reach the portal. For how to prepare customers who allowlist the portal address, see [Plan for the address change](/vendor/enterprise-portal-v2-invite#plan-for-the-address-change) in _Manage customer access_.
+Customers who use restricted networks need access to both hostnames. See [Prepare portal addresses and access](/vendor/enterprise-portal-v2-invite#plan-for-the-address-change) in _Manage customer access_.
 
 ## Branding on a custom domain
 

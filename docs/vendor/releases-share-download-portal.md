@@ -17,6 +17,8 @@ The Replicated Download Portal can be used to share license files, air gap bundl
 
 A unique Download Portal link is available for each customer. The Download Portal uses information from the customer's license to make the relevant assets and installation instructions available.
 
+If you move a customer to the new Enterprise Portal, their unique Download Portal link opens Enterprise Portal sign-in. Make sure the customer's users can sign in with their own accounts. Customers who stay on the Download Portal continue to use their unique link and password. For details about moving a customer and what happens to general links, see [Manage customer access](/vendor/enterprise-portal-v2-invite#teams-using-both-portals).
+
 ## Limitation
 
 Sessions in the Download Portal are valid for 72 hours. After the session expires, your customer must log in again. The Download Portal session length is not configurable.
