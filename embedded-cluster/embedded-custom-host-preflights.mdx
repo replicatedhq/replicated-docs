@@ -1,8 +1,8 @@
-# Add Custom Host Preflight Checks
+# Add custom host preflight checks
 
 This topic describes how to add application-specific host requirements to an Embedded Cluster release and choose when the checks run.
 
-## Add custom host preflight checks {#custom-host-preflight-checks}
+## Define custom checks {#custom-host-preflight-checks}
 
 To add your own host preflight checks, include a HostPreflight custom resource (`kind: HostPreflight`, `apiVersion: troubleshoot.sh/v1beta2`) in the release. Your checks run in addition to the default checks, during installation, during upgrades, and when a node joins the cluster.
 
@@ -48,7 +48,7 @@ For more information about writing collectors and analyzers, see [Host Collector
 Embedded Cluster host preflight checks have the following limitations:
 
 * The default host preflight checks for Embedded Cluster cannot be modified or removed. Custom host preflight checks run in addition to the defaults.
-* Host preflight checks do not verify that the application meets any application-specific requirements. For more information about defining preflight checks for your application, see [Define Preflight Checks](/vendor/preflight-defining).
+* Host preflight checks run against the host, not the application. To check application requirements in the cluster, see [Add preflight checks](embedded-using#preflights) in _Configure Embedded Cluster_.
 
 ## Choose when custom host checks run {#host-preflight-template-values}
 
