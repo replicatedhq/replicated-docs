@@ -107,21 +107,45 @@ After selecting their network availability, customers can continue to view the i
 
 ## Configure releases to support air gap installation
 
-This section describes how to configure releases to support air gap installation. It includes steps for Embedded Cluster v3, Embedded CLuster v2, and Helm CLI installations.
+This section describes how to configure releases to support air gap installation. It includes steps for Embedded Cluster and Helm CLI installations, followed by steps for vendors who already use Embedded Cluster v2.
 
 ### Prerequisite
 
 These steps assume you already onboarded your application to the platform for online (connected) installations. For more information, see [Onboard to the Replicated Platform](replicated-onboarding).
 
-### Embedded Cluster v3
+### Embedded Cluster
 
 :::note
-For information about the limitations and known issues of air gap installations with Embedded Cluster v3, see [Limitations and Known Issues](/embedded-cluster/v3/embedded-using#limitations-and-known-issues) in _Configure Embedded Cluster_.
+For information about the limitations and known issues of air gap installations with Embedded Cluster, see [Limitations and Known Issues](/embedded-cluster/v3/embedded-using#limitations-and-known-issues) in _Configure Embedded Cluster_.
 :::
 
 <SupportAirGapV3/>
 
+### Helm CLI
+
+To support air gap installations with the Helm CLI:
+
+1. For each Helm chart in your release, configure the corresponding HelmChart custom resource [builder](/reference/custom-resource-helmchart-v2#builder) key. In the `builder` key, define the Helm values that `helm template` requires to expose all container images needed to install the chart. This ensures that the Vendor Portal can build the air gap bundle for the release and generate the customer-facing air gap install instructions in the Enterprise Portal.
+
+   <BuilderKeyDetails/>
+
+   <BitnamiAllowInsecureImages/>
+
+1. <CreateRelease/>
+
+1. In the [Vendor Portal](https://vendor.replicated.com), go to the channel where you promoted the release to build the air gap bundle. Do one of the following:
+     * If you enabled the **Automatically create airgap builds for newly promoted releases in this channel** setting for the channel, watch for the build status to complete.
+     * If automatic air gap builds are not enabled, go to the **Release history** page for the channel and build the air gap bundle manually.
+
+1. Create or edit a customer with the **Helm CLI Air Gap Instructions (Helm CLI only)** entitlement enabled so that you can test air gap installations. See [Create and Manage Customers](/vendor/releases-creating-customer).
+
+1. <CmxAirGapCluster/>
+
+1. Follow the steps in [Install and Update with Helm in Air Gap Environments](/vendor/helm-install-airgap) to test the installation in a development environment.
+
 ### Embedded Cluster v2
+
+These steps are for vendors who already distribute their application with Embedded Cluster v2. For new applications, use [Embedded Cluster](#embedded-cluster) instead.
 
 To support air gap installations with Embedded Cluster v2:
 
@@ -191,25 +215,3 @@ To support air gap installations with Embedded Cluster v2:
 1. <CmxAirGapVm/>
 
 1. Install in your development environment to test. See [Install in Air Gap Environments with Embedded Cluster](/embedded-cluster/v2/installing-embedded-air-gap).
-
-### Helm CLI
-
-To support air gap installations with the Helm CLI:
-
-1. For each Helm chart in your release, configure the corresponding HelmChart custom resource [builder](/reference/custom-resource-helmchart-v2#builder) key. In the `builder` key, define the Helm values that `helm template` requires to expose all container images needed to install the chart. This ensures that the Vendor Portal can build the air gap bundle for the release and generate the customer-facing air gap install instructions in the Enterprise Portal.
-
-   <BuilderKeyDetails/>
-
-   <BitnamiAllowInsecureImages/>
-
-1. <CreateRelease/>
-
-1. In the [Vendor Portal](https://vendor.replicated.com), go to the channel where you promoted the release to build the air gap bundle. Do one of the following:
-     * If you enabled the **Automatically create airgap builds for newly promoted releases in this channel** setting for the channel, watch for the build status to complete.
-     * If automatic air gap builds are not enabled, go to the **Release history** page for the channel and build the air gap bundle manually.
-
-1. Create or edit a customer with the **Helm CLI Air Gap Instructions (Helm CLI only)** entitlement enabled so that you can test air gap installations. See [Create and Manage Customers](/vendor/releases-creating-customer).
-
-1. <CmxAirGapCluster/>
-
-1. Follow the steps in [Install and Update with Helm in Air Gap Environments](/vendor/helm-install-airgap) to test the installation in a development environment.
