@@ -50,7 +50,6 @@ const sidebars = {
         "vendor/concepts-support",
       ],
     },
-    // "vendor/kots-faq",
     {
       type: "category",
       label: "Onboard",
@@ -442,6 +441,7 @@ const sidebars = {
         },
         "enterprise/status-viewing-details",
         "enterprise/delete-admin-console",
+        "enterprise/troubleshooting-kots",
       ],
     },
     {

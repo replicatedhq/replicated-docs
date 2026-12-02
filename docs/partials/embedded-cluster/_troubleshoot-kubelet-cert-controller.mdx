@@ -1,0 +1,28 @@
+import TroubleshootKubeletCertBackupDir from "./_troubleshoot-kubelet-cert-backup-dir.mdx"
+import TroubleshootKubeletCertRemove from "./_troubleshoot-kubelet-cert-remove.mdx"
+
+On each affected controller node, replace the kubelet client certificate:
+
+1. Stop the k0s service:
+
+    ```bash
+    sudo systemctl stop k0scontroller
+    ```
+
+1. <TroubleshootKubeletCertBackupDir/>
+
+1. Back up the kubelet configuration and certificates to the backup directory:
+
+    ```bash
+    sudo cp -a DATA_DIR/k0s/kubelet.conf DATA_DIR/k0s/kubelet/pki BACKUP_DIR/
+    ```
+
+1. <TroubleshootKubeletCertRemove/>
+
+1. Start the k0s service:
+
+    ```bash
+    sudo systemctl start k0scontroller
+    ```
+
+    The node returns to `Ready` within about a minute.

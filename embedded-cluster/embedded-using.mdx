@@ -59,6 +59,8 @@ To create an application release that supports installation with Embedded Cluste
 
 ## Add preflight checks {#preflights}
 
+To check application-specific host requirements, see [Add custom host preflight checks](embedded-custom-host-preflights).
+
 Embedded Cluster v3 uses Troubleshoot `v1beta3` for application preflight checks. You can package preflight specs inside your Helm charts or as a release-level YAML file. To package a spec in a chart, wrap it in a Secret or ConfigMap in the chart's `templates/` directory, with the spec under the `preflight.yaml` key. Embedded Cluster reads the `preflight.yaml` key from every Secret and ConfigMap in the rendered chart and runs only the `troubleshoot.sh/v1beta3` Preflight specs it finds there, so a wrapped spec that still uses `v1beta2` is skipped. Also add the `troubleshoot.sh/kind: preflight` label so that the same Secret works for KOTS and Helm CLI installations. Chart-packaged specs require Embedded Cluster 3.18.0-beta.1 or later. Earlier versions run only a release-level spec. For more information about defining preflight checks, see [Define preflight checks](/vendor/preflight-defining). During installation and upgrades, Embedded Cluster renders the specs through the Helm template engine and runs the checks automatically.
 
 ### How preflight rendering works in v3 {#preflight-rendering}
@@ -148,6 +150,8 @@ spec:
 ```
 
 A helper like `postgresql.v1.image` is only evaluated in the context of the `postgresql` chart where it is defined, so it resolves correctly even though other charts in the release do not define that helper.
+
+License fields work the same way. Only the chart that includes the Replicated SDK as a direct subchart gets the `global.replicated` values. If your spec reads `.Values.global.replicated.licenseFields`, put those collectors and analyzers inside a `.Chart.Name` block for that chart. When another chart renders a license field read, the spec fails to render, and the installation stops at application preflight checks with a failure that users can't bypass.
 
 ### Conditional checks with chart values {#conditional-preflights}
 

@@ -8,7 +8,7 @@ This topic lists the supported cluster and VM types that you can provision with 
 
 CMX can create VMs, VM-based clusters (such as kind, k3s, and Red Hat OpenShift OKD), and cloud-managed clusters (such as EKS, GKE and AKS):
 
-- CMX runs cloud-based Kubernetes distributions in a Replicated managed and controlled cloud account to optimize and deliver clusters quickly and reliably. The Replicated account has control planes ready and adds a node group when you request it, making the cluster available much faster than if you try to create your own cluster with your own cloud account.
+- CMX runs cloud-based Kubernetes distributions in a Replicated managed and controlled cloud account. For many versions, the Replicated account keeps clusters ready in a warm pool, making the cluster available much faster than if you created your own cluster with your own cloud account. For how start times and cluster location work, see [How cloud clusters are provisioned](#how-cloud-clusters-are-provisioned).
 
 - VMs and VM-based clusters run on Replicated bare metal servers located in several data centers, including data centers physically in the European Union.
 
@@ -281,6 +281,26 @@ CMX supports creating [kURL](https://kurl.sh) clusters.
 
 This section lists the supported cloud clusters for compatibility testing.
 
+### How cloud clusters are provisioned
+
+#### Start times
+
+For many cloud cluster versions, CMX keeps a warm pool of clusters that are ready to assign, so a new cluster is usually available within a few minutes. When no warm cluster is available for the distribution and version you request, CMX creates the cluster on demand, which can take up to 20 minutes. This happens when:
+
+- The version doesn't have a warm pool. EKS versions in extended support are created on demand. See [Kubernetes version support policy](#kubernetes-version-support-policy).
+- Every warm cluster for that version is already in use, for example when many clusters are requested at once.
+- Fewer warm clusters are kept for the version outside of business hours and on weekends.
+
+Because warm pool capacity changes with demand, a version that started quickly in the past can start slowly later. To keep CI and other automated tests from failing on a slow start:
+
+- Set cluster creation timeouts long enough for an on-demand cluster. For example, pass a `--wait` duration of 20 minutes or more to [`replicated cluster create`](/reference/replicated-cli-cluster-create).
+- Create clusters at the start of a workflow, before the steps that need them, so that provisioning runs alongside other work.
+- Test on a version in standard support unless you specifically need an older version.
+
+#### Cluster location
+
+You can't choose the region or zone where a cloud cluster runs. CMX places cloud clusters based on available capacity, and the region can differ by distribution and Kubernetes version and can change without notice. Don't depend on a cloud cluster running in a particular region or geography. For example, don't place databases or other test dependencies next to the region where your clusters currently run. To keep latency predictable, run test dependencies inside the cluster.
+
 ### EKS
 
 CMX supports creating [AWS EKS](https://aws.amazon.com/eks/?nc2=type_a) clusters.
@@ -292,7 +312,7 @@ CMX supports creating [AWS EKS](https://aws.amazon.com/eks/?nc2=type_a) clusters
   </tr>
   <tr>
     <th>Supported Kubernetes Versions</th>
-    <td><p>{/* START_eks_VERSIONS */}1.31, 1.32, 1.33, 1.34, 1.35, 1.36, 1.37{/* END_eks_VERSIONS */}</p><p>Extended Support Versions: 1.31, 1.32, 1.33</p></td>
+    <td><p>{/* START_eks_VERSIONS */}1.32, 1.33, 1.34, 1.35, 1.36, 1.37{/* END_eks_VERSIONS */}</p><p>Extended Support Versions: 1.32, 1.33, 1.34. See <a href="#kubernetes-version-support-policy">Kubernetes version support policy</a>.</p></td>
   </tr>
   <tr>
     <th>Supported Instance Types</th>
@@ -506,4 +526,11 @@ When creating a VM-based cluster with CMX, you must specify a Replicated instanc
 
 ## Kubernetes version support policy
 
-We do not maintain forks or patches of the supported distributions. When a Kubernetes version in CMX is out of support (EOL), Replicated will attempt to continue supporting this version for six months. This extended support enables compatibility testing for customers running out-of-date versions of Kubernetes. If Replicated discovers a critical, unresolved security issue or bug, we might end support for EOL versions of Kubernetes before the 6-month window.
+We do not maintain forks or patches of the supported distributions. The Kubernetes versions that CMX offers for each distribution are listed in the tables on this page.
+
+For cloud clusters, CMX offers a Kubernetes version only while the cloud provider allows new clusters on that version. After a version leaves the provider's support window, the provider stops creating new clusters on it and can automatically upgrade existing clusters to a newer version. A cluster requested on that version could fail to create, or could run a newer Kubernetes version than the one you requested, so your tests would no longer cover the version you asked for. To avoid this, CMX removes each version when the provider's support for it ends:
+
+- EKS: CMX offers versions in AWS standard support and extended support, and removes a version when its AWS extended support ends. Clusters on extended support versions are created on demand, so they take longer to start. See [Start times](#start-times). For AWS support dates, see the [Amazon EKS Kubernetes release calendar](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html#kubernetes-release-calendar).
+- GKE and AKS: CMX offers versions in the provider's standard support period, and removes a version when its standard support ends. CMX does not offer the GKE Extended channel or AKS long-term support. For support dates, see the [GKE release schedule](https://cloud.google.com/kubernetes-engine/docs/release-schedule) and the [AKS Kubernetes release calendar](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions#aks-kubernetes-release-calendar).
+
+If you test on a version that is close to the end of the provider's support window, plan to move your tests to a newer version before CMX removes it.
