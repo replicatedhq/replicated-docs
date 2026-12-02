@@ -101,6 +101,10 @@ spec:
 
 Vendor check failures still fail in standalone runs. `.IsStandalone` does not make a check advisory.
 
+:::note
+Upgrades include converting an Embedded Cluster v2 installation to v3. Custom host preflight checks that you wrote for a fresh install also run during the upgrade, so scope any install-only checks with `.IsInstall` or `.IsUpgrade` to keep them from blocking an upgrade. For how host preflight checks carry over from v2, see [Upgrade from Embedded Cluster v2 to v3](embedded-v3-migrate).
+:::
+
 ## Prepare custom host checks from a kURL-based release {#kurl-release-host-preflights}
 
 Replacing `{{kurl .IsUpgrade}}` requires Embedded Cluster 3.22.0 or later. See [Choose when custom host checks run](#host-preflight-template-values).
