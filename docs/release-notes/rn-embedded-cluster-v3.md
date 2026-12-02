@@ -12,6 +12,27 @@ Additionally, these release notes list the versions of Kubernetes that are avail
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
 
+## 3.22.1<span data-release-version="3.22.1" />
+
+Released on December 2, 2026
+
+<table>
+  <tr>
+    <th>Version</th>
+    <td id="center">3.22.1+k8s-1.37</td>
+    <td id="center">3.22.1+k8s-1.36</td>
+    <td id="center">3.22.1+k8s-1.35</td>
+  </tr>
+  <tr>
+    <th>Kubernetes Version</th>
+    <td id="center">1.37.1</td>
+    <td id="center">1.36.5</td>
+    <td id="center">1.35.8</td>
+  </tr>
+</table>
+### Bug Fixes {#bug-fixes-3-22-1}
+* Fixes a bug that could cause image pull error for images that use `index.docker.io` in the name.
+
 ## 3.22.0<span data-release-version="3.22.0" />
 
 Released on December 1, 2026
