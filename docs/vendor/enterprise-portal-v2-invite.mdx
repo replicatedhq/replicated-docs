@@ -12,27 +12,40 @@ This topic describes how to give customers access to the new Enterprise Portal, 
 
 All customers can access the portal. You do not need an app-level or per-customer enable toggle.
 
-### Teams using multiple portals {#teams-using-both-portals}
+### Teams using both portals {#teams-using-both-portals}
 
-You can run the Classic Enterprise Portal, the Download Portal, and the new Enterprise Portal side by side. Each customer uses the portal assigned to their account. Customer records, licenses, and instance data carry over when you move a customer.
+If your team also uses the Classic Enterprise Portal or the Download Portal, you can adopt the new Enterprise Portal incrementally. Run the portals side by side, then move customers over individually or all together. All portals share the same backend, so customer data, licenses, and instance information are consistent across them.
 
-#### Prepare portal addresses and access {#plan-for-the-address-change}
+#### Portal coexistence
 
-1. In the Vendor Portal, go to **Enterprise Portal** and select **New Portal** if your team also uses Classic. Connect a content repository and publish the portal. For setup steps, see [Connect a Git repo](/vendor/enterprise-portal-v2-connect-repo).
-1. Keep existing Classic and Download Portal addresses in service, including any custom domains and their DNS records. The new portal uses `{appSlug}.enterpriseportal.app` by default. If you want a branded address, set up and verify a separate hostname in **Enterprise Portal > Domains** before moving customers. See [Configure a custom domain](/vendor/enterprise-portal-v2-domains).
-1. Before moving customers on restricted networks, give them the new portal hostname. Ask them to allow HTTPS (TCP 443) to both the existing and new portal hostnames and keep the network access their install method requires. The browser must be able to reach the new hostname even when the customer starts at an existing link. Portal IP addresses can change. Replicated does not guarantee fixed IP addresses or ranges for the Classic, Download, or new Enterprise Portal.
-1. Start with a test customer. Move that customer, then use the same published link and sign-in steps as they would. Check the team, license, and installation downloads. Test SAML sign-in if your customers require it. Use [Test and preview the Enterprise Portal](/vendor/enterprise-portal-v2-access) to check the content and entitlements separately.
+You can run the Download Portal, the Classic Enterprise Portal, and the new Enterprise Portal side by side, with different customers on each, indefinitely. Treat this as an ongoing state, not only a step toward a full migration.
 
-If your rollout relies on carrying an existing Enterprise Portal sign-in between Classic and the new portal, contact Replicated Support to confirm that session transfer is available and enabled for your app. Download Portal redirects use the new portal's sign-in flow.
+For a single customer, though, these are alternatives, not concurrent options. Turning on Enterprise Portal access for a customer moves that customer off the Download Portal onto whichever portal version their **Portal Version** setting selects. On teams with Classic, **Use new Enterprise Portal for all customers** takes precedence over that selection.
 
-#### Move one customer {#move-customers}
+#### Plan for the address change {#plan-for-the-address-change}
 
-1. In the Vendor Portal, open **Customers > [Customer Name] > Enterprise Portal access**.
-1. If the customer uses the Download Portal and Enterprise Portal access is off, turn on **Manage this customer in Enterprise Portal**.
-1. If your team also uses Classic, find **Portal Version** and turn on **Use new Enterprise Portal for this customer**. Only a team admin can change this setting. **Use new Enterprise Portal for all customers** locks it.
-1. For a customer coming from the Download Portal, verify that their users have Enterprise Portal accounts. Invite any users who need an account, or check that they can join using your SAML configuration. See [Invite users](#inviting-users). Existing Enterprise Portal users can use their existing login.
+After moving, customers can still open published Classic entry links and customer-specific Download Portal links. Keep the existing addresses and DNS records in service, whether they use a shared host such as `get.replicated.com` or a custom domain. The new Enterprise Portal runs at `{appSlug}.enterpriseportal.app` or a separate custom domain. If you want a branded address for the new portal, configure and verify it before moving customers.
 
-To automate individual customer changes with the Vendor API, see [Customer access](/vendor/enterprise-portal-v2-vendor-api-automation#customer-access) in _Headless Enterprise Portal: Vendor API_.
+Before you move a customer, confirm they can reach the new address. Customers in restricted networks often allowlist the portal address. For them, an unannounced move can make the portal unreachable. Tell customers the new hostname ahead of time. Ask them to allow HTTPS (TCP 443) to both the existing and new portal hostnames and keep the network access their install method requires. Portal IP addresses can change. Replicated does not guarantee fixed IP addresses or ranges for the Classic, Download, or new Enterprise Portal. For more information about custom domains, see [Configure a custom domain](/vendor/enterprise-portal-v2-domains).
+
+If you want to carry an existing sign-in from Classic to the new portal, contact Replicated Support to confirm that session transfer is available and enabled for your app.
+
+#### Move customers {#move-customers}
+
+Moving a customer to the new Enterprise Portal requires a Vendor Portal team admin. A content repo must be linked before you can move customers.
+
+1. Set up the new Enterprise Portal. In the Vendor Portal, go to **Enterprise Portal** and select **New Portal**. Customers continue using their current portal until you move them.
+1. Connect a content repo. Follow the steps in [Connect a Git repo](/vendor/enterprise-portal-v2-connect-repo). Connecting a repo has no effect on any customer's portal version. No customer sees the new portal until you explicitly move them.
+1. Test it yourself. Use the local CLI preview (`replicated enterprise-portal preview`) or open the new portal URL directly to see how your content renders. You can also use **Login as customer** on a customer's **Enterprise Portal access** tab. For more information, see [Test and preview the Enterprise Portal](/vendor/enterprise-portal-v2-access).
+1. Move individual customers. On the customer's **Enterprise Portal access** tab, turn on **Manage this customer in Enterprise Portal** if access is off. If your team also has the Classic Enterprise Portal, a **Portal Version** control appears. The control also appears when access is on through the app-level **Enable Enterprise Portal for all customers** override. If **Use new Enterprise Portal for all customers** is off, set **Portal Version** to **Use new Enterprise Portal for this customer**. Otherwise, the app-wide version setting selects the new portal and locks the per-customer control.
+
+   For a customer coming from the Download Portal, check that their users can sign in with an individual account. Invite any users who need an account or check that your SAML setup lets them join. See [Invite users](#inviting-users).
+
+   To test the move, start with a test customer. Open the published link, complete sign-in, and check the team, license, and installation downloads. Test SAML if your customers require it.
+1. Move customers back if needed. On teams with the Classic Enterprise Portal, set **Portal Version** back to Classic. If the app-wide version setting is on, turn it off first. The customer immediately returns to the Classic experience and can use their Classic entry link to sign in if prompted.
+1. Give every customer Enterprise Portal access at once, if you don't need a gradual rollout. On **Enterprise Portal > Customer Access**, turn on **Enable Enterprise Portal for all customers**. Every customer moves off the Download Portal immediately. On teams with the Download Portal and the new Enterprise Portal, every customer goes to the new Enterprise Portal, including KOTS and kURL customers. On teams that also have the Classic Enterprise Portal, **Use new Enterprise Portal for all customers** sends Enterprise Portal customers to the new portal. If that setting is off, each customer goes to the portal their **Portal Version** setting selects. Customers who have no saved version go to Classic. Make sure KOTS and kURL customers are assigned to the new portal before you turn on Enterprise Portal access for everyone. The setting doesn't change any customer's individual access or **Portal Version** setting, and turning it back off returns each customer to their individual access setting.
+
+To automate these steps with the Vendor API, see [Customer access](/vendor/enterprise-portal-v2-vendor-api-automation#customer-access) in _Headless Enterprise Portal: Vendor API_.
 
 #### Move all Enterprise Portal customers
 
@@ -43,13 +56,13 @@ On a team with both Classic and the new portal, you can move all of an app's Ent
 
 The app uses the new portal for existing and future Enterprise Portal customers while the setting is on. The app keeps their saved **Portal Version** settings. Customers assigned to the Download Portal keep using it.
 
-To move Download Portal customers too, first check how their users will get Enterprise Portal access through invitations or SAML. Then turn on **Enable Enterprise Portal for all customers** in **Portal Access**. On teams with Classic, turn on **Use new Enterprise Portal for all customers** first so the Download Portal customers go directly to the new portal. New invitations and sign-in emails use the portal assigned to the customer.
+To move Download Portal customers to the new portal too, turn on **Enable Enterprise Portal for all customers** after turning on **Use new Enterprise Portal for all customers**. First check how their users will sign in through invitations or SAML. New invitations and sign-in emails use each customer's assigned portal.
 
 #### What customers see at existing links
 
 | Existing link | What happens after the customer moves |
 | --- | --- |
-| Published Classic Enterprise Portal entry link | Customers can still open this link. If prompted, they sign in on the existing page and select their team. The portal sends them to the version assigned to that team. If session transfer is enabled and their sign-in meets the selected team's policy, they can continue with their existing session. Otherwise, the new portal can ask them to sign in again. |
+| Published Classic Enterprise Portal entry link | Customers can still open this link. If prompted, they sign in on the existing page. If they belong to multiple teams, they select the team they want. The portal sends them to the version assigned to that team. If session transfer is enabled and their sign-in meets the selected team's policy, they can continue with their existing session. Otherwise, the new portal can ask them to sign in again. |
 | Customer-specific Download Portal link | The link opens sign-in for the new Enterprise Portal. Users sign in with their own account. A Download Portal password only works in the Download Portal. |
 | General Download Portal link without a customer ID | The link follows the app's existing sign-in flow. To direct a moved customer to the new portal, share their customer-specific link or the new portal sign-in address. |
 
@@ -57,23 +70,23 @@ The same entry-link behavior applies to Replicated addresses and custom domains.
 
 #### Restore the previous portal
 
-To restore individual **Portal Version** settings after an app-wide move, turn off **Use new Enterprise Portal for all customers**. Review the counts and confirm. Customers whose saved setting selects the new portal stay there. Other Enterprise Portal customers return to Classic.
-
-To move one customer back to Classic, turn off **Use new Enterprise Portal for this customer** on their **Enterprise Portal access** tab. If the app-wide version setting is on, turn it off first. Ask the customer to use their Classic entry link if they need to sign in again.
+To restore individual **Portal Version** settings after an app-wide move, turn off **Use new Enterprise Portal for all customers**. Review the counts and confirm. Customers whose saved setting selects the new portal stay there. Other Enterprise Portal customers return to Classic. The switch ends their active portal sessions. If prompted, they can sign in again using their Classic entry link.
 
 To return a customer to the Download Portal, first check **Enable Enterprise Portal for all customers**. If it is on, review the effect on other customers and turn it off. Then turn off **Manage this customer in Enterprise Portal**. The customer can use their original customer-specific Download Portal link and password.
 
 #### Vendor Portal view and customer portal version
 
-When both portals are available for your team, the **New Portal** and **Classic Portal** buttons change which settings you see in the Vendor Portal. Customer routing follows the settings on **Customer Access** and **Enterprise Portal access**.
+When both portals are running for your team, **New Portal** and **Classic Portal** buttons appear at the top of the main Enterprise Portal settings area in the Vendor Portal. These buttons switch which version of the Enterprise Portal settings you see and configure as a vendor. They have no effect on which portal any customer sees. To change a specific customer's portal, use the **Portal Version** setting on that customer's **Enterprise Portal access** tab.
 
 ### KOTS and kURL customers {#kots-and-kurl-customers}
 
 The new Enterprise Portal supports KOTS and kURL customers, with some differences from Helm and Embedded Cluster customers. KOTS and kURL application upgrades are performed in the Admin Console, and their instance cards provide target-aware guidance plus application bundle downloads for entitled air gap customers. For details on what these customers see, including current limitations, see [KOTS and kURL instances](/vendor/enterprise-portal-v2-use#kots-and-kurl-instances) in _Log in to and use the Enterprise Portal_.
 
-KOTS and kURL require the new Enterprise Portal. On teams that also use Classic, select the new portal for each KOTS or kURL customer you move, or turn on **Use new Enterprise Portal for all customers**. Follow the same access and invitation steps as for [other customers moving from the Download Portal](#move-customers).
+Moving a KOTS or kURL customer works the same way as moving a Helm or Embedded Cluster customer. The app-level **Enable Enterprise Portal for all customers** option applies to KOTS and kURL customers too.
 
-To automate this instead of using the Vendor Portal UI, use [Patch a customer](https://replicated-vendor-api.readme.io/reference/patchcustomer) with `is_enterprise_portal_enabled: true` to grant access. On teams that also have the Classic Enterprise Portal, then use [Update Enterprise Portal settings](https://replicated-vendor-api.readme.io/reference/updateenterpriseportalsettings) with `portalVersion: "v2"` to select the new Enterprise Portal.
+Most KOTS and kURL customers don't have Enterprise Portal access enabled yet, since they've been using the Download Portal. On teams with only the Download Portal and the new Enterprise Portal, turning on **Manage this customer in Enterprise Portal** moves the customer to the new Enterprise Portal. On teams that also have the Classic Enterprise Portal, turning on access makes the **Portal Version** control appear. KOTS and kURL customers need the new Enterprise Portal. If **Use new Enterprise Portal for all customers** is off on a team with Classic, set **Portal Version** to **Use new Enterprise Portal for this customer**. Leaving the default selects Classic.
+
+To automate this instead of using the Vendor Portal UI, use [Patch a customer](https://replicated-vendor-api.readme.io/reference/patchcustomer) with `is_enterprise_portal_enabled: true` to grant access. If your team also has the Classic Enterprise Portal and **Use new Enterprise Portal for all customers** is off, use [Update Enterprise Portal settings](https://replicated-vendor-api.readme.io/reference/updateenterpriseportalsettings) with `portalVersion: "v2"` to select the new Enterprise Portal.
 
 If you also want this customer to see Security Center, enable access for the customer or for all customers at the app level. Security Center access is separate from **Portal Version**. For a KOTS or kURL customer, Security Center shows an explanatory message instead of security data until they also have a Helm or Embedded Cluster instance. For more information, see [Enable Security Center access](/vendor/security-center-enable-customer-access#enable-security-center-access) in _Enable Customer Access to Security Information_.
 
@@ -88,9 +101,9 @@ To invite a customer's end user to the portal:
 
 You can also enable **Automatically invite customer email to Enterprise Portal on creation** so that every new customer with an email address receives an invite automatically.
 
-For teams using only the new Enterprise Portal, go to **Enterprise Portal > Customer Access**. In the **Customer invitations** section, enable automatic invitations. If the app offers the Download Portal, automatic invitations require **Enable Enterprise Portal for all customers**.
+For teams using only the new Enterprise Portal, go to **Enterprise Portal > Customer Access**. In the **Customer invitations** section, enable automatic invitations. On teams using both portals, automatic invitations require the app-level **Enable Enterprise Portal for all customers** setting.
 
-On teams with both Enterprise Portal versions, team admins can select **Use new Enterprise Portal for this customer** when creating an Enterprise Portal customer. Classic is the default. **Use new Enterprise Portal for all customers** selects the new portal automatically and hides the checkbox. An automatic invitation links to the customer's assigned portal.
+On teams using both portals, the customer creation screen includes a **Use new Enterprise Portal for this customer** checkbox. When checked, the customer is enrolled in the new Enterprise Portal and any auto-invite email points them to the new portal URL instead of Classic. This checkbox is only visible to team admins. When unchecked or not visible, new Enterprise Portal customers default to Classic. With **Use new Enterprise Portal for all customers** on, the checkbox is hidden, new Enterprise Portal customers use the new portal, and automatic invitations link there.
 
 ## Access to multiple channels
 
