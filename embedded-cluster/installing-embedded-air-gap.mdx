@@ -132,13 +132,14 @@ To install headlessly in an air gap environment:
 
    * `--airgap` to use the extracted airgap images bundle and disable outbound network requests.
    * `--headless` to skip the interactive installer UI.
+   * `--yes` to accept prompts automatically, including the prompt to generate a self-signed certificate for the installer. Without `--yes`, the command stops and waits for input.
    * `--config-values` with the path to your [ConfigValues](/reference/custom-resource-configvalues) file.
    * `--installer-password` with the password you will use to access the installer later.
 
    Example:
 
    ```bash
-   sudo ./APP_SLUG install --license license.yaml --airgap --headless --config-values PATH_TO_CONFIGVALUES --installer-password INSTALLER_PASSWORD
+   sudo ./APP_SLUG install --license license.yaml --airgap --headless --yes --config-values PATH_TO_CONFIGVALUES --installer-password INSTALLER_PASSWORD
    ```
 
    Replace placeholders with values for your environment. Add any other flags you need. For the full set of flags, see [install](embedded-cluster-install).
