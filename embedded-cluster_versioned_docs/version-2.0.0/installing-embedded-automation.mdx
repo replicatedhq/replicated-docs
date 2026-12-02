@@ -101,6 +101,8 @@ Ignoring host preflight checks is _not_ recommended for production installations
 
 When an automated installation completes, the application is already deployed on the first node. Unlike an installation through the Admin Console, there is no step to add nodes before the application deploys. After the installation, you can join more nodes from the command line with orchestration tools such as Ansible or CI/CD pipelines. This works for both online and air gap installations. Air gap nodes get the required artifacts from the cluster, so you do not need to copy the air gap bundle to each node.
 
+This section covers adding nodes after the initial automated installation. Updating the application later still goes through the Admin Console. See [Limitations](#limitation).
+
 Joining nodes from the command line has the following requirements:
 
 * Embedded Cluster 2.4.0 or later.
@@ -108,14 +110,22 @@ Joining nodes from the command line has the following requirements:
 
 Nodes joined with `join print-command` are controller nodes. Join nodes so that the cluster has an odd number of controller nodes, such as three. A cluster with two controller nodes needs both nodes to stay available, so it is less resilient than a single-node cluster. See [Best practices for high availability](embedded-manage-nodes#best-practices-for-high-availability) in _Access and manage embedded clusters_.
 
+Three controller nodes alone do not make the cluster resilient to the loss of the first node. Until high availability (HA) is enabled, the Admin Console data, and the registry in air gap installations, stay on the first node's local disk. Decide whether the cluster will be HA before you join nodes, because HA cannot be disabled after it is enabled. See [Configure high availability for multi-node clusters](embedded-manage-nodes#ha) in _Access and manage embedded clusters_.
+
 To join nodes to the cluster:
 
 1. On a controller node that is already in the cluster, run `join print-command` to get the commands for joining a controller node. See [Automate controller node joins](embedded-manage-nodes#automate-node-joins) in _Access and manage embedded clusters_.
 
-1. Add `--no-ha --yes` to the end of the `join` command so that it runs without prompts:
+1. Add flags to the end of the `join` command so that it runs without prompts:
 
-    * `--yes` accepts all prompts, such as the prompt to continue when a host preflight check returns a warning.
-    * `--no-ha` skips the prompt to enable high availability (HA) and leaves the cluster non-HA. It takes precedence over `--yes`. Pass it on every join unless you want HA enabled, because HA cannot be disabled after it is enabled. For when the prompt appears, see the note in [Automate controller node joins](embedded-manage-nodes#automate-node-joins).
+    * `--yes` accepts all prompts, such as the prompt to continue when a host preflight check returns a warning. It also accepts the prompt to enable HA, which appears when the third controller node joins. For when the prompt appears, see the note in [Automate controller node joins](embedded-manage-nodes#automate-node-joins).
+    * `--no-ha` skips the prompt to enable HA and leaves the cluster non-HA. It takes precedence over `--yes`.
+
+    To get an HA cluster, do one of the following:
+    * Pass `--no-ha --yes` on every join, then run `enable-ha` on a controller node after all nodes have joined. The example in the next step does this. See [Enable high availability for an existing cluster](embedded-manage-nodes#enable-ha-existing) in _Access and manage embedded clusters_.
+    * Pass only `--yes` on the join of the third controller node, so that `--yes` enables HA when that node joins.
+
+    To keep the cluster non-HA, pass `--no-ha --yes` on every join and do not run `enable-ha`.
 
     To also continue when host preflight checks fail, add `--ignore-host-preflights`. In Embedded Cluster 2.19.13 and later, failed checks that are marked as strict cannot be bypassed. This is not recommended for production installations.
 
@@ -134,6 +144,9 @@ To join nodes to the cluster:
     for node in NEW_NODE_1 NEW_NODE_2; do
       printf '%s\n' "$JOIN_COMMAND" | ssh "$node" bash -s
     done
+
+    # Enable HA after all controller nodes have joined. Omit to keep the cluster non-HA.
+    ssh FIRST_NODE "sudo /var/lib/embedded-cluster/bin/APP_SLUG enable-ha"
     ```
 
     Replace:
@@ -143,4 +156,7 @@ To join nodes to the cluster:
 
     The `join print-command` output is a single command chain that starts with `curl` and ends with the `join` command. The `sed` command keeps only that chain, because Embedded Cluster can also print log messages to stdout, and the example appends the flags to the end of it. The example pipes the commands to `bash` on each node so that they run the same way regardless of the SSH user's login shell. The SSH user must be able to run `sudo` without a password and without a TTY (no `requiretty` in sudoers) on every node.
 
-    `set -eo pipefail` stops the script if a command fails. `join` fails on a node that is already in the cluster, so if the script stops partway, remove the nodes that already joined from the list before you run it again.
+    `set -eo pipefail` stops the script if a command fails. Before you run the script again:
+
+    * Remove the nodes that already joined from the list. `join` fails on any node that has a previous installation on it.
+    * Reset the node where `join` failed. A node that failed partway, for example by timing out before it was Ready, also has a previous installation on it. On that node, run `sudo ./APP_SLUG reset --yes` from the directory where the join commands ran, which is the SSH user's home directory in the example. If `reset` stops on errors from the partial installation, run it again with `--force`. The node reboots after the reset. See [reset](embedded-cluster-reset).
