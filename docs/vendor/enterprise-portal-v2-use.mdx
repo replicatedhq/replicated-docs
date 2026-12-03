@@ -14,7 +14,7 @@ Customers can access the Enterprise Portal through several methods:
 
 **Magic link:** On the login page, customers enter their work email and click "Continue with email." A one-time sign-in link is sent to their inbox. No password is needed.
 
-**Pending invite detection:** If a customer visits the login page and has a pending team invite they haven't accepted yet, the portal informs them about the invite and gives them the option to enter their invite code directly, rather than only showing the magic link flow. After logging in, if a user has accepted one team but has pending invites to other teams, they also see a pending invites section prompting them to accept.
+**Pending invite detection:** If a customer visits the login page and has a pending team invite they haven't accepted yet, the portal informs them about the invite and gives them the option to enter their invite code directly, rather than only showing the magic link flow.
 
 **Self-service signup:** When enabled by the vendor, customers can create their own account by visiting the signup URL, entering their information, and verifying their email with a code.
 
@@ -22,9 +22,15 @@ Customers can access the Enterprise Portal through several methods:
 
 ## Access with multiple teams
 
-If your email address has been invited to more than one customer team, you can switch between teams in the Enterprise Portal. To switch teams, click your name in the header and select a different team from the list. Each team has its own license, pull tokens, and portal content based on its assigned channel.
+Each customer of an application is a team in that application's Enterprise Portal. If your email address has been invited to more than one team for the same application, one login gives you access to all of them.
 
-When you first log in, if you have pending invites to additional teams, the portal displays a pending invites section prompting you to accept them. After accepting, you can switch between all of your teams at any time.
+When you log in, the portal asks you to choose a team if you belong to more than one. To switch teams later, click your name in the header and select a different team from the list. Each team has its own license, pull tokens, and portal content based on its assigned channel.
+
+If you have pending invites to other teams for the same application, the portal shows them after you log in and prompts you to accept them. After you accept an invite, that team appears in your team list.
+
+Teams for a different application aren't in this list, including another application from the same vendor. Each application has its own portal at its own address, and you log in to each portal separately. For more information, see [Domains and applications](/vendor/enterprise-portal-v2-domains#domains-and-applications) in _Configure a custom domain_.
+
+If the vendor uses both the Classic Enterprise Portal and the new Enterprise Portal, a team you select might use the Classic Enterprise Portal. In that case, the portal sends you to the Classic Enterprise Portal for that team.
 
 All users invited to the same customer team share access to the same pull tokens, license credentials, and portal content.
 
