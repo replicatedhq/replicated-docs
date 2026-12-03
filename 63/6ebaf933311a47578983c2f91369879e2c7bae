@@ -1,0 +1,21 @@
+docs/partials/embedded-cluster/v3/_support-air-gap-releases.mdx
+  s_10417e58753130::t_67e00df2ba2a4c 175
+embedded-cluster_versioned_docs/version-2.0.0/embedded-using.mdx
+  s_10417e58753130::t_400885a793a225 118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "636ebaf933311a47578983c2f91369879e2c7bae",
+  "prompts": {},
+  "sessions": {
+    "s_10417e58753130": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_10417e58753130",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
