@@ -280,30 +280,38 @@ For more information about host preflight checks that Embedded Cluster runs auto
 
 ## Add a custom support bundle spec {#support-bundle-spec}
 
-Support bundles generated with Embedded Cluster v3 always include the default Embedded Cluster collectors and analyzers. To add your own, such as application logs or checks for your application's known failure modes, package a `troubleshoot.sh/v1beta2 SupportBundle` spec in one of your Helm charts.
+Support bundles generated with Embedded Cluster v3 always include the default Embedded Cluster collectors and analyzers. To add your own, such as application logs or checks for your application's known failure modes, add a `troubleshoot.sh/v1beta2 SupportBundle` spec.
 
-Put the spec in a Secret in your chart's `templates/` directory. Label the Secret `troubleshoot.sh/kind: support-bundle` and put the spec under the `support-bundle-spec` key. When a customer generates a support bundle, Embedded Cluster finds labeled specs in the cluster and adds them to the bundle.
+There are two ways to deliver a SupportBundle spec to an Embedded Cluster v3 installation:
 
-```yaml
-apiVersion: v1
-kind: Secret
-metadata:
-  name: my-app-support-bundle
-  labels:
-    troubleshoot.sh/kind: support-bundle
-stringData:
-  support-bundle-spec: |
-    apiVersion: troubleshoot.sh/v1beta2
-    kind: SupportBundle
+- **As a release-level resource:** Add the SupportBundle resource to your release alongside your HelmChart custom resources, the same way you did for installations with KOTS. Embedded Cluster publishes the spec into the cluster during installation and again during each upgrade. Release-level specs require Embedded Cluster 3.22.0 or later. Earlier versions ignore them.
+
+- **From a Helm chart:** Put the spec in a Secret in your chart's `templates/` directory. Label the Secret `troubleshoot.sh/kind: support-bundle` and put the spec under the `support-bundle-spec` key.
+
+    ```yaml
+    apiVersion: v1
+    kind: Secret
     metadata:
-      name: my-app
-    spec:
-      collectors:
-        - logs:
-            selector:
-              - app=my-app
-            name: my-app/logs
-```
+      name: my-app-support-bundle
+      labels:
+        troubleshoot.sh/kind: support-bundle
+    stringData:
+      support-bundle-spec: |
+        apiVersion: troubleshoot.sh/v1beta2
+        kind: SupportBundle
+        metadata:
+          name: my-app
+        spec:
+          collectors:
+            - logs:
+                selector:
+                  - app=my-app
+                name: my-app/logs
+    ```
+
+You can use both methods in the same release. When a customer generates a support bundle, Embedded Cluster adds every spec that it finds in the cluster.
+
+A release-level spec uses Replicated template functions, such as `repl{{ ConfigOption "..." }}`. A spec in a Helm chart uses Helm template syntax. This works the same way as for redactors. See [Use template functions in redactors](#use-template-functions-in-redactors).
 
 Embedded Cluster reads your spec from the cluster, so it applies only when the cluster is reachable. If the cluster is unreachable when a customer generates a bundle, the bundle contains host-level data only, without your collectors.
 
