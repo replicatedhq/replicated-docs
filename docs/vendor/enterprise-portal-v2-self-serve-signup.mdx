@@ -14,7 +14,7 @@ Allow potential customers to sign up for a trial or community license directly f
    - **Expiration**: How long the trial license is valid (e.g., 30 days)
    - **License type**: Trial or Community
    - **Install methods**: Which installation methods are enabled (Helm, Embedded Cluster (single-node or multi-node), Helm Air Gap, Embedded Cluster Air Gap). KOTS and kURL can't be enabled for self-service licenses.
-   - Self-serve licenses are built from these settings only. They do not inherit [License Fields](/vendor/licenses-using-builtin-fields) defaults. Community licenses cannot enable Embedded Cluster Air Gap. Embedded Cluster Air Gap is available only when the vendor team is entitled to air gap.
+   - [Built-in license fields](/vendor/licenses-using-builtin-fields), such as install types, come from these settings. [Custom license fields](/vendor/licenses-adding-custom-fields) use each field's default value. To give a customer a different value after they sign up, see [Update custom license field values](/vendor/licenses-automate-customer-management#update-custom-license-field-values). Community licenses cannot enable Embedded Cluster Air Gap. Embedded Cluster Air Gap is available only when the vendor team is entitled to air gap.
 1. Optionally add a **Terms & Conditions URL** that users must acknowledge during signup
 1. Enable the signup flow
 
