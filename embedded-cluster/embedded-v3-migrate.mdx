@@ -100,7 +100,7 @@ In v3, you can package preflight specs inside your Helm charts or as a release-l
 v1beta3 supports this model because it treats the spec as Helm template YAML rather than a static Kubernetes resource.
 
 :::note
-**You do not need to change the API version of host preflight, support bundle, or Redactor specs.** The `v1beta3` requirement applies only to the Preflight custom resource. HostPreflight, SupportBundle, and Redactor specs continue to use `v1beta2` in Embedded Cluster v3. There is no `v1beta3` version of the HostPreflight custom resource. Embedded Cluster v3 applies a SupportBundle spec only when it is packaged in a Helm chart Secret labeled `troubleshoot.sh/kind: support-bundle`. See [Add a custom support bundle spec](embedded-using#support-bundle-spec). For more information about host preflight checks, see [Embedded Cluster host preflight checks](embedded-overview#about-host-preflight-checks). For more information about where redactors live in v3, see [Add custom redactors](embedded-using#redactors).
+**You do not need to change the API version of host preflight, support bundle, or Redactor specs.** The `v1beta3` requirement applies only to the Preflight custom resource. HostPreflight, SupportBundle, and Redactor specs continue to use `v1beta2` in Embedded Cluster v3. There is no `v1beta3` version of the HostPreflight custom resource. For more information about where support bundle specs live in v3, see [Add a custom support bundle spec](embedded-using#support-bundle-spec). For more information about host preflight checks, see [Embedded Cluster host preflight checks](embedded-overview#about-host-preflight-checks). For more information about where redactors live in v3, see [Add custom redactors](embedded-using#redactors).
 :::
 
 **Key differences from v1beta2 for application preflight specs:**
@@ -189,6 +189,16 @@ The following Application spec fields **are still used** in Embedded Cluster v3:
 | `additionalNamespaces` | Creates the listed namespaces and provisions registry image pull secrets and, when a custom CA bundle is configured, the private CA ConfigMap in each. Embedded Cluster also provisions these resources in the application namespace and namespaces specified by HelmChart resources. Keep this field for other namespaces your application uses, such as those where an Operator creates workloads. |
 | `proxyPublicImages` | Evaluated by the Vendor Portal when building the Embedded Cluster bundle to determine which public images can use the Replicated proxy registry. Embedded Cluster uses the resulting image metadata. |
 | `statusInformers` | Injected into the Replicated SDK Helm values for instance reporting in the Vendor Portal. Requires the [Replicated SDK](/vendor/replicated-sdk-overview). |
+
+### Installation details for in-cluster code {#installation-details}
+
+Embedded Cluster v2 created an `Installation` custom resource and an `embedded-cluster-restore-state` ConfigMap in the cluster. Embedded Cluster v3 creates neither. If your application or an operator reads them, pass the values it needs through your HelmChart custom resource instead.
+
+- `HTTPProxy`, `HTTPSProxy`, and `NoProxy` return the installation's proxy settings. See [Proxy settings](template-functions#proxy-settings).
+- `LicenseFieldValue "isEmbeddedClusterMultiNodeEnabled"` returns whether the license allows multi-node installations. See [Built-in license fields](/vendor/licenses-using-builtin-fields).
+- `NodeCount` returns the number of nodes in the cluster. See [KOTS template functions](template-functions#kots-template-functions).
+
+To change resources as they're restored, such as pausing a database operator, reference a `resourceModifier` in your Restore. See [Define application backup and restore policies](embedded-disaster-recovery-v3#define-application-backup-and-restore-policies).
 
 ### Application access and links
 
