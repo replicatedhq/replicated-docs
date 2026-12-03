@@ -17,15 +17,15 @@ The Replicated Download Portal can be used to share license files, air gap bundl
 
 A unique Download Portal link is available for each customer. The Download Portal uses information from the customer's license to make the relevant assets and installation instructions available.
 
-If you move a customer to the new Enterprise Portal, their unique Download Portal link opens Enterprise Portal sign-in. Make sure the customer's users can sign in with their own accounts. Customers who stay on the Download Portal continue to use their unique link and password. For details about moving a customer and what happens to general links, see [Manage customer access](/vendor/enterprise-portal-v2-invite#teams-using-both-portals).
+If you move a customer to the new Enterprise Portal, their unique Download Portal link opens Enterprise Portal sign-in. Make sure the customer's users can sign in with their own accounts. Customers who stay on the Download Portal continue to use their unique link and password. For migration details, see [Keep existing links working](/vendor/enterprise-portal-v2-invite#plan-for-the-address-change) in _Manage customer access_.
 
 ## Limitation
 
-Sessions in the Download Portal are valid for 72 hours. After the session expires, your customer must log in again. The Download Portal session length is not configurable.
+For customers who stay on the Download Portal, sessions are valid for 72 hours. After the session expires, your customer must log in again. The Download Portal session length is not configurable.
 
 ## Access the Download Portal
 
-To access the Download Portal for a customer:
+To access the Download Portal for a customer who still uses it:
 
 1. In the [Vendor Portal](https://vendor.replicated.com), on the **Customers** page, click on the name of the customer.
 
@@ -78,4 +78,4 @@ and preview your customer's experience.
 
      [View a larger version of this image](/images/download-portal-helm-ec.png)
 
-1. To share installation instructions and assets with a customer, send the customer their unique link and password for the Download Portal.
+1. For a customer who stays on the Download Portal, share their unique link and password so they can access installation instructions and assets.

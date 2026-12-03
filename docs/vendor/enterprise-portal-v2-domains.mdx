@@ -10,7 +10,9 @@ You manage new Enterprise Portal domains from **Enterprise Portal > Domains**, n
 
 ## Default domain
 
-Replicated assigns every portal a default domain in the form `{appSlug}.enterpriseportal.app` and configures it automatically. Adding a custom domain keeps the default domain and its links available. Changing your app slug can change the default address.
+Replicated assigns every portal a default domain in the form `{appSlug}.enterpriseportal.app` and configures it automatically. Adding a custom domain keeps the default domain and its links available.
+
+When you make a slug alias active, new invitation links and portal redirects use `{alias}.enterpriseportal.app` by default. The original `{appSlug}.enterpriseportal.app` address stays available. Customers who allowlist hostnames need to add the alias hostname. If you use a custom domain for the new portal, new links and redirects continue to use it.
 
 ## Add a custom domain
 
@@ -36,9 +38,7 @@ When verification succeeds, the status changes to **Valid Configuration** and cu
 
 If you already serve the Classic Enterprise Portal or the Download Portal on a custom domain, that same domain cannot also serve the new Enterprise Portal. A single custom domain maps to one portal.
 
-To move customers over gradually, keep your existing custom domain and DNS in place. Use the default domain for the new Enterprise Portal, or add and verify a separate custom domain before moving customers. Both portals then run at the same time, each at its own domain. Customers you move can start from a published Classic entry link or customer-specific Download Portal link and continue to the new domain. Customers still on the Classic Enterprise Portal or Download Portal continue to use your existing domain.
-
-Customers who allowlist portal hostnames need access to both domains. For how to prepare customers who allowlist the portal address, see [Plan for the address change](/vendor/enterprise-portal-v2-invite#plan-for-the-address-change) in _Manage customer access_.
+Customers can use their existing entry links while you move them to the new portal. For the DNS and network steps to complete before moving customers, see [Keep existing links working](/vendor/enterprise-portal-v2-invite#plan-for-the-address-change) in _Manage customer access_.
 
 ## Branding on a custom domain
 

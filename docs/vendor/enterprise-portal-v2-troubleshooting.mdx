@@ -88,10 +88,11 @@ The preview command's example path is a placeholder. If you see `content path do
 
 - Confirm the customer has Enterprise Portal access. On teams with Classic, check **Use new Enterprise Portal for all customers** in **Enterprise Portal > Customer Access**. If it is off, confirm the customer's **Portal Version** is set to the new portal on their **Enterprise Portal access** tab
 - Verify the Enterprise Portal site is deployed (check that the Content tab shows a linked repo and synced branches)
-- If using a custom domain for the new portal, confirm its CNAME record points to `custom.enterpriseportal.app`. Keep the existing Classic or Download Portal domain and its DNS records in place. For how to add and verify a custom domain, see [Configure a custom domain](/vendor/enterprise-portal-v2-domains)
-- Confirm the customer can open both the existing and new portal hostnames from their network
-- If a customer-specific Download Portal link shows a portal unavailable message, have the customer click **Try again** when the new portal is reachable
-- If session transfer from Classic fails, ask the customer to retry from their original entry link or sign in directly at the new portal
+- If using a custom domain for the new portal, confirm its CNAME record points to `custom.enterpriseportal.app`. For how to add and verify a custom domain, see [Configure a custom domain](/vendor/enterprise-portal-v2-domains)
+- Confirm the customer can open both portal hostnames from their network. See [Keep existing links working](/vendor/enterprise-portal-v2-invite#plan-for-the-address-change)
+- If a customer-specific Download Portal link shows **Try again**, check that the new portal is published and uses a hostname distinct from any registered for Classic or the Download Portal. After resolving the issue, ask the customer to click **Try again**
+- If session transfer fails, ask the customer to follow the on-screen options to go back or sign in again. They can also sign in directly at their assigned portal
+- If a customer sees a message that their team moved during a switch to Classic, ask them to click **Return to the new portal** and select the team again
 
 ## Customer invitation not received
 
