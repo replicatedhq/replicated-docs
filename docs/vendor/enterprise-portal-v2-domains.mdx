@@ -14,6 +14,12 @@ Replicated assigns every portal a default domain in the form `{appSlug}.enterpri
 
 When you make a slug alias active, new invitation links and portal redirects use `{alias}.enterpriseportal.app` by default. The original `{appSlug}.enterpriseportal.app` address stays available. Customers who allowlist hostnames need to add the alias hostname. If you use a custom domain for the new portal, new links and redirects continue to use it.
 
+## Domains and applications {#domains-and-applications}
+
+Each application has its own Enterprise Portal. A portal can have one custom domain, and a custom domain can serve only one application's portal. If you distribute more than one application, give each application's portal its own domain, such as `app-one.example.com` and `app-two.example.com`.
+
+Customers who have access to more than one of your applications use a separate portal for each application, at that application's domain, and log in to each portal separately. Within a portal, customers can switch between the teams they belong to for that application. For more information, see [Access with multiple teams](/vendor/enterprise-portal-v2-use#access-with-multiple-teams) in _Log in to and use the Enterprise Portal_.
+
 ## Add a custom domain
 
 To add a custom domain for the new Enterprise Portal:
@@ -23,6 +29,8 @@ To add a custom domain for the new Enterprise Portal:
 1. Click **Add Domain**. In the **Custom Domain** field, enter the domain you want to use, then click **Add**.
 
     The domain must include a subdomain, such as `portal.example.com`. Root domains are not supported. If you need to use a root domain, contact Replicated support.
+
+    Use a domain that isn't assigned to another application's portal. For more information, see [Domains and applications](#domains-and-applications).
 
 1. The domain appears with a **Pending Verification** status, and the Domains tab shows the DNS record you need to create. With your DNS provider, create the Canonical Name (CNAME) record shown, which points your subdomain at `custom.enterpriseportal.app`. For example:
 
@@ -37,6 +45,8 @@ When verification succeeds, the status changes to **Valid Configuration** and cu
 ## Transitioning from the Classic Enterprise Portal or Download Portal
 
 If you already serve the Classic Enterprise Portal or the Download Portal on a custom domain, that same domain cannot also serve the new Enterprise Portal. A single custom domain maps to one portal.
+
+On the Classic Enterprise Portal and the Download Portal, several applications could share one custom domain, with each application at its own path (such as `get.example.com/app-one` and `get.example.com/app-two`), and customers choose an application from a list. The new Enterprise Portal doesn't have this capability. If you serve more than one application from one domain today, plan a separate new Enterprise Portal domain for each application. For more information, see [Domains and applications](#domains-and-applications).
 
 Customers can use their existing entry links while you move them to the new portal. For the DNS and network steps to complete before moving customers, see [Keep existing links working](/vendor/enterprise-portal-v2-invite#plan-for-the-address-change) in _Manage customer access_.
 

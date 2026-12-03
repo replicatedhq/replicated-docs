@@ -2,6 +2,7 @@ module.exports = {
   embeddedClusterSidebar: [
     "embedded-overview",
     "embedded-using",
+    "embedded-custom-host-preflights",
     "embedded-v3-migrate",
     {
 

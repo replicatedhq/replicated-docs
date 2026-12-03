@@ -9,6 +9,18 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.02-6<span data-release-version="v2026.12.02-6" />
+
+Released on December 2, 2026
+
+### Improvements {#improvements-v2026-12-02-6}
+* The Vendor Portal account menu is keyboard-accessible and keeps long sign-in email addresses readable.
+## v2026.12.02-1<span data-release-version="v2026.12.02-1" />
+
+Released on December 2, 2026
+
+### New Features {#new-features-v2026-12-02-1}
+* Vendors with both Classic and New Enterprise Portal can move all Enterprise Portal customers to New from Portal Access. Turning the setting off restores each customer's saved portal version.
 ## v2026.11.30-4<span data-release-version="v2026.11.30-4" />
 
 Released on November 30, 2026

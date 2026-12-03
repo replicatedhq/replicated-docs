@@ -141,6 +141,18 @@ To remove a user from a customer's portal team:
 1. In the **Customer Users** table, click the menu icon (**...**) next to the user
 1. Select **Remove user**
 
+The user is signed out of the portal on their next request.
+
+## Remove customer access {#remove-customer-access}
+
+How you remove access depends on what you want to stop:
+
+- **One person**: Remove the user from the customer's team, as described in [Remove users](#removing-users).
+- **A credential that an installation or automation uses**: Revoke the service account with the Vendor API, which stops all of its tokens. For more information, see [Manage service accounts](/vendor/enterprise-portal-v2-vendor-api-automation#manage-service-accounts) in _Headless Enterprise Portal: Vendor API_.
+- **Everything for a customer**: Expire the customer's license. This stops the license ID and every service account token for that customer. For more information, see [License IDs and service account tokens](/vendor/licenses-customer-credentials).
+
+Returning a customer to the Download Portal leaves their users and service accounts in place. For the steps to change which portal a customer uses, see [Restore the previous portal](#restore-the-previous-portal).
+
 ## Domain restrictions
 
 Restrict which email domains can be invited to a customer's portal:

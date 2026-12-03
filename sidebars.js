@@ -50,7 +50,6 @@ const sidebars = {
         "vendor/concepts-support",
       ],
     },
-    // "vendor/kots-faq",
     {
       type: "category",
       label: "Onboard",
