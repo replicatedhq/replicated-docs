@@ -10,7 +10,9 @@ You manage new Enterprise Portal domains from **Enterprise Portal > Domains**, n
 
 ## Default domain
 
-Replicated assigns every portal a default domain in the form `{appSlug}.enterpriseportal.app` and configures it automatically. This domain is always available, including after you add a custom domain, so any links that use it continue to work.
+Replicated assigns every portal a default domain in the form `{appSlug}.enterpriseportal.app` and configures it automatically. Adding a custom domain keeps the default domain and its links available.
+
+When you make a slug alias active, new invitation links and portal redirects use `{alias}.enterpriseportal.app` by default. The original `{appSlug}.enterpriseportal.app` address stays available. Customers who allowlist hostnames need to add the alias hostname. If you use a custom domain for the new portal, new links and redirects continue to use it.
 
 ## Domains and applications {#domains-and-applications}
 
@@ -44,11 +46,9 @@ When verification succeeds, the status changes to **Valid Configuration** and cu
 
 If you already serve the Classic Enterprise Portal or the Download Portal on a custom domain, that same domain cannot also serve the new Enterprise Portal. A single custom domain maps to one portal.
 
-To move customers over gradually, add a separate custom domain for the new Enterprise Portal and keep your existing domain in place. Both portals then run at the same time, each at its own domain. Customers you move to the new Enterprise Portal reach it at the new domain. Customers still on the Classic Enterprise Portal or Download Portal continue to use your existing domain.
-
 On the Classic Enterprise Portal and the Download Portal, several applications could share one custom domain, with each application at its own path (such as `get.example.com/app-one` and `get.example.com/app-two`), and customers choose an application from a list. The new Enterprise Portal doesn't have this capability. If you serve more than one application from one domain today, plan a separate new Enterprise Portal domain for each application. For more information, see [Domains and applications](#domains-and-applications).
 
-Moving a customer changes the address they use to reach the portal. For how to prepare customers who allowlist the portal address, see [Plan for the address change](/vendor/enterprise-portal-v2-invite#plan-for-the-address-change) in _Manage customer access_.
+Customers can use their existing entry links while you move them to the new portal. For the DNS and network steps to complete before moving customers, see [Keep existing links working](/vendor/enterprise-portal-v2-invite#plan-for-the-address-change) in _Manage customer access_.
 
 ## Branding on a custom domain
 
