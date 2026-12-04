@@ -131,7 +131,13 @@ To change an application's configuration without upgrading the application versi
 
 1. On the **Config** page, change the values and click **Save configuration**.
 
-1. In the **Current version** panel, click **Redeploy**. Embedded Cluster deploys the saved configuration to the installed application version.
+1. In the **Current version** panel, click **Deploy**, then click **Deploy** again in the confirmation dialog. Embedded Cluster deploys the saved configuration to the installed application version.
+
+   The button reads **Deploy** when saved changes have not been deployed. When there are none, it reads **Redeploy** and reapplies the current configuration.
+
+1. In Embedded Cluster 3.22.0 or later, the console opens a deployment page. Embedded Cluster runs the application preflight checks, shows deployment progress for each chart, and then shows **Deployment complete**.
+
+   If a preflight check fails, click **Rerun Preflight Checks** to run the checks again, or click **Continue Anyway** to proceed past failures that are not strict. In Embedded Cluster 3.23.0 or later, an **Ignore Preflights** link can also appear while the checks run. For more information about which checks users can bypass, see [Whether users can bypass a failed check](embedded-using#preflight-bypass).
 
 #### From the installer UI
 

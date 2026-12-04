@@ -37,7 +37,7 @@ The admin console is the dashboard that stays available. From it, an end user ca
 * Start an upgrade
 * Edit configuration values on the **Config** page, then apply them to the current version with **Deploy** or **Redeploy**
 
-Upgrades started from the console hand off to the same wizard, so the console does not duplicate it. The practical difference is that nobody has to be at a terminal to begin. Configuration changes at the current version do not use the wizard. They are saved on the **Config** page and deployed from the console.
+Upgrades started from the console hand off to the same wizard, so the console does not duplicate it. The practical difference is that nobody has to be at a terminal to begin. Configuration changes at the current version are not an upgrade and do not use the upgrade wizard. They are saved on the **Config** page and deployed from the console, which runs the application preflight checks and shows deployment progress.
 
 The console does not provide Kubernetes operations. There is no way to inspect or delete Pods, read container logs, or view Secrets from it, so those need command-line access to a node through [shell](embedded-cluster-shell).
 
