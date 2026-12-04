@@ -1,0 +1,19 @@
+docs/vendor/enterprise-portal-v2-helm-reference.mdx
+  s_dbef6b09dd8783::t_d71ccb0beeee7f 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4bce002dee03f05e5df232252996864689b8f561",
+  "prompts": {},
+  "sessions": {
+    "s_dbef6b09dd8783": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_dbef6b09dd8783",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
