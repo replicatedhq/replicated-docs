@@ -12,6 +12,34 @@ Additionally, these release notes list the versions of Kubernetes that are avail
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
 
+## 3.23.0<span data-release-version="3.23.0" />
+
+Released on December 4, 2026
+
+<table>
+  <tr>
+    <th>Version</th>
+    <td id="center">3.23.0+k8s-1.37</td>
+    <td id="center">3.23.0+k8s-1.36</td>
+    <td id="center">3.23.0+k8s-1.35</td>
+  </tr>
+  <tr>
+    <th>Kubernetes Version</th>
+    <td id="center">1.37.1</td>
+    <td id="center">1.36.5</td>
+    <td id="center">1.35.8</td>
+  </tr>
+</table>
+### New Features {#new-features-3-23-0}
+* Adds ability to skip preflight checks while they are running.
+
+### Improvements {#improvements-3-23-0}
+* When upgrading an application, user is now directed to upgrade controller nodes before upgrading worker nodes.
+
+### Bug Fixes {#bug-fixes-3-23-0}
+* Fixes a bug that caused the same application Preflight check to run and displayed multiple times, once per Helm chart.
+* Fixed a bug that caused signature to be not included in `global.replicated.licenseFields` entries.
+
 ## 3.22.1<span data-release-version="3.22.1" />
 
 Released on December 2, 2026
