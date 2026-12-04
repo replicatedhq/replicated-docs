@@ -9,6 +9,12 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.04-3<span data-release-version="v2026.12.04-3" />
+
+Released on December 4, 2026
+
+### Bug Fixes {#bug-fixes-v2026-12-04-3}
+* EKS 1.34 clusters now use extended-support pricing when newly created in Compatibility Matrix.
 ## v2026.12.02-6<span data-release-version="v2026.12.02-6" />
 
 Released on December 2, 2026
