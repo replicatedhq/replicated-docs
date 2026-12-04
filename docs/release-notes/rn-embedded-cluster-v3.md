@@ -37,7 +37,7 @@ Released on December 4, 2026
 * When upgrading an application, user is now directed to upgrade controller nodes before upgrading worker nodes.
 
 ### Bug Fixes {#bug-fixes-3-23-0}
-* Fixes a bug that caused the same application Preflight check to run and displayed multiple times, once per application.
+* Fixes a bug that caused the same application Preflight check to run and displayed multiple times, once per Helm chart.
 * Fixed a bug that caused signature to be not included in `global.replicated.licenseFields` entries.
 
 ## 3.22.1<span data-release-version="3.22.1" />
