@@ -2,7 +2,7 @@
 
 Use Workload Identity Federation to let the Replicated proxy registry pull private images from Google Artifact Registry (GAR) with short-lived credentials. This also works for Artifact Registry repositories served on `gcr.io`.
 
-You can configure this authentication method in the Vendor Portal or with the Vendor API v3.
+You can configure this authentication method in the Vendor Portal or with the Vendor API v3. For API setup, see [Create an external registry with the specified parameters](https://replicated-vendor-api.readme.io/reference/createexternalregistry).
 
 For authentication with a JSON key or token, see [Add and manage external registries](packaging-private-images).
 
@@ -47,7 +47,8 @@ For steps to grant repository permissions, see [Access control with IAM](https:/
 
 ## Step 4. Configure the registry in the Vendor Portal
 
-1. Return to the registry form in the Vendor Portal. When adding a registry, enter its hostname in **Hostname**, such as `us-east1-docker.pkg.dev` or `gcr.io`.
+1. Return to the registry form in the Vendor Portal. When adding a registry, enter its hostname in **Hostname**. Workload Identity Federation accepts only `LOCATION-docker.pkg.dev` hostnames, such as `us-east1-docker.pkg.dev` or `us-docker.pkg.dev`, and the hostnames `gcr.io`, `us.gcr.io`, `eu.gcr.io`, and `asia.gcr.io`.
+1. When adding a registry, you can set **Registry Name (optional)** to select the entry by name in a proxy image reference. See [How Replicated selects a registry entry](#how-replicated-selects-a-registry-entry).
 1. In **Workload identity provider**, enter the provider resource name from step 2. In **Service account email**, enter the email of the account you granted repository access to in step 3.
 1. To match images from a specific project or repository, enter its path in **Repository prefix (optional)**. For example, use `my-project` or `my-project/my-repository`.
 1. For **App Access**, select **All apps** or choose **Specific apps** and select the applications that need access.
@@ -57,9 +58,24 @@ For steps to grant repository permissions, see [Access control with IAM](https:/
 
 Replicated tests the same private image again before saving a registry or changing its workload identity settings. You can save app access changes without retesting an unchanged workload identity.
 
-When multiple workload identity entries share a hostname and apply to the same application, Replicated selects the longest matching repository prefix. Give the entries distinct prefixes or use the registry name in the proxy image reference to select an entry. For hostname-based pulls, a matching entry with stored credentials takes precedence over a workload identity entry with an empty prefix.
+## Step 5. Verify the registry connection in a test release
 
-### Examples of registry selection
+1. Use a fresh private image in a test release. Confirm that a customer with a valid test license can pull it through the Replicated proxy registry using your application's normal installation method.
+1. If you distribute air gap bundles, build a fresh bundle for that test release and confirm that it contains the private image. See [View the images in an air gap bundle](replicated-onboarding-air-gap#view-the-images-in-an-air-gap-bundle).
+
+## Switch an existing registry from a JSON key
+
+To switch an existing registry, click **Edit** on its registry card in [step 1](#step-1-get-your-replicated-issuer-and-team-id), then follow the setup and verification steps. Replicated keeps the registry name and clears the saved JSON key from the registry entry when you save the workload identity settings.
+
+If you need a rollback option, keep a secure copy of the JSON key and leave it active in Google Cloud while you verify the migration. To switch back, edit the registry, select **Service Account JSON Key**, re-enter the key, and click **Save changes**. After verification, you can retire the old key if no other workload uses it.
+
+## How Replicated selects a registry entry
+
+For hostname-based pulls, Replicated considers the registry entries that share the hostname and are available to the application. It selects the workload identity entry with the longest matching repository prefix. If the best match has an empty prefix, a matching entry with stored credentials takes precedence.
+
+If multiple entries still tie for the longest matching prefix, the pull fails with a `multiple registries match this image` error. Give the entries distinct prefixes or use the registry name in the proxy image reference to select an entry.
+
+### Examples
 
 Suppose `my-app` can use two workload identity entries for `us-east1-docker.pkg.dev`. The `project-reader` entry has the prefix `my-project`, and `backend-reader` has the prefix `my-project/backend`.
 
@@ -80,15 +96,6 @@ In a separate setup for the same hostname and application, suppose `gar-json-key
 ```text
 proxy.replicated.com/proxy/my-app/gar-keyless/my-project/backend/api:v1.0.0
 ```
-
-## Step 5. Verify the registry connection in a test release
-
-1. Use a fresh private image in a test release. Confirm that a customer with a valid test license can pull it through the Replicated proxy registry using your application's normal installation method.
-1. If you distribute air gap bundles, build a fresh bundle for that test release and confirm that it contains the private image. See [View the images in an air gap bundle](replicated-onboarding-air-gap#view-the-images-in-an-air-gap-bundle).
-
-When you switch an existing registry in place, Replicated keeps its registry name and replaces the saved JSON key. If you need a rollback option, keep a secure copy of the JSON key and leave it active in Google Cloud while you verify the migration. After verification, you can retire the old key if no other workload uses it.
-
-To switch back before retiring the key, edit the registry, select **Service Account JSON Key**, re-enter the key, and click **Save changes**.
 
 ## Related topics
 

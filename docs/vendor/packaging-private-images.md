@@ -124,7 +124,7 @@ To add an external registry using the Vendor Portal:
 
     * **Google Artifact Registry**
 
-      For the Google Cloud setup and required image test, see [Configure Workload Identity Federation for Google Artifact Registry](packaging-private-images-gar-wif).
+      If you use Workload Identity Federation, see [Configure Workload Identity Federation for Google Artifact Registry](packaging-private-images-gar-wif) for the Google Cloud setup and required image test.
 
       <table>
         <tr>
@@ -142,9 +142,21 @@ To add an external registry using the Vendor Portal:
         <tr>
           <td>Service Account JSON Key or Token</td>         
           <td>
-          <p>For JSON key authentication, use a key for a service account with the Artifact Registry Reader role. For token authentication, enter a token for an account with pull access.</p>
+          <p>(Service Account JSON Key or Token only) For JSON key authentication, use a key for a service account with the Artifact Registry Reader role. For token authentication, enter a token for an account with pull access.</p>
           <p>For more information, see <a href="https://docs.cloud.google.com/artifact-registry/docs/access-control">Access control with IAM</a> in the Google Cloud documentation.</p>
           </td>
+        </tr>
+        <tr>
+          <td>Workload identity provider</td>
+          <td>(Workload Identity Federation only) Enter the provider resource name with the numeric project number of the project that owns the workload identity pool.</td>
+        </tr>
+        <tr>
+          <td>Service account email</td>
+          <td>(Workload Identity Federation only) Enter the email of the service account that has the Artifact Registry Reader role on your repositories.</td>
+        </tr>
+        <tr>
+          <td>Repository prefix (optional)</td>
+          <td>(Workload Identity Federation only) Enter a project or repository path, such as <code>my-project/my-repository</code>, to limit this entry to matching images.</td>
         </tr>
       </table>   
     * **Google Container Registry**
