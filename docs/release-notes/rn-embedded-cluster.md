@@ -35,6 +35,11 @@ Released on December 4, 2026
   </tr>
 </table>
 
+### Improvements {#improvements-2-20-3}
+
+* Updates KOTS to 1.134.5, SeaweedFS to 4.56.0, Velero to 1.18.5, the Velero AWS plugin to 1.14.5, and the Troubleshoot CLI to 0.134.5.
+* Updates the k0s container images, as well as internal dependencies.
+
 ## 2.20.2<span data-release-version="2.20.2" />
 
 Released on November 21, 2026
