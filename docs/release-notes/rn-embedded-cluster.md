@@ -12,6 +12,34 @@ Additionally, these release notes list the versions of Kubernetes and Replicated
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
 
+## 2.20.3<span data-release-version="2.20.3" />
+
+Released on December 4, 2026
+
+<table>
+  <tr>
+    <th>Version</th>
+    <td id="center">2.20.3+k8s-1.37</td>
+    <td id="center">2.20.3+k8s-1.36</td>
+    <td id="center">2.20.3+k8s-1.35</td>
+  </tr>
+  <tr>
+    <th>Kubernetes Version</th>
+    <td id="center">1.37.2</td>
+    <td id="center">1.36.6</td>
+    <td id="center">1.35.10</td>
+  </tr>
+  <tr>
+    <th>KOTS Version</th>
+    <td id="center" colspan="3">1.134.5</td>
+  </tr>
+</table>
+
+### Improvements {#improvements-2-20-3}
+
+* Updates KOTS to 1.134.5, SeaweedFS to 4.56.0, Velero to 1.18.5, the Velero AWS plugin to 1.14.5, and the Troubleshoot CLI to 0.134.5.
+* Updates the k0s container images, as well as internal dependencies.
+
 ## 2.20.2<span data-release-version="2.20.2" />
 
 Released on November 21, 2026
