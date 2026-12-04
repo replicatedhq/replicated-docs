@@ -30,6 +30,7 @@ Google Cloud trusts the Replicated Vendor API as an OpenID Connect (OIDC) identi
 For required APIs and Google Cloud setup steps, see [Configure Workload Identity Federation with other identity providers](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-providers).
 
 ## Step 3. Grant access to the service account and repositories
+
 1. On the service account that Replicated uses, grant **Workload Identity User** (`roles/iam.workloadIdentityUser`) to your team's federated principal. Use the following member format:
 
    ```text
@@ -61,7 +62,7 @@ When multiple workload identity entries share a hostname and apply to the same a
 1. Use a fresh private image in a test release. Confirm that a customer with a valid test license can pull it through the Replicated proxy registry using your application's normal installation method.
 1. If you distribute air gap bundles, build a fresh bundle for that test release and confirm that it contains the private image. See [View the images in an air gap bundle](replicated-onboarding-air-gap#view-the-images-in-an-air-gap-bundle).
 
-When you switch an existing registry in place, Replicated keeps its registry name and replaces the saved JSON key. Keep the key available in Google Cloud until you verify customer pulls and any air gap bundles you distribute. After verification, you can retire the old key if you have confirmed that every other workload has stopped using it.
+When you switch an existing registry in place, Replicated keeps its registry name and replaces the saved JSON key. If you need a rollback option, keep a secure copy of the JSON key and leave it active in Google Cloud while you verify the migration. After verification, you can retire the old key if no other workload uses it.
 
 To switch back before retiring the key, edit the registry, select **Service Account JSON Key**, re-enter the key, and click **Save changes**.
 
