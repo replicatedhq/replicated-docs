@@ -251,17 +251,24 @@ For more information, see [Define Additional Images](/vendor/operator-defining-a
 
 ### Whether users can bypass a failed check {#preflight-bypass}
 
-Preflight checks always run. What differs is what happens after a check fails, and that depends on whether the analyzer sets `strict: true` and on whether the installation is running in the installer UI or headless from the CLI.
+Host preflight checks always run to completion. Application preflight checks also run to completion unless the user ignores them in the installer UI while they run. See [Ignore application checks while they run](#preflight-ignore-running). What happens after a check fails depends on whether the analyzer sets `strict: true` and on whether the installation is running in the installer UI or headless from the CLI.
 
 | Outcome | Installer UI | Headless CLI |
 |---|---|---|
 | A check fails and the analyzer does not set `strict` | The user is offered **Continue Anyway** and can proceed. | The command exits. Pass `--ignore-host-preflights` or `--ignore-app-preflights` to proceed instead. |
 | A check fails and the analyzer sets `strict: true` | The failure is labeled **Required** and **Continue Anyway** is not offered. | The command exits. The ignore flags do not override a required check. |
-| The preflight run itself fails or returns no results | No bypass is offered, because there is no result to bypass. | The command exits. The ignore flags do not apply. |
+| The preflight run fails to execute or to produce a result | No bypass is offered, because there is no result to bypass. | The command exits. The ignore flags do not apply. |
+| No application checks run, for example because the release contains only `v1beta2` specs | The installation continues. In Embedded Cluster 3.22.0 and later, the step shows "No application preflight checks ran." | The installation continues. In Embedded Cluster 3.22.0 and later, the command prints "No application preflight checks ran." |
 
-To make a check stop the installation, set `strict: true` on the analyzer. This is the only way to guarantee that a failure blocks installation, because the installer UI offers **Continue Anyway** on any failure that is not marked required. The `--ignore-host-preflights` and `--ignore-app-preflights` flags apply to headless installations and upgrades only, and do not change what the UI offers. For more information about required checks, see [Block installation with required (strict) preflights](/vendor/preflight-defining#strict).
+To make a check stop the installation, set `strict: true` on the analyzer. This is the only way to guarantee that a failure blocks installation, because the installer UI offers **Continue Anyway** on any failure that is not marked required. The `--ignore-host-preflights` and `--ignore-app-preflights` flags apply to headless installations and upgrades only, and do not change what the UI offers. A required check in your application preflight specs also prevents users from ignoring the application checks while they run. For more information about required checks, see [Block installation with required (strict) preflights](/vendor/preflight-defining#strict).
 
 The same behavior applies when checks run during `upgrade` and when host checks run during `node join` and `restore`.
+
+#### Ignore application checks while they run {#preflight-ignore-running}
+
+Starting in Embedded Cluster 3.23.0, the installer UI shows an **Ignore Preflights** link while application preflight checks are running. The link appears during installation, during upgrades, and when the user deploys saved configuration changes from the admin console. Selecting it opens a dialog that warns that ignoring preflights is not recommended. The user can select **Wait for Preflights to finish** or **Ignore Preflights**. If the user ignores the checks, Embedded Cluster continues without waiting for their results. In online installations, the run is reported to the Vendor Portal as skipped.
+
+The link does not appear if any analyzer in your application preflight specs sets `strict: true`, or if any spec sets `uri` to fetch its checks from a remote location. Host preflight checks can't be ignored while they run, and headless installations have no equivalent. The `--ignore-app-preflights` flag applies only after the checks finish.
 
 #### What a bypassed application check leaves behind {#preflight-bypass-state}
 
