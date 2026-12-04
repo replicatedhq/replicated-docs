@@ -2,6 +2,8 @@
 
 Use Workload Identity Federation to let the Replicated proxy registry pull private images from Google Artifact Registry (GAR) with short-lived credentials. This also works for Artifact Registry repositories served on `gcr.io`.
 
+You can configure this authentication method in the Vendor Portal or with the Vendor API v3.
+
 For authentication with a JSON key or token, see [Add and manage external registries](packaging-private-images).
 
 ## Overview
