@@ -231,6 +231,8 @@ To add an external registry using the Vendor Portal:
 
 ### Using the CLI
 
+The `replicated registry add ecr` command supports access key authentication only. For ECR IAM authentication, use the Vendor Portal or Vendor API v3. See [Configure OpenID Connect authentication with Amazon ECR](packaging-private-images-ecr-iam).
+
 The `replicated registry add gar` command supports service account JSON keys and tokens. For Workload Identity Federation, use the Vendor Portal or Vendor API v3. See [Configure Workload Identity Federation for Google Artifact Registry](packaging-private-images-gar-wif).
 
 To configure access to private images in an external registry using the Replicated CLI:

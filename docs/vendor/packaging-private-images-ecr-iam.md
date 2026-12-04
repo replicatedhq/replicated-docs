@@ -2,7 +2,7 @@
 
 This topic describes how to configure AWS Identity and Access Management (IAM) authentication for the Replicated proxy registry. This lets the registry pull images from Amazon Elastic Container Registry (ECR) without using long-lived AWS access keys.
 
-For the standard ECR setup using an AWS access key and secret key, see [Add and Manage External Registries](packaging-private-images).
+Configure ECR IAM authentication in the Vendor Portal or with Vendor API v3. The `replicated registry add ecr` command supports access key authentication only. For access key setup, see [Add and manage external registries](packaging-private-images).
 
 ## Overview
 
