@@ -4,7 +4,11 @@ This topic describes the options available with the Embedded Cluster `node upgra
 
 In most clusters, you do not need to run this command directly. When you run `upgrade` on the primary controller, the daemon automatically streams the upgrade bundle to each remote node. See [Multi-node clusters](updating-embedded#multi-node-clusters).
 
-Use `node upgrade` when you need to upgrade a node manually, for example when a node is running an Embedded Cluster version earlier than 3.2 and cannot receive streamed upgrades. To produce the bundle for manual upgrades, run `create-upgrade-bundle` on the primary controller and copy the output to the target node.
+Use `node upgrade` when you need to upgrade a node manually. This applies to nodes running an Embedded Cluster version earlier than 3.2, which cannot receive streamed upgrades, and to the remaining nodes during the one-time upgrade from Embedded Cluster v2. See [Upgrade from Embedded Cluster v2](embedded-v3-migrate). To produce the bundle for manual upgrades, run `create-upgrade-bundle` on the primary controller and copy the output to the target node.
+
+## Upgrade order {#upgrade-order}
+
+When you upgrade nodes manually, upgrade every controller node before you upgrade any worker node. Starting in Embedded Cluster 3.23.0, `node upgrade` on a worker node fails if any controller node is not yet running the target version. The error lists the controller nodes that still need to be upgraded. Upgrade those nodes, and then run `node upgrade` on the worker node again.
 
 ## Usage
 
@@ -21,6 +25,16 @@ Run `sudo ./<app-slug> node upgrade --help` on your installation host to list fl
     <th width="30%">Flag</th>
     <th width="20%">Type</th>
     <th width="50%">Description</th>
+  </tr>
+  <tr>
+    <td>`--force`</td>
+    <td></td>
+    <td>Upgrade this node even if another node upgrade is already running on it. Use with caution.</td>
+  </tr>
+  <tr>
+    <td>`--skip-controller-check`</td>
+    <td></td>
+    <td>Allow a worker node upgrade before all controller nodes have been upgraded. See [Upgrade order](#upgrade-order).</td>
   </tr>
   <tr>
     <td>`-h`, `--help`</td>

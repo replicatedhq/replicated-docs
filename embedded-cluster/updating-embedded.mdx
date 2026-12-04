@@ -28,7 +28,7 @@ The end user does not need to copy files to remote nodes or run commands on them
 If a node cannot be reached during the upgrade, the orchestrator reports the failure and stops. Resolve the connectivity issue and re-run the upgrade to retry.
 
 :::note
-If your cluster contains nodes running Embedded Cluster versions earlier than 3.2, the orchestrator cannot stream bundles to those nodes. The installer UI automatically detects this and displays manual instructions for upgrading those nodes. You can also use `create-upgrade-bundle` on the primary controller to produce a bundle, copy it to each older node, and run `node upgrade` on that node. See [create-upgrade-bundle](embedded-cluster-create-upgrade-bundle) and [node upgrade](embedded-cluster-node-upgrade).
+If your cluster contains nodes running Embedded Cluster versions earlier than 3.2, the orchestrator cannot stream bundles to those nodes. The installer UI automatically detects this and displays manual instructions for upgrading those nodes. You can also use `create-upgrade-bundle` on the primary controller to produce a bundle, copy it to each older node, and run `node upgrade` on that node. Upgrade all controller nodes before any worker nodes. See [create-upgrade-bundle](embedded-cluster-create-upgrade-bundle) and [Upgrade order](embedded-cluster-node-upgrade#upgrade-order) in _node upgrade_.
 :::
 
 ## Upgrade using the Embedded Cluster UI
