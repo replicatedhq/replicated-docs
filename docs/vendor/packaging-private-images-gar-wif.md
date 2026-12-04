@@ -19,7 +19,7 @@ Google Cloud trusts the Replicated Vendor API as an OpenID Connect (OIDC) identi
 1. In the [Vendor Portal](https://vendor.replicated.com), open your application and go to **Image Registries**.
 1. To connect a repository, click **Add external registry** and select **Google Artifact Registry** as the **Provider**. To migrate an existing registry, click **Edit** on its registry card.
 1. For **Auth Type**, select **Workload Identity Federation**.
-1. Expand **Set up access in Google Cloud**. Copy the issuer URL and the team ID shown in the attribute condition. For the production Vendor Portal, the issuer URL is `https://api.replicated.com/vendor`.
+1. Expand **Set up access in Google Cloud**. Copy the issuer URL (`https://api.replicated.com/vendor`) and the team ID shown in the attribute condition.
 
 ## Step 2. Set up a workload identity pool
 
