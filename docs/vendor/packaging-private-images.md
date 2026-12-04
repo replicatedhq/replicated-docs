@@ -124,7 +124,7 @@ To add an external registry using the Vendor Portal:
 
     * **Google Artifact Registry**
 
-      To use short-lived Google Cloud credentials, see [Configure Workload Identity Federation for Google Artifact Registry](packaging-private-images-gar-wif).
+      For the Google Cloud setup and required image test, see [Configure Workload Identity Federation for Google Artifact Registry](packaging-private-images-gar-wif).
 
       <table>
         <tr>
