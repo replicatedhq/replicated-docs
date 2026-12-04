@@ -123,6 +123,9 @@ To add an external registry using the Vendor Portal:
       </table>
 
     * **Google Artifact Registry**
+
+      If you use Workload Identity Federation, see [Configure Workload Identity Federation for Google Artifact Registry](packaging-private-images-gar-wif) for the Google Cloud setup and required image test.
+
       <table>
         <tr>
           <th width="30%">Field</th>
@@ -134,14 +137,26 @@ To add an external registry using the Vendor Portal:
         </tr>   
         <tr>
           <td>Auth Type</td>
-          <td>Select the authentication type for a Google Cloud Platform account that has pull access to the registry.</td>
+          <td>Select Service Account JSON Key, Token, or Workload Identity Federation.</td>
         </tr>   
         <tr>
           <td>Service Account JSON Key or Token</td>         
           <td>
-          <p>Enter the JSON Key from Google Cloud Platform assigned with the Artifact Registry Reader role, or token for the account, depending on the authentication type you selected.</p> 
-          <p>For more information about creating a Service Account, see <a href="https://cloud.google.com/container-registry/docs/access-control">Access Control with IAM</a> in the Google Cloud documentation.</p>
+          <p>(Service Account JSON Key or Token only) For JSON key authentication, use a key for a service account with the Artifact Registry Reader role. For token authentication, enter a token for an account with pull access.</p>
+          <p>For more information, see <a href="https://docs.cloud.google.com/artifact-registry/docs/access-control">Access control with IAM</a> in the Google Cloud documentation.</p>
           </td>
+        </tr>
+        <tr>
+          <td>Workload identity provider</td>
+          <td>(Workload Identity Federation only) Enter the provider resource name with the numeric project number of the project that owns the workload identity pool.</td>
+        </tr>
+        <tr>
+          <td>Service account email</td>
+          <td>(Workload Identity Federation only) Enter the email of the service account that has the Artifact Registry Reader role on your repositories.</td>
+        </tr>
+        <tr>
+          <td>Repository prefix (optional)</td>
+          <td>(Workload Identity Federation only) Enter a project or repository path, such as <code>my-project/my-repository</code>, to limit this entry to matching images.</td>
         </tr>
       </table>   
     * **Google Container Registry**
@@ -227,6 +242,10 @@ To add an external registry using the Vendor Portal:
 1. Click **Save**.
 
 ### Using the CLI
+
+The `replicated registry add ecr` command supports access key authentication only. For ECR IAM authentication, use the Vendor Portal or Vendor API v3. See [Configure OpenID Connect authentication with Amazon ECR](packaging-private-images-ecr-iam).
+
+The `replicated registry add gar` command supports service account JSON keys and tokens. For Workload Identity Federation, use the Vendor Portal or Vendor API v3. See [Configure Workload Identity Federation for Google Artifact Registry](packaging-private-images-gar-wif).
 
 To configure access to private images in an external registry using the Replicated CLI:
 
