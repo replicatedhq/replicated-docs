@@ -1,301 +1,103 @@
-import Requirements from "../partials/embedded-cluster/v2/_requirements.mdx"
-import Verify from "../partials/replicated-cli/_verify-install.mdx"
-import InstallMac from "../partials/replicated-cli/_install-mac.mdx"
-import InstallLinux from "../partials/replicated-cli/_install-linux.mdx"
-import InstallDocker from "../partials/replicated-cli/_install-docker.mdx"
-import Sudo from "../partials/replicated-cli/_sudo-install.mdx"
-import Login from "../partials/replicated-cli/_login.mdx"
-import Logout from "../partials/replicated-cli/_logout.mdx"
-import AuthToken from "../partials/replicated-cli/_authorize-with-token-note.mdx"
-
 # Set up your environment
 
-This topic describes how to set up your environment to get started with the Replicated Platform. It includes information about installing the required tools on your local workstation as well as creating development environments for testing installation and upgrade scenarios for your application.
+This topic describes the tools to install on your local workstation and the development environments you need to test installations and upgrades with the Replicated Platform.
 
 ## Set up your local workstation {#local}
 
-This section lists the tools that you need to install on your local workstation to manage applications, releases, customers, and more with the Replicated Platform.
-
-### Install kubectl
-
-kubectl is the Kubernetes command line tool. You will use kubectl to communicate with the clusters that you create with the Replicated Compatibility Matrix, and when testing and troubleshooting installations in existing clusters. For more information about kubectl, see [Command line tool (kubectl)](https://kubernetes.io/docs/reference/kubectl/) in the Kubernetes documentation.
-
-#### Mac
-
-To install kubectl on Mac, do one of the following:
-
-* Install with Homebrew:
-    ```bash
-    brew install kubectl
-    ```
-* Install using curl:
-
-    ```bash
-    curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/darwin/amd64/kubectl"
-    chmod +x ./kubectl
-    sudo mv ./kubectl /usr/local/bin/kubectl
-    ```
-
-#### Linux
-
-To install kubectl on Linux, do one of the following:
-
-* Install using curl:
-
-    ```bash
-    curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
-    chmod +x ./kubectl
-    sudo mv ./kubectl /usr/local/bin/kubectl
-    ```
-
-* Install with a package manager (Ubuntu/Debain):
-
-    ```bash
-    sudo apt-get update
-    sudo apt-get install -y kubectl
-    ```
-
-* Install with a package manager (CentOS/RHEL/Fedora):
-
-    ```bash
-    sudo yum install -y kubectl
-    ```
-
-### Install Helm
-
-The Helm CLI is the tool for interacting with Helm and managing charts. Replicated recommends that all applications distributed with the Replicated Platform are packaged with Helm. Helm charts distributed with Replicated can also be installed in customer environments using Helm. Installing the Helm CLI on your workstation is important for being able to test and troubleshoot installations with Helm.
-
-For more information, see [Installing Helm](https://helm.sh/docs/intro/install/) in the Helm documentation.
-
-#### Mac
-
-To install the Helm CLI on Mac, do one of the following:
-
-* Install with Homebrew:
-
-    ```bash
-    brew install helm
-    ```
-
-* Install using curl:
-
-    ```bash
-    curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4 | bash
-    ```
-
-#### Linux
-
-To install the Helm CLI on Linux:
-
-```bash
-curl -LO https://get.helm.sh/helm-v3.12.0-linux-amd64.tar.gz
-tar -zxvf helm-v3.12.0-linux-amd64.tar.gz
-sudo mv linux-amd64/helm /usr/local/bin/helm
-```
+Install the following tools on your local workstation. Each section links to the tool's own installation instructions for other operating systems and installation options.
 
 ### Install and authorize the Replicated CLI
 
-The Replicated CLI is the primary interface for the Replicated Platform. With the Replicated CLI, you can create and manage applications, releases, channels, customers, and more. You also use the Replicated CLI to create clusters with the Compatibility Matrix.
+The Replicated CLI is the primary interface for the Replicated Platform. You use it to create and manage applications, releases, channels, and customers, and to create VMs and clusters with Replicated Compatibility Matrix (CMX).
 
-After installing, authorize the Replicated CLI using your Replicated credentials.
-
-For more information about installing and authorizing the Replicated CLI, see [Install the Replicated CLI](/reference/replicated-cli-installing).
-
-#### Mac
-
-To install and run the latest Replicated CLI on MacOS:
-
-1. <InstallMac/>
-
-      <Sudo/>
-
-1. <Verify/>
-
-1. To begin using the Replicated CLI to manage your applications, authenticate with your Replicated credentials. See [Authenticate](/reference/replicated-cli-installing#auth).
-
-#### Linux / windows subsystem for linux (wsl2) {#linux-wsl2}
-
-To install and run the latest Replicated CLI on Linux or Windows Subsystem for Linux (WSL2):
-
-1. For Windows users, first install Linux on Windows using WSL2. See [How to install Linux on Windows with WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
-
-1. <InstallLinux/>
-
-    <Sudo/>
-
-1. <Verify/>
-
-1. To begin using the Replicated CLI to manage your applications, authenticate with your Replicated credentials. See [Authenticate](/reference/replicated-cli-installing#auth).
-
-#### Docker / windows
-
-<InstallDocker/> 
-
-### Install the preflight and support bundle plugins
-
-The preflight and support-bundle plugins available through the open source Troubleshoot project provide important troubleshooting tools for your customers, allowing them to run preflight checks and collect support bundles. For more information, see [About Preflight Checks and Support Bundles](/vendor/preflight-support-bundle-about).
-
-For more information about installing the preflight and support-bundle plugins, including other installation options, see [Getting Started](https://troubleshoot.sh/docs/) in the Troubleshoot documentation.
-
-#### Mac
-
-For Mac users, Replicated recommends using Homebrew to install the preflight and support-bundle plugins:
+To install the Replicated CLI on macOS with Homebrew, run:
 
 ```bash
-brew install preflight
-brew install support-bundle
+brew install replicatedhq/replicated/cli
 ```
 
-#### Windows / linux
-
-For Windows and Linux users, use Krew to install the preflight and support-bundle plugins:
-
-1. Install Krew:
-
-    ```bash
-    (
-      set -x; cd "$(mktemp -d)" &&
-      OS="$(uname | tr '[:upper:]' '[:lower:]')" &&
-      ARCH="$(uname -m | sed -e 's/x86_64/amd64/' -e 's/\(arm\)\(64\)\?.*/\1\2/' -e 's/aarch64$/arm64/')" &&
-      KREW="krew-${OS}_${ARCH}" &&
-      curl -fsSLO "https://github.com/kubernetes-sigs/krew/releases/latest/download/${KREW}.tar.gz" &&
-      tar zxvf "${KREW}.tar.gz" &&
-      ./"${KREW}" install krew
-    )
-    ```
-
-1. After installing, add the krew binary directory to your PATH:
-
-    ```bash
-    echo 'export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"' >> ~/.bashrc
-    source ~/.bashrc
-    ```
-
-1. Run the following commands:
-
-   ```bash
-   kubectl krew install preflight
-   kubectl krew install support-bundle
-   ```
-
-### Install sbctl
-
-sbctl is a command-line tool that makes it easier to troubleshoot an installation using a support bundle. With sbctl, you provide a support bundle that was collected in a cluster. sbctl then generates a kubeconfig file based on the contents of the support bundle an opens an interactive shell. In the sbctl shell, you can run kubectl commands to interact with a representation of the state of the cluster when the support bundle was collected.
-
-sbctl is an open source project that is maintained by Replicated. It is not part of the Replicated platform, and you install and run it yourself. For more information, see the [sbctl](https://github.com/replicatedhq/sbctl) repository in GitHub.
-
-For more information about using sbctl, see [Inspect a support bundle locally with sbctl](/vendor/support-inspecting-support-bundles#sbctl).
-
-On macOS, install sbctl with Homebrew:
+Then authorize the CLI with your Replicated credentials:
 
 ```bash
-brew tap replicatedhq/replicated
-brew install sbctl
+replicated login
 ```
 
-Or install it directly without adding the tap first:
+For Linux, Windows Subsystem for Linux (WSL2), Docker, and other ways to authenticate, see [Install the Replicated CLI](/reference/replicated-cli-installing).
+
+### Install Helm
+
+Replicated recommends that you package applications distributed with the Replicated Platform as Helm charts. You use the Helm CLI to package your charts and to test installations in existing clusters.
+
+To install the Helm CLI on macOS with Homebrew, run:
+
+```bash
+brew install helm
+```
+
+For other options, see [Installing Helm](https://helm.sh/docs/intro/install/) in the Helm documentation.
+
+### Install kubectl
+
+kubectl is the Kubernetes command-line tool. You use it to work with the clusters that you create with CMX, and to test and troubleshoot installations in existing clusters.
+
+To install kubectl on macOS with Homebrew, run:
+
+```bash
+brew install kubectl
+```
+
+For other options, see [Install Tools](https://kubernetes.io/docs/tasks/tools/) in the Kubernetes documentation.
+
+### (Optional) Install the preflight and support bundle plugins
+
+The `preflight` and `support-bundle` plugins from the open source Troubleshoot project let you run preflight checks and collect support bundles while you develop your specs. For more information, see [About Preflight Checks and Support Bundles](/vendor/preflight-support-bundle-about).
+
+To install the plugins on macOS with Homebrew, run:
+
+```bash
+brew install preflight support-bundle
+```
+
+For other options, see [Getting Started](https://troubleshoot.sh/docs/) in the Troubleshoot documentation.
+
+### (Optional) Install sbctl {#install-sbctl}
+
+sbctl lets you inspect a support bundle as if it were a live cluster. It opens a shell where you can run kubectl commands against the state of the cluster when the bundle was collected. sbctl is an open source project maintained by Replicated. For more information, see [Inspect a support bundle locally with sbctl](/vendor/support-inspecting-support-bundles#sbctl).
+
+To install sbctl on macOS with Homebrew, run:
 
 ```bash
 brew install replicatedhq/replicated/sbctl
 ```
 
-To install sbctl manually, use the instructions for your platform:
+For Linux and other installation options, see the [sbctl](https://github.com/replicatedhq/sbctl) repository in GitHub.
 
-* macOS Apple Silicon:
-    ```bash
-    curl -LO https://github.com/replicatedhq/sbctl/releases/latest/download/sbctl_darwin_arm64.tar.gz
-    tar -xzf sbctl_darwin_arm64.tar.gz -C /tmp sbctl
-    rm -f sbctl_darwin_arm64.tar.gz
-    sudo mv /tmp/sbctl /usr/local/bin/
-    ```
-* macOS Intel systems:
+### (Optional) Install jq and yq
 
-    ```bash
-    curl -LO https://github.com/replicatedhq/sbctl/releases/latest/download/sbctl_darwin_amd64.tar.gz
-    tar -xzf sbctl_darwin_amd64.tar.gz -C /tmp sbctl
-    rm -f sbctl_darwin_amd64.tar.gz
-    sudo mv /tmp/sbctl /usr/local/bin/
-    ```
+[jq](https://jqlang.org/) and [yq](https://mikefarah.gitbook.io/yq/) parse and edit JSON and YAML from the command line. They are useful for working with Replicated CLI output and Kubernetes manifests.
 
-* Linux x86_64:
-    ```bash
-    curl -LO https://github.com/replicatedhq/sbctl/releases/latest/download/sbctl_linux_amd64.tar.gz
-    tar -xzf sbctl_linux_amd64.tar.gz -C /tmp sbctl
-    rm -f sbctl_linux_amd64.tar.gz
-    sudo mv /tmp/sbctl /usr/local/bin/
-    ```
+To install them on macOS with Homebrew, run:
 
-* Linux ARM64:
-    ```bash
-    curl -LO https://github.com/replicatedhq/sbctl/releases/latest/download/sbctl_linux_arm64.tar.gz
-    tar -xzf sbctl_linux_arm64.tar.gz -C /tmp sbctl
-    rm -f sbctl_linux_arm64.tar.gz
-    sudo mv /tmp/sbctl /usr/local/bin/
-    ```
-
-### (Recommended) Install data processing tools
-
-Replicated recommends that you install the following tools for parsing and manipulating JSON and YAML data:
-* [jq](https://jqlang.org/) for JSON processing
-* [yq](https://mikefarah.gitbook.io/yq/) for YAML manipulation
-
-These tools are useful when working with Kubernetes and Replicated configurations to reduce complex data manipulation tasks from multi-step processes into single commands, simplifying your development workflow.
-
-* To install jq, run one of the following commands:
-
-    * macOS:
-      ```bash
-      brew install jq
-      ```
-    * Ubuntu/Debian:
-      ```bash
-      sudo apt-get install jq
-      ```
-    * CentOS/RHEL/Fedora"   
-      ```bash
-      sudo yum install jq
-      ```
-    * Direct download:  
-      ```bash
-      curl -LO https://github.com/stedolan/jq/releases/latest/download/jq-linux64
-      chmod +x jq-linux64
-      sudo mv jq-linux64 /usr/local/bin/jq
-      ```
-
-* To install yq, run one of the following commands:
-    * macOS:
-      ```bash
-      brew install yq
-      ```
-    * Linux:
-      ```bash
-      curl -LO https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64
-      chmod +x yq_linux_amd64
-      sudo mv yq_linux_amd64 /usr/local/bin/yq
-      ```
-    * Go install:
-      ```bash
-      go install github.com/mikefarah/yq/v4@latest
-      ```
+```bash
+brew install jq yq
+```
 
 ## Set up development environments for testing {#dev}
 
-Testing your releases is an important part of the commercial software distribution lifecycle. Replicated recommends that you have access to a virtual machine (VM) and a cluster where you can install your application releases for testing.
+Replicated recommends that you have access to a virtual machine (VM) and a Kubernetes cluster where you can install your releases for testing.
 
 ### About creating a VM
 
-You need access to a VM to test installations and updates with the [Replicated Embedded Cluster](/embedded-cluster/v3/embedded-overview) installer:
+You need a VM to test installations and updates with the [Replicated Embedded Cluster](/embedded-cluster/v3/embedded-overview) installer. Do one of the following:
 
-* **Option 1: Use Compatibility Matrix.** You can use Replicated Compatibility Matrix to create and SSH onto Linux VMs. For more information, see [Create and Manage Environments with CMX](/vendor/testing-how-to).
+* **Use CMX.** Create Linux VMs and SSH onto them with Replicated Compatibility Matrix. See [Create and Manage Environments with CMX](/vendor/testing-how-to).
 
-* **Option 2: Bring your own VM.** Your VM must meet the following requirements to install with Embedded Cluster:
-
-   <Requirements/>
+* **Bring your own VM.** The VM must meet the [Embedded Cluster installation requirements](/embedded-cluster/v3/installing-embedded-requirements).
 
 ### About creating a cluster
 
-To test installations with Helm, you need kubectl access to a cluster.
+You need kubectl access to a Kubernetes cluster to test installations with the Helm CLI. Do one of the following:
 
-* **Option 1: Use Compatibility Matrix.** You can use Replicated Compatibility Matrix to create clusters. For more information, see [Create and Manage Environments with CMX](/vendor/testing-how-to).
+* **Use CMX.** Create clusters with Replicated Compatibility Matrix. See [Create and Manage Environments with CMX](/vendor/testing-how-to).
 
-* **Option 2: Use another cloud provider or tool.** You can use any cloud provider or tool that you prefer to create a cluster, such as Google Kubernetes Engine (GKE) or minikube.
+* **Use another cloud provider or tool.** Use any cloud provider or tool that you prefer, such as Google Kubernetes Engine (GKE) or minikube.
