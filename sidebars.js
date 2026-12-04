@@ -492,6 +492,7 @@ const sidebars = {
         "vendor/private-images-about",
         "vendor/packaging-private-images",
         "vendor/packaging-private-images-ecr-iam",
+        "vendor/packaging-private-images-gar-wif",
         "vendor/helm-image-registry",
         "vendor/private-images-kots",
         "vendor/private-images-tags-digests",

@@ -123,6 +123,9 @@ To add an external registry using the Vendor Portal:
       </table>
 
     * **Google Artifact Registry**
+
+      To use short-lived Google Cloud credentials, see [Configure Workload Identity Federation for Google Artifact Registry](packaging-private-images-gar-wif).
+
       <table>
         <tr>
           <th width="30%">Field</th>
@@ -134,13 +137,13 @@ To add an external registry using the Vendor Portal:
         </tr>   
         <tr>
           <td>Auth Type</td>
-          <td>Select the authentication type for a Google Cloud Platform account that has pull access to the registry.</td>
+          <td>Select Service Account JSON Key, Token, or Workload Identity Federation.</td>
         </tr>   
         <tr>
           <td>Service Account JSON Key or Token</td>         
           <td>
-          <p>Enter the JSON Key from Google Cloud Platform assigned with the Artifact Registry Reader role, or token for the account, depending on the authentication type you selected.</p> 
-          <p>For more information about creating a Service Account, see <a href="https://cloud.google.com/container-registry/docs/access-control">Access Control with IAM</a> in the Google Cloud documentation.</p>
+          <p>For JSON key authentication, use a key for a service account with the Artifact Registry Reader role. For token authentication, enter a token for an account with pull access.</p>
+          <p>For more information, see <a href="https://docs.cloud.google.com/artifact-registry/docs/access-control">Access control with IAM</a> in the Google Cloud documentation.</p>
           </td>
         </tr>
       </table>   
