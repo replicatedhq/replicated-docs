@@ -57,6 +57,28 @@ Replicated tests the same private image again before saving a registry or changi
 
 When multiple workload identity entries share a hostname and apply to the same application, Replicated selects the longest matching repository prefix. Give the entries distinct prefixes or use the registry name in the proxy image reference to select an entry. For hostname-based pulls, a matching entry with stored credentials takes precedence over a workload identity entry with an empty prefix.
 
+### Examples of registry selection
+
+Suppose `my-app` can use two workload identity entries for `us-east1-docker.pkg.dev`. The `project-reader` entry has the prefix `my-project`, and `backend-reader` has the prefix `my-project/backend`.
+
+The following reference uses `backend-reader` because `my-project/backend` is the longer match. A hostname-based reference to an image in `my-project/frontend` uses `project-reader`.
+
+```text
+proxy.replicated.com/proxy/my-app/us-east1-docker.pkg.dev/my-project/backend/api:v1.0.0
+```
+
+To use `project-reader` for the same backend image, replace the hostname in the proxy reference with the registry name. The image must match that entry's prefix, and its service account must have pull access.
+
+```text
+proxy.replicated.com/proxy/my-app/project-reader/my-project/backend/api:v1.0.0
+```
+
+In a separate setup for the same hostname and application, suppose `gar-json-key` uses a stored JSON key and `gar-keyless` uses workload identity with an empty prefix. The hostname-based reference uses `gar-json-key`. To select the workload identity entry, use its registry name in the reference.
+
+```text
+proxy.replicated.com/proxy/my-app/gar-keyless/my-project/backend/api:v1.0.0
+```
+
 ## Step 5. Verify the registry connection in a test release
 
 1. Use a fresh private image in a test release. Confirm that a customer with a valid test license can pull it through the Replicated proxy registry using your application's normal installation method.
