@@ -1,0 +1,21 @@
+docs/vendor/packaging-private-images-ecr-iam.md
+  s_09ac51cdcc3540::t_b941ab8affdad9 5
+docs/vendor/packaging-private-images.md
+  s_09ac51cdcc3540::t_3351a0e0d90a86 234-235
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "57c2165f500b631372041bee3e844d8bec091c18",
+  "prompts": {},
+  "sessions": {
+    "s_09ac51cdcc3540": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22ffe-ec75-7fa2-ba4b-d1cceda48c13",
+        "model": "unknown"
+      },
+      "human_author": "Mikhail Swift <mikhail@replicated.com>"
+    }
+  }
+}
