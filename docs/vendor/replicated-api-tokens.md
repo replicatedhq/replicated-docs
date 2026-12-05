@@ -27,6 +27,8 @@ Service accounts are useful for operations that are not tied to a particular use
 
 When a service account is removed, its tokens are also invalidated.
 
+You can optionally configure a service account to expire on a fixed date, to be disabled automatically after a period of inactivity, or both. Expired and disabled service accounts remain in the list on the **Service Accounts** page but can no longer authenticate to the Vendor API, the Replicated CLI, or the Replicated registry. You can't change these settings or re-enable a service account after you create it. To restore access, create a new service account.
+
 ### User API tokens
 
 User API tokens are private to the user creating the token. User tokens assume the user's account when used, including any RBAC permissions.
@@ -52,6 +54,10 @@ To create a service account:
          * After you create a service account, you can't change which RBAC policy is assigned to the service account. If you need to change the RBAC for an existing service account that uses a custom RBAC policy, then you can update the custom RBAC policy itself. Updates to the RBAC policy are automatically applied to the service account's associated token. Or, you can create a new service account and assign it a different RBAC policy.
 
      1. (Optional) Select **Limit to read-only version of above policy** if you selected a custom RBAC policy that has Read/Write permissions but you want to limit this service account to read-only. This option lets you maintain one version of a custom RBAC policy and use it two ways: as read/write and as read-only.
+
+     1. (Optional) For **Expiration**, select how long the service account remains valid. The expiration date is set when you create the service account and does not change when the token is used. The default is **Never**.
+
+     1. (Optional) Select **Automatically disable this service account after inactivity**, then select an **Inactivity period**. The inactivity period starts when you create the service account and restarts each time its token successfully authenticates. If you also set an expiration, the inactivity period must be equal to or shorter than the expiration period.
 
 1. Click **Create Service Account**.
 
