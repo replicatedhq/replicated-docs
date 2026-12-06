@@ -44,7 +44,7 @@ Including `targetKotsVersion` in the Application custom resource enforces compat
 Setting `targetKotsVersion` also changes what is offered for installing into an existing cluster:
 
 * [Vendor Portal](https://vendor.replicated.com): if the latest release in a channel includes `targetKotsVersion`, the install command on the channel card installs that specific version of KOTS.
-* [Enterprise Portal (New)](/vendor/enterprise-portal-v2-about): the install and update instructions use that version of KOTS, and the KOTS CLI and KOTS Admin Console Bundle downloads are for that version.
+* [new Enterprise Portal](/vendor/enterprise-portal-v2-about): the install and update instructions use that version of KOTS, and the KOTS CLI and KOTS Admin Console Bundle downloads are for that version.
 * [Download Portal](/vendor/releases-share-download-portal): the KOTS CLI and KOTS Admin Console Bundle downloads are for that version, and the option to choose a different version of KOTS is not shown.
 
 ### How the Admin Console handles targetKotsVersion

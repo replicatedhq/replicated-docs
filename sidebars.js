@@ -199,7 +199,7 @@ const sidebars = {
     },
     {
       type: "category",
-      label: "Enterprise Portal (New) (Beta)",
+      label: "Enterprise Portal",
       items: [
         "vendor/enterprise-portal-v2-about",
         "vendor/enterprise-portal-v2-connect-repo",
