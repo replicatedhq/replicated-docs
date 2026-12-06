@@ -137,7 +137,15 @@ Create a content repo for the SlackerNews Enterprise Portal and connect it to th
 
 1. In the Vendor Portal, select your GitHub organization and the new repository, then click **Link repository**.
 
+    ![Link a content repository](/images/enterprise-portal-v2-link-repository.png)
+
+    [View a larger version of this image](/images/enterprise-portal-v2-link-repository.png)
+
     The Content tab shows the sync status of the repository's `main` branch. When the sync finishes, the Enterprise Portal for SlackerNews is published. For more information, see [Connect a Git repo](/vendor/enterprise-portal-v2-connect-repo).
+
+    ![Content repository synced in the Vendor Portal](/images/enterprise-portal-v2-content-synced.png)
+
+    [View a larger version of this image](/images/enterprise-portal-v2-content-synced.png)
 
 ### Customize the Enterprise Portal
 
@@ -218,6 +226,10 @@ Log in to the Enterprise Portal as the customer to get the Helm CLI installation
 
 1. On the customer's page, go to the **Enterprise Portal access** tab. New applications have Enterprise Portal access turned on for all customers, so you don't need to turn it on for this customer.
 
+    ![Enterprise Portal access tab for a customer](/images/enterprise-portal-v2-customer-access-tab.png)
+
+    [View a larger version of this image](/images/enterprise-portal-v2-customer-access-tab.png)
+
 1. Click **Login as customer**. The Enterprise Portal opens in a new tab, logged in as the customer.
 
     **Login as customer** opens a full customer session, so anything you do in the portal runs as the customer. For more information, see [Test and preview the Enterprise Portal](/vendor/enterprise-portal-v2-access).
@@ -238,6 +250,10 @@ Log in to the Enterprise Portal as the customer to get the Helm CLI installation
    * Leave **Network Availability** set to the default online option.
    * Leave **Bring your own registry** turned off.
    * For **Version to install**, make sure that the version you promoted (`1.0.1`) is selected.
+
+   ![Configuration section of the Existing Cluster (Helm) page](/images/enterprise-portal-v2-helm-configuration.png)
+
+   [View a larger version of this image](/images/enterprise-portal-v2-helm-configuration.png)
 
 ### Install
 
@@ -307,6 +323,10 @@ Install SlackerNews in a cluster:
     [View a larger version of this image](/images/slackernews-landing-page.png)
 
 1. Go back to the **Existing Cluster (Helm)** page in the Enterprise Portal and scroll to **Post-Install**. You can see the post-installation message that you added.
+
+    ![Post-Install section with the custom message](/images/enterprise-portal-v2-helm-post-install.png)
+
+    [View a larger version of this image](/images/enterprise-portal-v2-helm-post-install.png)
 
 1. Return to the Vendor Portal, select the SlackerNews application, and go to **Customers**. Under the name of the customer, confirm that you can see an active instance.
 
