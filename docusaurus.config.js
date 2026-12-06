@@ -190,7 +190,7 @@ const config = {
               },
               {
                 type: 'doc',
-                docId: 'vendor/enterprise-portal-about',
+                docId: 'vendor/enterprise-portal-v2-about',
                 label: 'Enterprise Portal',
               },
               {

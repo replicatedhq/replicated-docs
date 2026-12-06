@@ -68,7 +68,7 @@ You can use the Download Portal to give your customers access to the files they 
 ### Enterprise Portal
 
 :::note
-The **Enterprise Portal** section is available only for customers with the Enterprise Portal enabled. For more information about how to enable the Enterprise Portal for a customer, see [Manage Classic Enterprise Portal customer access](/vendor/enterprise-portal-invite).
+The **Enterprise Portal** section is available only for customers with the Enterprise Portal enabled. For more information about how to enable the Enterprise Portal for a customer, see [Manage customer access](/vendor/enterprise-portal-v2-invite). For the Classic Enterprise Portal, see [Manage Classic Enterprise Portal customer access](/vendor/enterprise-portal-invite).
 :::
 
 The following shows an example of the **Enterprise Portal** section:
@@ -113,7 +113,7 @@ The following shows an example of a row for an active instance in the **Instance
 ### Install attempts (Beta)
 
 :::note
-The **Install Attempts** section is available only for customers with the Replicated Enterprise Portal enabled. For more information about how to enable the Enterprise Portal for a customer, see [Manage Classic Enterprise Portal customer access](/vendor/enterprise-portal-invite).
+The **Install Attempts** section is available only for customers with the Replicated Enterprise Portal enabled. For more information about how to enable the Enterprise Portal for a customer, see [Manage customer access](/vendor/enterprise-portal-v2-invite). For the Classic Enterprise Portal, see [Manage Classic Enterprise Portal customer access](/vendor/enterprise-portal-invite).
 :::
 
 The **Install Attempts** section includes details about the installation attempts made by users. These insights are based on the customer's activity in the Enterprise Portal.
