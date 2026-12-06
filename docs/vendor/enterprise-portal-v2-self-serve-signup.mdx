@@ -10,13 +10,13 @@ Allow potential customers to sign up for a trial or community license directly f
 
 1. Go to **Enterprise Portal > Self-Service Sign-Ups** in the Vendor Portal
 1. Configure the default license settings for auto-generated licenses:
-   - **Channel**: Which channel the trial customer is assigned to
-   - **Expiration**: How long the trial license is valid (e.g., 30 days)
-   - **License type**: Trial or Community
-   - **Install methods**: Which installation methods are enabled (Helm, Embedded Cluster (single-node or multi-node), Helm Air Gap, Embedded Cluster Air Gap). KOTS and kURL can't be enabled for self-service licenses.
+   - **Default Channel**: Which channel the trial customer is assigned to
+   - **Expiration Days (1-90)**: How long the trial license is valid. The default is 30 days. Community licenses don't expire.
+   - **License Type**: Trial or Community
+   - **Installation Types** and **Features**: Which installation methods are enabled (Helm, Embedded Cluster (single-node or multi-node), Helm Air Gap, Embedded Cluster Air Gap). KOTS and kURL can't be enabled for self-service licenses.
    - [Built-in license fields](/vendor/licenses-using-builtin-fields), such as install types, come from these settings. [Custom license fields](/vendor/licenses-adding-custom-fields) use each field's default value. To give a customer a different value after they sign up, see [Update custom license field values](/vendor/licenses-automate-customer-management#update-custom-license-field-values). Community licenses cannot enable Embedded Cluster Air Gap. Embedded Cluster Air Gap is available only when the vendor team is entitled to air gap.
 1. Optionally add a **Terms & Conditions URL** that users must acknowledge during signup
-1. Enable the signup flow
+1. Turn on **Enable self-service sign-ups**
 
 Once enabled, a unique signup URL is generated for your application. Share this URL on your website, in marketing materials, or anywhere you want to offer self-service access.
 
