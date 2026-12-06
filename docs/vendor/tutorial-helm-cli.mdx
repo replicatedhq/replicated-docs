@@ -152,14 +152,23 @@ Customize the look and feel of the Enterprise Portal and add a post-installation
 
     Where `OWNER/REPO` is the repository that you created in the previous section.
 
-1. In `theme.yaml`, set the portal title and colors under the `branding` key:
+1. Download the SlackerNews logo to the `assets` directory of the repository:
+
+    ```bash
+    curl -sL --create-dirs -o assets/logo.png https://uploads-ssl.webflow.com/6310ad0e6a18aa1620da6ae8/6330e04f42bc6a7ba03b4725_snicon.png
+    ```
+
+1. In `theme.yaml`, set the portal title, colors, and logo under the `branding` key:
 
     ```yaml
     branding:
       title: "SlackerNews Enterprise Portal"
       primaryColor: "#fd9431"
       secondaryColor: "#297372"
+      logo: assets/logo.png
     ```
+
+    The logo appears in the portal header. The title appears on the sign-in page and in the browser tab.
 
     For all of the branding fields, see [Customize portal branding](/vendor/enterprise-portal-v2-branding).
 
@@ -172,7 +181,7 @@ Customize the look and feel of the Enterprise Portal and add a post-installation
 1. Commit and push your changes to `main`:
 
     ```bash
-    git add theme.yaml pages/installation/helm.md
+    git add theme.yaml assets/logo.png pages/installation/helm.md
     git commit -m "Brand the SlackerNews portal"
     git push
     ```
@@ -207,7 +216,7 @@ Create a test customer:
 
 Log in to the Enterprise Portal as the customer to get the Helm CLI installation instructions:
 
-1. On the customer's page, go to the **Enterprise Portal access** tab.
+1. On the customer's page, go to the **Enterprise Portal access** tab. New applications have Enterprise Portal access turned on for all customers, so you don't need to turn it on for this customer.
 
 1. Click **Login as customer**. The Enterprise Portal opens in a new tab, logged in as the customer.
 
@@ -215,7 +224,7 @@ Log in to the Enterprise Portal as the customer to get the Helm CLI installation
 
     For your production application, this is where you could invite your customers' users so they can access the Enterprise Portal. For more information, see [Manage customer access](/vendor/enterprise-portal-v2-invite).
 
-1. In the portal navigation, go to **Installation > Existing Cluster (Helm)**. The page shows the title and colors that you set in `theme.yaml`.
+1. In the portal navigation, go to **Installation > Existing Cluster (Helm)**. The header shows the logo that you set in `theme.yaml`, and buttons use your primary color.
 
     :::note
     The installation pages that are displayed in the Enterprise Portal depend on the **Install types** enabled for the customer.
