@@ -8,14 +8,14 @@ This topic provides solutions for common issues when setting up and using the ne
 
 ## Repository not showing in dropdown
 
-If a repository doesn't appear when linking content or Terraform repos, the Replicated GitHub App likely doesn't have access to it. Update permissions in GitHub: Settings > Integrations > Applications > Replicated > Configure > Repository access. After updating, return to the Content tab and the repository should appear.
+If a repository doesn't appear when linking content or Terraform repos, the Replicated GitHub App likely doesn't have access to it. Click **Update GitHub App permissions** on the Content tab, or go to your GitHub installation settings (`https://github.com/settings/installations`), and grant the Replicated GitHub App access to the repository. After updating, return to the Content tab and the repository should appear.
 
 ## Changes not appearing
 
 GitHub integration automatically syncs on push. If changes aren't appearing:
 
 - Check the sync status in the Content tab
-- Trigger manual sync from the Content tab (click "Sync")
+- Trigger manual sync from the Content tab (click **Sync all**)
 
 API manual sync (see [Connect a Git repo](/vendor/enterprise-portal-v2-connect-repo) for how to get your `REPO_ID`):
 
@@ -45,13 +45,12 @@ For more information, see [Manage content versions](/vendor/enterprise-portal-v2
 
 ## Local preview "Page not found"
 
-- Branch names with `/` (like `feature/foo` or `draft/2.1.3`) are treated as nested URL path segments in the preview. Use flat branch names (like `draft-2.1.3`) to avoid this.
 - The `main` branch is hidden from the version list when other branches exist. If you only have `main`, it shows as the sole version. If you have other branches, navigating to a URL with `/main/` in the path returns a 404.
 - Uncommitted changes only appear on your currently checked-out branch. Other branches serve their last committed state.
 
 ## Local preview: "content path does not exist"
 
-The preview command's example path is a placeholder. If you see `content path does not exist: /path/to/repo`, you ran the example literally. Replace `/path/to/repo` with the absolute path to your locally cloned content repo, for example `~/repos/acme-enterprise-portal-content`. See [Local preview](/vendor/enterprise-portal-v2-access#local-preview).
+The preview command's example path is a placeholder. If you see `content path does not exist: /path/to/your-content-repo`, you ran the example literally. Replace `/path/to/your-content-repo` with the absolute path to your locally cloned content repo, for example `~/repos/acme-enterprise-portal-content`. See [Local preview](/vendor/enterprise-portal-v2-access#local-preview).
 
 ## Helm chart reference docs not generating
 
@@ -69,7 +68,7 @@ The preview command's example path is a placeholder. If you see `content path do
 
 ## Terraform proxy registry not working
 
-- Verify the GitHub App is installed and has access to the Terraform repo (**Enterprise Portal > Terraform**)
+- Verify the Replicated GitHub App has access to the Terraform repo (**Update GitHub App permissions** on the **Content** tab)
 - Confirm the Terraform repo is linked (this is a separate repo from the content repo)
 - Check the customer's license is active, not expired or archived
 - Ensure `version_label` on the channel release matches the git tag (with `v` prefix: version `1.0.0` requires tag `v1.0.0`)
@@ -96,7 +95,7 @@ The preview command's example path is a placeholder. If you see `content path do
 
 ## Customer invitation not received
 
-- Check the **Email History** on the customer's EP access tab for delivery status
+- Check the **Email History** on the customer's **Enterprise Portal access** tab for delivery status
 - Verify the customer's email domain is not blocked by **Domain Restrictions** (if enabled)
 - Check spam/junk folders. If using a custom email sender domain, confirm DKIM and Return-Path DNS records are verified
 - Enterprise Portal emails are sent through Postmark. If the customer's mail filter blocks unknown senders, ask their IT team to allow Postmark's outbound transactional IP ranges. For the current list, see [IPs for Firewalls](https://postmarkapp.com/support/article/800-ips-for-firewalls) in the Postmark documentation
@@ -118,6 +117,4 @@ The Enterprise Portal login page surfaces these errors directly to the customer 
 
 ## Login footer showing Replicated branding
 
-- Customize the login page footer by setting `loginFooterText` and `loginFooterLinks` in your `theme.yaml`
-- On `*.enterpriseportal.app` domains (no custom domain), keeping a footer is recommended to avoid Google Safe Browsing flagging
-- On custom domains, you can remove the footer entirely by omitting the fields or setting `loginFooterText` to an empty string
+- Replace the footer text and links by setting `loginFooterText` and `loginFooterLinks` in your `theme.yaml`. See [Login page footer](/vendor/enterprise-portal-v2-branding#login-page-footer) in _Customize portal branding_

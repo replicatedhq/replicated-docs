@@ -11,7 +11,7 @@ For content customization (pages, navigation, MDX components), see [Customize po
 ## theme.yaml reference
 
 :::note
-All branding fields must be nested under the `branding:` key. Placing fields like `primaryColor` at the root level will cause a sync error. Only `customCSS` and `customCSSFile` go at the root level.
+All branding fields must be nested under the `branding:` key. Branding fields placed at the root level, such as `primaryColor`, are ignored without an error, so the portal keeps its default branding. Only `customCSS` and `customCSSFile` go at the root level.
 :::
 
 **Example:**
@@ -29,8 +29,8 @@ branding:
   background: minimal
   # defaultTheme: dark  # set to "light" if your branding is designed for light mode
 
-  # Login page footer. Customize or remove these to brand your login page.
-  # Warning: removing the login footer without a custom domain may cause
+  # Login page footer. Customize these to brand your login page.
+  # Warning: hiding the footer text without a custom domain may cause
   # your portal to be flagged by Google Safe Browsing.
   loginFooterText: "Secured by Acme Corp"
   loginFooterLinks:
@@ -68,15 +68,15 @@ customCSS: |
 | `contact` | string | Support contact info, max 255 chars |
 | `supportPortalLink` | URL | External support link, max 2048 chars (http/https only) |
 | `loginFooterText` | string | Login page footer text, max 255 chars. Omit to use defaults. Set to empty string to hide. |
-| `loginFooterLinks` | list | Login page footer links. Each item has `label` (string, max 255 chars) and `url` (http/https, max 2048 chars). Omit to use defaults. Set to empty list to hide. |
+| `loginFooterLinks` | list | Login page footer links. Each item has `label` (string, max 255 chars) and `url` (http/https, max 2048 chars). Omit, or set to an empty list, to use the defaults. |
 | `defaultTheme` | enum | Default color mode for new visitors: `light` or `dark`. When not set, defaults to `dark`. Customers can still toggle between light and dark mode; this setting controls the initial experience before they choose. |
 
 ## Login page footer
 
-By default, the login page shows a footer with "Secured by Enterprise Portal" and links to Privacy, Terms, and Contact pages on `enterpriseportal.app`. You can customize the text and links via `loginFooterText` and `loginFooterLinks` to point to your own pages.
+By default, the login page shows a footer with the text "Secured by Enterprise Portal" and links to Privacy and Terms pages on `enterpriseportal.app`, plus a Contact link. The Contact link goes to your `supportPortalLink` if you set one, otherwise to an email link for your `contact` value, otherwise to `enterpriseportal.app/contact`.
 
-On a custom domain, you can remove the footer entirely by omitting these fields or setting `loginFooterText` to an empty string. For how to add a custom domain, see [Configure a custom domain](/vendor/enterprise-portal-v2-domains).
+You can replace the text with `loginFooterText` and the links with `loginFooterLinks` to point to your own pages. To hide the footer text, set `loginFooterText` to an empty string. The footer links can't be hidden. If you omit `loginFooterLinks` or set it to an empty list, the default links are shown.
 
 :::caution
-On `*.enterpriseportal.app` domains (no custom domain), keeping the footer is recommended to avoid Google Safe Browsing flagging.
+If your portal uses the default `*.enterpriseportal.app` domain, keep the footer text to avoid Google Safe Browsing flagging the portal. For how to add a custom domain, see [Configure a custom domain](/vendor/enterprise-portal-v2-domains).
 :::

@@ -357,7 +357,7 @@ Enterprise Portal content supports Mustache-style templating with `\{\{ \}\}` sy
 | `\{\{ customer.id \}\}` | Customer ID |
 | `\{\{ channel.name \}\}` | Release channel (Stable, Beta, etc.) |
 | `\{\{ channel.slug \}\}` | URL-friendly channel identifier |
-| `\{\{ release.version \}\}` | Newest release on the customer's channel. This is not the docs version the customer selected |
+| `\{\{ release.version \}\}` | Most recently promoted release on the customer's channel. This is not the docs version the customer selected |
 | `\{\{ license.* \}\}` | Any field from the license object (e.g. `\{\{ license.id \}\}`, `\{\{ license.expiresAt \}\}`) |
 | `\{\{ entitlements.* \}\}` | Any entitlement value, built-in or custom (see [Conditionals](#conditionals)) |
 | `\{\{ branding.title \}\}` | Portal title from `theme.yaml` |
@@ -435,7 +435,7 @@ Apply `visible_when` on any navigation item in `toc.yaml`:
       include: [Stable, Beta]
       exclude: [Internal]
     customer_type:
-      include: [paid]
+      include: [prod]
 ```
 
 The server evaluates all three filter types (`entitlements`, `channel`, and `customer_type`). It rejects unrecognized filter dimensions (fail closed).
@@ -486,7 +486,7 @@ For information about creating custom license fields, see [Manage custom license
 
 #### License type visibility
 
-Use `customer_type` to show or hide content based on the customer's license type. Valid values are `community`, `trial`, and `paid`.
+Use `customer_type` to show content only to customers with specific license types. Valid values are `prod` (a paid license), `trial`, `dev` (a development license), and `community`. Write `prod` for paid customers. The value `paid` does not match any license.
 
 This is useful when you have different content needs for different tiers. For example, you might show upgrade prompts to trial users, or restrict advanced documentation to paid customers only.
 
@@ -496,7 +496,7 @@ This is useful when you have different content needs for different tiers. For ex
   page: pages/production-deploy.md
   visible_when:
     customer_type:
-      include: [paid]
+      include: [prod]
 
 # Show to trial and community customers
 - title: Upgrade to Paid
@@ -506,7 +506,7 @@ This is useful when you have different content needs for different tiers. For ex
       include: [trial, community]
 ```
 
-Like `channel`, `customer_type` supports both `include` and `exclude` lists.
+Unlike `channel`, `customer_type` supports only an `include` list. An `exclude` list under `customer_type` is ignored, so the content stays visible to every license type. To hide content from one license type, list every other type in `include`.
 
 ### Page-level visibility (frontmatter)
 
@@ -597,7 +597,7 @@ The tag expands to a URL that authenticates the customer with their session and 
 The path inside the tag is relative to the repo root and must start with `assets/`.
 
 :::note
-Any asset referenced by an `\{\{asset\}\}` tag on a page that a customer can see is downloadable by that customer. The visibility of the referencing page controls asset access, not the file path or directory structure. A page with `hidden: true` does not authorize asset downloads. To limit an asset to specific customers, wrap the asset reference in `\{\{#if entitlements.<name>\}\}` or `\{\{#ifEquals\}\}`, or put the asset reference on a page that uses `visible_when`. Don't rely on `\{\{#if\}\}` over `license`, `customer`, or `channel` values to restrict a download. See [Per-customer asset delivery](#per-customer-asset-delivery).
+Any asset referenced by an `\{\{asset\}\}` tag on a page that a customer can see is downloadable by that customer. The visibility of the referencing page controls asset access, not the file path or directory structure. A page with `hidden: true` does not authorize asset downloads. To limit an asset to specific customers, wrap the asset reference in a template conditional, or put the asset reference on a page that uses `visible_when`. See [Per-customer asset delivery](#per-customer-asset-delivery).
 :::
 
 ### Embed images
@@ -635,7 +635,7 @@ When an image is left out, or can't be fetched while the PDF is generated, the P
 
 ### Per-customer asset delivery
 
-To deliver different assets to different customers, combine `\{\{asset\}\}` with template conditionals. The conditional controls which customers see the download link. With `entitlements` and `ifEquals` conditionals, only customers who can see the link can download the file:
+To deliver different assets to different customers, combine `\{\{asset\}\}` with template conditionals. The conditional controls which customers see the download link, and only customers who can see the link can download the file. The portal checks the conditionals on the page again when a customer requests the file, so a direct request for an asset outside the customer's conditionals fails:
 
 ```text
 ## Resources

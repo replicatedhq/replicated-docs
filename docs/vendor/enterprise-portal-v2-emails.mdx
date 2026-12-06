@@ -7,7 +7,7 @@ The Enterprise Portal is Beta. Features described on this page are subject to ch
 This topic describes how to configure and customize the emails sent to your customers through the Enterprise Portal, including setting up a verified sender address, customizing email templates, and viewing email delivery history.
 
 :::note
-A custom email sender and template editing require additional access. Contact your Replicated account representative.
+The **Customer Emails** tab, which includes a custom email sender, template editing, and org-wide email history, requires additional access. Contact your Replicated account representative. Without it, the Enterprise Portal still sends its default emails from a Replicated-branded address.
 :::
 
 ## Configure email sender {#configure-email-sender}
@@ -18,7 +18,7 @@ To configure a custom email sender:
 
 1. In the Vendor Portal, go to **Enterprise Portal > Customer Emails**.
 
-1. For **Email Sender Verification**, in **From email address**, add the email address that you want to use as the sender for all system notifications sent to your customers, then click **Continue**.
+1. In **Email Sender Configuration**, in **From email address**, add the email address that you want to use as the sender for all system notifications sent to your customers, then click **Configure DKIM**.
 
 1. Follow the steps in the wizard to verify the domain by adding the DKIM and Return-Path DNS records to your domain registrar.
 
@@ -122,7 +122,7 @@ Customers can also receive `release.available` webhook events to start upgrade p
 Track all emails sent to customers through the Enterprise Portal:
 
 - Per-customer: **Customers > [Customer Name] > Enterprise Portal access > Email History**
-- Org-wide: **Enterprise Portal > Customer Emails**
+- Org-wide: **Enterprise Portal > Customer Emails**. If your team doesn't have access to the **Customer Emails** tab, org-wide history appears on **Enterprise Portal > Customer Access** instead.
 
 Email history shows the recipient, subject, type (invite, magic link, etc.), delivery status, and timestamp.
 

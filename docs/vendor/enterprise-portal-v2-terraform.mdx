@@ -5,7 +5,7 @@ Terraform module distribution in the Enterprise Portal is Alpha. It's available 
 :::
 
 :::note
-Terraform module distribution is a premium feature available to teams on the Business or Enterprise pricing plan, and requires the `Terraform Modules in Enterprise Portal` feature flag enabled for your team. If you don't see the **Terraform** tab in Enterprise Portal, contact your Replicated account representative.
+Terraform module distribution must be turned on for your team by Replicated. If you don't see the **Terraform** tab in Enterprise Portal, contact your Replicated account representative.
 :::
 
 Enterprise Portal provides two complementary capabilities for distributing Terraform modules:
@@ -17,7 +17,7 @@ Enterprise Portal provides two complementary capabilities for distributing Terra
 
 Terraform features require two setup steps on the vendor side before customers see anything:
 
-1. **Feature flag enablement**: A Replicated admin enables the `Terraform Modules in Enterprise Portal` flag for your team. Contact your Replicated account representative to request this.
+1. **Turn on Terraform for your team**: Replicated turns on Terraform module distribution for your team. Contact your Replicated account representative to request this.
 1. **Link a Terraform repository**: In the **Terraform** tab, link the GitHub repo containing your Terraform modules (see [Proxy Registry Vendor Setup](#vendor-setup) below).
 
 ## Controlling which customers see Terraform content
@@ -70,11 +70,11 @@ Reference Terraform modules in your content repo's `toc.yaml`:
 ```
 
 - Uses standard Terraform module source syntax (double slash `//` for subdirectories)
-- `ref` specifies the Git ref (tag, branch, or commit)
+- `ref` specifies the Git ref (tag, branch, or commit). It is required. A module source without `?ref=` fails to sync
 - Control visibility per customer using `visible_when` entitlements
 - The GitHub App installation used for your content repo must also have access to the Terraform module repo
 
-For each module, Enterprise Portal parses `variables.tf`, `outputs.tf`, `versions.tf`, and `README.md`, then generates reference documentation for requirements, inputs, outputs, and AI-generated usage examples.
+For each module, Enterprise Portal parses `variables.tf`, `outputs.tf`, `versions.tf`, and `README.md`, then generates reference documentation for requirements, inputs, outputs, and AI-generated usage examples. To generate the usage examples and descriptions, Replicated sends the module's `README.md`, variables, outputs, and `main.tf` to Anthropic's Claude API.
 
 :::note
 AI-generated usage examples and descriptions are produced asynchronously. You may see "Generating..." placeholders for a few minutes after sync. Refresh the page once processing completes.
@@ -88,15 +88,15 @@ Enterprise Portal acts as a **Terraform module proxy registry**, allowing custom
 
 **Step 1: Install Replicated GitHub App**
 
-If you've already connected a content repo, your GitHub App installation may already cover the Terraform repo. Confirm that the Terraform repo is included in the app's repo access list. If not, go to **Enterprise Portal > Terraform** and click **Install GitHub App** to add or update access.
+If you've already connected a content repo, your GitHub App installation may already cover the Terraform repo. Confirm that the Terraform repo is included in the app's repo access list. If not, use **Update GitHub App permissions** on the **Content** tab to add access. If your team hasn't connected GitHub yet, connect it from the **Content** tab first. See [Connect a Git repo](/vendor/enterprise-portal-v2-connect-repo).
 
 **Step 2: Link the Terraform repo**
 
 In the **Terraform** tab (next to Content in the Vendor Portal), use the **Terraform Repository** card to link your repo:
 
-1. Click **Link Terraform Repository**
+1. Click **Link Terraform repository**
 1. Select your GitHub org and the repo containing your Terraform modules
-1. Save
+1. Click **Link repository**
 
 This is a **separate** repo from your content repo. Unlike the content repo, Enterprise Portal doesn't clone or parse the Terraform repo for content syncing. The link is used to generate short-lived GitHub tokens at runtime when customers fetch modules via the proxy registry.
 
