@@ -1,0 +1,21 @@
+docs/vendor/packaging-private-images-gar-wif.md
+  s_09ac51cdcc3540::t_89e135fdf3a5fa 5-6
+docs/vendor/packaging-private-images.md
+  s_09ac51cdcc3540::t_713e53a4428d36 234-235
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "af73826a160949d69cd62921f65c8cd857e3d2b0",
+  "prompts": {},
+  "sessions": {
+    "s_09ac51cdcc3540": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22ffe-ec75-7fa2-ba4b-d1cceda48c13",
+        "model": "unknown"
+      },
+      "human_author": "Mikhail Swift <mikhail@replicated.com>"
+    }
+  }
+}

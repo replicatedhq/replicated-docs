@@ -1,0 +1,28 @@
+embedded-cluster/embedded-custom-host-preflights.mdx
+  s_772f38bebbeaaa::t_dfe4b4c3275aec 46-108
+  s_772f38bebbeaaa::t_64ba5941833ddd 1-45,109-119
+docs/vendor/preflight-host-preflights.md
+  s_772f38bebbeaaa::t_7976a2d91e47d6 5
+embedded-cluster/embedded-overview.mdx
+  s_772f38bebbeaaa::t_d72f058447cb59 94
+embedded-cluster/embedded-using.mdx
+  s_772f38bebbeaaa::t_8e14648f2b4a28 62-63
+sidebarEmbeddedCluster.js
+  s_772f38bebbeaaa::t_5a80913e8d43e6 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b694e50bc3e70966c8ea5d0be40538d821481d3a",
+  "prompts": {},
+  "sessions": {
+    "s_772f38bebbeaaa": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1efbe-774d-7e71-aa90-26ec610df7f6",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Noah Campbell <noah.edward.campbell@gmail.com>"
+    }
+  }
+}

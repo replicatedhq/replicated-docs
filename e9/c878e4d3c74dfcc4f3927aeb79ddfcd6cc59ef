@@ -1,0 +1,19 @@
+docs/vendor/enterprise-portal-v2-self-serve-signup.mdx
+  s_13a182596d80d4::t_f8e5535748f04e 17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e9c878e4d3c74dfcc4f3927aeb79ddfcd6cc59ef",
+  "prompts": {},
+  "sessions": {
+    "s_13a182596d80d4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_13a182596d80d4",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

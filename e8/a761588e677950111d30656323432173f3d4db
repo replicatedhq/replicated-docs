@@ -1,0 +1,19 @@
+docs/vendor/enterprise-portal-v2-invite.mdx
+  s_2760f1d5477f9b::t_9054407d034aeb 97,99,105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e8a761588e677950111d30656323432173f3d4db",
+  "prompts": {},
+  "sessions": {
+    "s_2760f1d5477f9b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_2760f1d5477f9b",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
