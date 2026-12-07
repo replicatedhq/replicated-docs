@@ -1,0 +1,35 @@
+docs/vendor/enterprise-portal-about.mdx
+  s_4f91eaf9a2fc26::t_a08e8fc793b0ac 6
+docs/vendor/enterprise-portal-access.mdx
+  s_4f91eaf9a2fc26::t_f79e7d7d883cb4 6
+docs/vendor/enterprise-portal-configure.mdx
+  s_4f91eaf9a2fc26::t_10b2b88b04eba0 6
+docs/vendor/enterprise-portal-invite.mdx
+  s_4f91eaf9a2fc26::t_3a5fdd564bad93 6
+docs/vendor/enterprise-portal-self-serve-signup.mdx
+  s_4f91eaf9a2fc26::t_4c7344607b78d7 6
+docs/vendor/enterprise-portal-use.mdx
+  s_4f91eaf9a2fc26::t_c313395bc1513c 6
+docs/vendor/packaging-kots-versions.md
+  s_4f91eaf9a2fc26::t_4507611f415a97 47
+docs/vendor/security-center-enable-customer-access.mdx
+  s_4f91eaf9a2fc26::t_411b1e12b8160b 46
+sidebars.js
+  s_4f91eaf9a2fc26::t_a177084f0e32a6 202
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "606976a3be1d7b7c55a09fa97e66d775db0a1dec",
+  "prompts": {},
+  "sessions": {
+    "s_4f91eaf9a2fc26": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_4f91eaf9a2fc26",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
