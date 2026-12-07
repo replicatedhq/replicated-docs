@@ -1,0 +1,19 @@
+docs/vendor/licenses-customer-credentials.mdx
+  s_f03fccdb7f168f::t_597fdf1592b73e 7,15,21-23,31,43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "43fbf66f38aaec4a78f2d13fb0b7d1db66be6330",
+  "prompts": {},
+  "sessions": {
+    "s_f03fccdb7f168f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_f03fccdb7f168f",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

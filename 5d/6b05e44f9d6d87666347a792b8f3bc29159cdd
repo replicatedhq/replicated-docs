@@ -1,0 +1,21 @@
+docs/vendor/licenses-automate-customer-management.mdx
+  s_4c2ae4b593a14e::t_57c75bd1e4ea39 207
+docs/vendor/releases-creating-customer.mdx
+  s_4c2ae4b593a14e::t_66ec8e95bbca42 103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5d6b05e44f9d6d87666347a792b8f3bc29159cdd",
+  "prompts": {},
+  "sessions": {
+    "s_4c2ae4b593a14e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_4c2ae4b593a14e",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
