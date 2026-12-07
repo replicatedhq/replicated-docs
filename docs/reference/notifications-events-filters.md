@@ -514,6 +514,31 @@ The Egress Threshold Reached event evaluates the current calendar month's regist
 }
 ```
 
+### Product Release Published
+
+When a version of a selected Replicated product becomes available. The notification includes the product name, version, and a link to the release notes.
+
+New subscriptions apply to future releases. A release can trigger an alert when it becomes the latest available version of a product. If several versions become available in the same catalog refresh, only the newest version can trigger an alert.
+
+#### Filters
+
+| Filter | JSON key | Required | Description |
+|--------|----------|----------|-------------|
+| Products | `components` | **Yes** | Select one or more products. Replicated SDK (`sdk`) and Vendor Portal (`vendor-platform`) are available to all teams. Embedded Cluster v2 (`ec-v2`), Embedded Cluster v3 (`ec-v3`), KOTS (`kots`), and kURL (`kurl`) are available based on your team's entitlements. |
+
+The Vendor Portal can release several times a day, so selecting it can generate several notifications in a day.
+
+#### JSON definition
+
+```json
+{
+  "eventType": "platform.product_release_published",
+  "filters": {
+    "components": ["sdk"]
+  }
+}
+```
+
 ## Release events
 
 ### Release Created
