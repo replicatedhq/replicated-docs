@@ -290,8 +290,11 @@ A customer represents one of your end customers. Each customer has a license, an
 Create a development customer assigned to the Unstable channel, with Embedded Cluster installations enabled:
 
 ```bash
-replicated customer create --name "Example Customer" --channel Unstable --type dev --embedded-cluster-download
+replicated customer create --name "Example Customer" --channel Unstable --type dev \
+  --embedded-cluster-download --kots-install=false --kurl-install=false
 ```
+
+The `--kots-install=false` and `--kurl-install=false` flags turn off the KOTS and kURL installation methods, which this quick start doesn't use.
 
 ## Create a VM
 
