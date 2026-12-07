@@ -1,0 +1,19 @@
+docs/vendor/quick-start.mdx
+  s_a1bc5d2ad9c0aa::t_b15ff3fb4d8089 293-294,297-298
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7eac9310af83fcf8f40df881e24aadeba77bdef9",
+  "prompts": {},
+  "sessions": {
+    "s_a1bc5d2ad9c0aa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_a1bc5d2ad9c0aa",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
