@@ -9,6 +9,12 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.07-3<span data-release-version="v2026.12.07-3" />
+
+Released on December 7, 2026
+
+### Bug Fixes {#bug-fixes-v2026-12-07-3}
+* Fixed an issue in Enterprise Portal local preview where selecting a customer showed a "Customer releases unavailable" message and no content.
 ## v2026.12.04-8<span data-release-version="v2026.12.04-8" />
 
 Released on December 4, 2026
