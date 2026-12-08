@@ -10,7 +10,11 @@ Community licenses are supported for applications that are installed with Embedd
 
 ## Upgrade a community user to another license type {#upgrade}
 
-To move a community user to a paid or trial license, change the license type of their customer in the Vendor Portal. Installations pick up the new type the next time they sync the license, without a reinstall.
+To move a community user to a paid or trial license, change the license type of their customer in the Vendor Portal. The installation keeps its license and doesn't need a reinstall. How the customer applies the new type depends on the installer:
+
+* **KOTS, kURL, and Embedded Cluster v2:** Sync the license, then deploy the new **License Change** version. See [Update licenses in the Admin Console](/enterprise/updating-licenses).
+* **Embedded Cluster v3:** Refresh the license. This redeploys the current application version with the saved configuration. See [Refresh the license](/embedded-cluster/v3/embedded-manage-nodes#refresh-license).
+* **Helm CLI:** There is no admin console. Chart values update when the customer pulls the chart again and runs `helm upgrade`. See [Helm installations](/vendor/licenses-about#helm-installations) in _About customers and licensing_.
 
 A license type change applies to every installation that uses the license. If several users install with the same community license, changing its type upgrades all of them. To upgrade users one at a time, create a separate customer with its own community license for each user.
 
@@ -27,7 +31,9 @@ exceptions:
 
 ## Community license Admin Console branding
 
-For applications installed with KOTS, the branding in the admin console for community users differs in the following ways. The Embedded Cluster v3 Admin Console doesn't show this branding. Its **License** page lists the license type.
+In Embedded Cluster 3.24.0 or later, the admin console shows a **Community Edition** label in the navigation bar, on the **License** page, on the login page, and in the install, upgrade, and restore wizards. Earlier Embedded Cluster v3 versions don't show this label.
+
+For applications installed with KOTS, the branding in the admin console for community users differs in the following ways.
 
 * The navigation bar shows a **Community Edition** label next to the application logo.
 
