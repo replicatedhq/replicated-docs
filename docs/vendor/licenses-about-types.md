@@ -12,7 +12,7 @@ Community licenses are supported for applications that are installed with Embedd
 
 To move a community user to a paid or trial license, change the license type of their customer in the Vendor Portal. The installation keeps its license and doesn't need a reinstall. How the customer applies the new type depends on the installer:
 
-* **KOTS, kURL, and Embedded Cluster v2:** Sync the license, then deploy the new **License Change** version. See [Update licenses in the Admin Console](/enterprise/updating-licenses).
+* **KOTS, kURL, and Embedded Cluster v2:** Sync the license, then deploy the new **License Change** version which will redeploy the current application version. See [Update licenses in the Admin Console](/enterprise/updating-licenses).
 * **Embedded Cluster v3:** Refresh the license. This redeploys the current application version with the saved configuration. See [Refresh the license](/embedded-cluster/v3/embedded-manage-nodes#refresh-license).
 * **Helm CLI:** There is no admin console. Chart values update when the customer pulls the chart again and runs `helm upgrade`. See [Helm installations](/vendor/licenses-about#helm-installations) in _About customers and licensing_.
 
