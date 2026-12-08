@@ -14,6 +14,9 @@ Allow potential customers to sign up for a trial or community license directly f
    - **Expiration**: How long the trial license is valid (e.g., 30 days)
    - **License type**: Trial or Community
    - **Install methods**: Which installation methods are enabled (Helm, Embedded Cluster (single-node or multi-node), Helm Air Gap, Embedded Cluster Air Gap). KOTS and kURL can't be enabled for self-service licenses.
+   - **Support Bundle Upload**: Sets the **Support Bundle Upload Enabled** license field, which lets Embedded Cluster customers upload support bundles directly from the Admin Console. It is on by default and available only when Embedded Cluster is selected. For more information, see [Enable support bundle uploads](/vendor/support-enabling-direct-bundle-uploads).
+
+     This setting doesn't control support bundle uploads in the Enterprise Portal. Customers of every install type can upload support bundles from the portal's **Support Bundles** page. To remove uploads from the portal, edit the support bundles page in your content repo (`pages/support/bundles.md` in the default template) and remove the `<SupportBundleUpload />` component.
    - [Built-in license fields](/vendor/licenses-using-builtin-fields), such as install types, come from these settings. [Custom license fields](/vendor/licenses-adding-custom-fields) use each field's default value. To give a customer a different value after they sign up, see [Update custom license field values](/vendor/licenses-automate-customer-management#update-custom-license-field-values). Community licenses cannot enable Embedded Cluster Air Gap. Embedded Cluster Air Gap is available only when the vendor team is entitled to air gap.
 1. Optionally add a **Terms & Conditions URL** that users must acknowledge during signup
 1. Enable the signup flow
@@ -58,6 +61,6 @@ When a customer visits the signup URL:
 ## Managing signups
 
 - **Pending Trials:** New signups appear in the **Pending Trials** section of the Vendor Portal until they complete email verification and become active customers
-- **Pending signup alert:** A banner appears in the Vendor Portal when there are signups that haven't verified their email yet. No approval is needed. Verified signups become customers automatically
+- **No approval step:** Verified signups become customers automatically
 - **Custom field responses:** View the data collected from custom signup fields in the Pending Trials section
-- **Notifications:** Use `customer.created` event notifications to get alerted when a new trial customer signs up
+- **Notifications:** Use the **Pending Self-Service Signup** (`customer.pending_signup`) notification event to get alerted when someone submits the signup form, and `customer.created` to get alerted when their email is verified and the customer is created
