@@ -9,6 +9,12 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.08-5<span data-release-version="v2026.12.08-5" />
+
+Released on December 8, 2026
+
+### Bug Fixes {#bug-fixes-v2026-12-08-5}
+* Vendor Portal could get stuck loading team settings after a session expired, now the portal now opens sign-in and returns users to the page they were trying to open.
 ## v2026.12.08-3<span data-release-version="v2026.12.08-3" />
 
 Released on December 8, 2026
