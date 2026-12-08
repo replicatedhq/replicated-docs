@@ -183,15 +183,22 @@ const config = {
                 label: 'Compatibility Matrix',
               },
               {
+                to: '/embedded-cluster/v3/embedded-overview',
+                label: 'Embedded Cluster v3',
+              },
+              {
+                to: '/embedded-cluster/v2/embedded-overview',
+                label: 'Embedded Cluster v2',
+              },
+              {
                 type: 'doc',
-                docId: 'embedded-overview',
-                docsPluginId: 'embedded-cluster',
-                label: 'Embedded Cluster',
+                docId: 'vendor/enterprise-portal-v2-about',
+                label: 'Enterprise Portal',
               },
               {
                 type: 'doc',
                 docId: 'vendor/enterprise-portal-about',
-                label: 'Enterprise Portal',
+                label: 'Enterprise Portal (Classic)',
               },
               {
                 type: 'doc',

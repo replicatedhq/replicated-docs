@@ -396,11 +396,29 @@ Your dedicated endpoint is acme.example.com
 
 Quote the comparison value with double or single quotes. Supports nesting.
 
+**`\{\{else\}\}`**: Add an `\{\{else\}\}` branch to `\{\{#if\}\}` or `\{\{#ifEquals\}\}` to show different content when the condition fails.
+
+```text
+{{#if entitlements.isHAEnabled}}
+Deploy three replicas for high availability.
+{{else}}
+Deploy a single replica.
+{{/if}}
+```
+
+**`\{\{#unless\}\}`**: Show content when an entitlement is false. `\{\{#unless\}\}` works only with `entitlements.*` values.
+
+```text
+{{#unless entitlements.isAirgapSupported}}
+Your license doesn't include air gap installations. Contact us to add them.
+{{/unless}}
+```
+
 ### Entitlements
 
 Entitlements are accessible as `\{\{ entitlements.<name> \}\}` for interpolation and `\{\{#if entitlements.<name>\}\}` for conditionals. There are two kinds:
 
-- **Built-in flags**: Set on the license through the Vendor Portal: `isHelmInstallEnabled`, `isAirgapSupported`, `isEmbeddedClusterDownloadEnabled`, `isEmbeddedClusterMultiNodeEnabled`, `isKotsInstallEnabled`, `isKurlInstallEnabled`, `isHelmAirgapEnabled`
+- **Built-in flags**: Set on the license through the Vendor Portal: `isHelmInstallEnabled`, `isAirgapSupported`, `isEmbeddedClusterDownloadEnabled`, `isEmbeddedClusterMultiNodeEnabled`, `isKotsInstallEnabled`, `isKurlInstallEnabled`, `isHelmAirgapEnabled`, `isSupportBundleUploadSupported`, `isDisasterRecoverySupported`, `isSecurityCenterEnabled`
 - **Custom entitlements**: Any that you define (e.g. `isHAEnabled`, `isEnterpriseEnabled`)
 
 Example:
@@ -462,9 +480,11 @@ The following permissions are available:
 | `canInviteUser` | Can invite users to the portal team |
 | `canRemoveUser` | Can remove users from the portal team |
 | `canManageServiceAccts` | Can create or revoke service accounts |
+| `canReadServiceAcctTokens` | Can view service account tokens |
 | `canUploadBundles` | Can upload support bundles |
+| `canDownloadRawScan` | Can download raw security scan results. Resolves to true when the customer can view Security Center and you allow raw security scan downloads in Portal Features. |
 
-The portal places permissions in the `entitlements` namespace, so they work in both `visible_when` conditions and `\{\{ entitlements.canViewSecurity \}\}` template expressions. `canViewSecurity` is the most useful permission for content gating, because it follows whether the customer has Security Center. The other four permissions resolve to `true` for all portal users.
+The portal places permissions in the `entitlements` namespace, so they work in both `visible_when` conditions and `\{\{ entitlements.canViewSecurity \}\}` template expressions. `canViewSecurity` is the most useful permission for content gating, because it follows whether the customer has Security Center. `canDownloadRawScan` also follows your Security Center settings. The other permissions resolve to `true` for all portal users.
 
 #### Custom license fields
 

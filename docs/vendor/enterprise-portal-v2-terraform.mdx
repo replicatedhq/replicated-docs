@@ -153,7 +153,7 @@ Versions are gated by the existing release/channel system:
 
 - Vendor promotes releases to channels with `version_label` values
 - Customer's license is assigned to a channel
-- The proxy only returns versions from releases on the customer's channel
+- The proxy only returns versions from releases on the customer's default channel. Releases without a version label are skipped
 - Licenses pinned to a specific channel sequence see only versions up to that sequence
 
 ### Current limitations

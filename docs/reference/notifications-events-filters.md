@@ -489,7 +489,7 @@ The following frequency options control how often the notification triggers:
 
 ## Platform events
 
-Platform events are account-level events that are not scoped to a single application instance, customer, release, or channel.
+Platform events are account-level events that are not scoped to a single application instance, customer, channel, or release of your application.
 
 ### Egress Threshold Reached
 
@@ -510,6 +510,33 @@ The Egress Threshold Reached event evaluates the current calendar month's regist
   "eventType": "platform.egress_threshold_reached",
   "filters": {
     "thresholdTiB": "5"
+  }
+}
+```
+
+### Product Release Published
+
+When a version of a selected Replicated product becomes available. The notification includes the product name, version, and a link to the release notes.
+
+New subscriptions apply to future releases. A release can trigger an alert when it becomes the latest available version of a product. If several versions become available in the same catalog refresh, only the newest version can trigger an alert.
+
+#### Filters
+
+| Filter | JSON key | Required | Description |
+|--------|----------|----------|-------------|
+| Products | `components` | **Yes** | Select one or more products. Replicated SDK (`sdk`) and Vendor Portal (`vendor-platform`) are available to all teams. Embedded Cluster v2 (`ec-v2`), Embedded Cluster v3 (`ec-v3`), KOTS (`kots`), and kURL (`kurl`) are available based on your team's entitlements. |
+
+The Vendor Portal can release several times a day, so selecting it can generate several notifications in a day.
+
+If you create or update a subscription with the Replicated CLI or Vendor API and include a product that your team is not entitled to, the request is rejected and the subscription is not saved.
+
+#### JSON definition
+
+```json
+{
+  "eventType": "platform.product_release_published",
+  "filters": {
+    "components": ["sdk"]
   }
 }
 ```

@@ -23,6 +23,16 @@ API manual sync (see [Connect a Git repo](/vendor/enterprise-portal-v2-connect-r
 replicated api post /v3/app/<APP_ID>/enterprise-portal/content-repos/<REPO_ID>/sync
 ```
 
+## Content sync failed
+
+When a branch fails to sync, the Content tab shows the error under that branch. The message starts with the step that failed:
+
+- `failed to clone repo`: The Replicated GitHub App can't read the repository. Confirm that the app still has access to the repository. See [Repository not showing in dropdown](#repository-not-showing-in-dropdown).
+- `failed to sync toc.yaml`: `toc.yaml` is missing from the branch or isn't valid. Check the rest of the message for the field or navigation item that failed, fix it, and push again.
+- `failed to sync pages`: A page referenced in `toc.yaml` couldn't be read or processed. Check the rest of the message for the file path.
+
+Problems in `theme.yaml` don't stop a sync.
+
 ## A release shows the wrong content {#a-release-shows-the-wrong-content}
 
 - Confirm on the **Content** tab that the branch is synced.
@@ -51,6 +61,10 @@ For more information, see [Manage content versions](/vendor/enterprise-portal-v2
 ## Local preview: "content path does not exist"
 
 The preview command's example path is a placeholder. If you see `content path does not exist: /path/to/your-content-repo`, you ran the example literally. Replace `/path/to/your-content-repo` with the absolute path to your locally cloned content repo, for example `~/repos/acme-enterprise-portal-content`. See [Local preview](/vendor/enterprise-portal-v2-access#local-preview).
+
+## Local preview: "app required"
+
+If the preview command fails with `app required`, the CLI couldn't tell which application to preview. Pass `--app` with your application slug, set the `REPLICATED_APP` environment variable, add a `.replicated` file to your repo, or set a default with `replicated default app <slug>`.
 
 ## Helm chart reference docs not generating
 

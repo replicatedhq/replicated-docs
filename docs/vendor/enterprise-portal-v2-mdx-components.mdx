@@ -111,6 +111,23 @@ Option picker with its own look. `<OptionSelector>` remains supported, and exist
 
 The selection follows the same storage rules as `<Tabs>`. For more information, see [Keep a choice across pages](#keep-a-choice-across-pages).
 
+### `<ActionCards>` / `<ActionCard>`
+
+Shows a row of selectable cards. Selecting a card shows that card's content below the row, and the first card is selected by default. Use it to let customers choose between paths, such as diagnosing a problem or following a checklist.
+
+```mdx
+<ActionCards label="Choose a task">
+  <ActionCard title="Diagnose an issue" description="Collect a support bundle" icon="diagnostics">
+    Steps for collecting a support bundle...
+  </ActionCard>
+  <ActionCard title="Check readiness" description="Review the install checklist" icon="checklist">
+    Install checklist...
+  </ActionCard>
+</ActionCards>
+```
+
+`<ActionCards>` props: `label` (required, an accessible name for the group). `<ActionCard>` props: `title` (required), `description`, and `icon` (`diagnostics` or `checklist`, optional).
+
 ## Display
 
 ### `<CodeBlock>`
@@ -274,6 +291,19 @@ Renders one KOTS air gap download step by name. Props: `step` (required), `stepN
 Renders one kURL air gap install step by name. Props: `step` (required), `stepNumber` (optional). Use `step="download_assets"` or `step="install_kurl"`.
 
 For `<KotsInstallStep>`, `<KurlInstallStep>`, and `<KurlAirgapInstallStep>`, `step="install"` selects `install_kots` or `install_kurl`. `<KotsAirgapInstallStep>` only has `download_assets`, so `step="install"` has no target there.
+
+### `<LinuxInstallStep>` / `<HelmInstallStep>`
+
+Renders one online install step by name, so you can place your own content between steps. Props: `step` (required), `stepNumber` (optional). `<HelmInstallStep>` also accepts `charts` and `exclude`. For more information, see [Filtering charts in install instructions](#filtering-charts-in-install-instructions).
+
+* Embedded Cluster steps: `download_assets`, `extract_assets`, and `install`. `download` and `extract` are aliases for `download_assets` and `extract_assets`.
+* Helm steps: `export_credentials`, `create_values_file`, `install_preflight_plugin`, `run_preflight_checks`, and `install_chart`.
+
+### `<LinuxAirgapInstallStep>` / `<HelmAirgapInstallStep>`
+
+Renders one air gap install step by name. Props are the same as for `<LinuxInstallStep>` and `<HelmInstallStep>`. Some steps appear only for certain selections. Helm air gap instructions add `get_push_images`, and also `relocate_charts` when the customer's registry is offline. Embedded Cluster instructions add `get_push_images` when the customer pushes images to their own registry.
+
+If the step name doesn't match a step in the customer's generated instructions, the component renders nothing.
 
 ### `<KotsDownloadAssets />`
 
@@ -454,6 +484,10 @@ Renders a button that lets customers download their license file. The button app
 ### `<InstancesAndUpdates />`
 
 Renders the full instances and updates management page inline. Helm and Embedded Cluster instances expand into inline CLI commands. KOTS and kURL instances expand into guided Admin Console application-upgrade panels. Air gap Helm and Embedded Cluster instances with an available update get a Mark update complete button after their upgrade instructions have loaded. Air gap KOTS and kURL instances get the same button when the application bundle is downloadable. You cannot remove the button. Optional props: `kotsGuideHref`, `kurlGuideHref`, `kotsNamespace`, and `kurlNamespace`. `kotsNamespace` is the namespace where the Admin Console is running for KOTS card reopen commands. `kurlNamespace` is the same for kURL cards. Setting one does not change the other. A KOTS card links only to `kotsGuideHref` and a kURL card only to `kurlGuideHref`.
+
+### `<UpdatesCard />`
+
+Shows a summary of the customer's instances and how many have an update available, with a link to the instances and updates page. The default home page uses it. No props.
 
 ## Security components {#security-components}
 
