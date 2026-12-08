@@ -62,8 +62,6 @@ The `global.replicated` values schema contains the following fields:
 
 The registry adds these values so that a customer can install your chart with a plain `helm install`, without passing their license or registry credentials as install-time values. The added values give your templates and the Replicated SDK the customer's license and entitlements, the credentials to pull images through the Replicated registry and proxy registry, and details about the release that the customer pulled.
 
-The registry modifies a chart only when a customer pulls it with their own credentials. When you pull a chart with your Vendor Portal credentials, the registry serves the chart as it is in the release.
-
 When a customer pulls a chart, the registry unpacks the chart archive, makes the following changes, and packages a new archive:
 
 * **`values.yaml`**: Adds the `global.replicated` values described on this page. The registry adds these values to every chart in the release, whether or not the chart includes the Replicated SDK.
