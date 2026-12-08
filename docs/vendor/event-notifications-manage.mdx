@@ -19,7 +19,7 @@ To view notification subscriptions:
 
 The **Notifications > History** page shows all triggered notification events for the selected time period. You can filter the history to show only your notifications or filter by a specific notification, including deleted subscriptions. You can also click on an event to view details, such as the timestamp, the associated customer instance, and any error messages when applicable.
 
-For **Product Release Published** subscriptions, Replicated checks the selected products before each delivery attempt. If the product has been removed when Replicated checks, it cancels the alert. In **History**, filter by **Canceled** and expand an event to see the reason. Previously canceled alerts stay canceled after you re-add the product.
+For **Product Release Published** subscriptions, Replicated checks the subscription and your team's entitlements before each delivery attempt. Replicated cancels the alert if the subscription is disabled or deleted, the product is no longer selected, or your team has lost access to the product. In **History**, filter by **Canceled** and expand an event to see the reason. Previously canceled alerts stay canceled after you re-enable the subscription or re-add the product.
 
 To view notification history:
 

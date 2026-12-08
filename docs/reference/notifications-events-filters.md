@@ -489,7 +489,7 @@ The following frequency options control how often the notification triggers:
 
 ## Platform events
 
-Platform events are account-level events that are not scoped to a single application instance, customer, release, or channel.
+Platform events cover account-level activity such as registry egress and releases of Replicated products. For events about releases of your own application, see [Release events](#release-events).
 
 ### Egress Threshold Reached
 
@@ -527,6 +527,8 @@ New subscriptions apply to future releases. A release can trigger an alert when 
 | Products | `components` | **Yes** | Select one or more products. Replicated SDK (`sdk`) and Vendor Portal (`vendor-platform`) are available to all teams. Embedded Cluster v2 (`ec-v2`), Embedded Cluster v3 (`ec-v3`), KOTS (`kots`), and kURL (`kurl`) are available based on your team's entitlements. |
 
 The Vendor Portal can release several times a day, so selecting it can generate several notifications in a day.
+
+In the Vendor Portal, you can select only products your team is entitled to. When you use the Replicated CLI or Vendor API, Replicated rejects the entire create or update request if it includes a product outside your team's entitlements.
 
 #### JSON definition
 
