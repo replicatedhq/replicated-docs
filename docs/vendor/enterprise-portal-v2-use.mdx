@@ -149,7 +149,7 @@ To replace a token without interrupting an installation, create a new token on t
 
 - For Helm installs, run `helm registry login` with the new token and then redeploy with `helm upgrade`.
 - For KOTS, kURL, and Embedded Cluster v2 installs, open the **License** page in the Admin Console, click **Replace service account token**, and paste the new token. The Admin Console then syncs the license using the new token. This requires KOTS 1.125.0 or later (Embedded Cluster 2.7.4 or later), and an installation that was installed with a service account token rather than the license ID. Earlier versions, and installations that use the license ID, must be reinstalled to use a new token.
-- Embedded Cluster v3 doesn't support moving a running installation to a new token. Don't revoke a token that a running Embedded Cluster v3 installation uses.
+- For Embedded Cluster v3 installs, open the **License** page in the admin console, click **Replace service account token**, paste the new token, and click **Replace token and deploy**. This requires Embedded Cluster 3.24.0 or later. Earlier Embedded Cluster v3 versions can't move to a new token, so upgrade them before you revoke the old token. For more information, see [Replace a service account token](/embedded-cluster/v3/embedded-manage-nodes#replace-token).
 - Air gap installations don't use the token after installation, so there's nothing to move. Use the new token for your next download.
 
 Confirm the installed versions before you revoke a token that an installation depends on.
@@ -164,7 +164,7 @@ Revoking a token affects every system that authenticates with it. When a service
 
 If a token is shared outside your team or committed somewhere it shouldn't be, replace it as soon as possible. Create a new token, move each system that uses the exposed token to it as described in [Replace a token](#replace-a-token), and then revoke the exposed token. If nothing runs with the exposed token, revoke it right away.
 
-Embedded Cluster v3 installations can't move to a new token. If a running Embedded Cluster v3 installation uses the exposed token, revoking it stops that installation's update checks, license sync, and registry pulls. Weigh that against the exposure before you revoke.
+If a running Embedded Cluster v3 installation earlier than 3.24.0 uses the exposed token, it can't move to the new token, and revoking the exposed token stops that installation's update checks, license sync, and registry pulls. Weigh that against the exposure before you revoke.
 
 The token list shows when each token was last used. Use it to check for activity you don't expect.
 

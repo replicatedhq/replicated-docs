@@ -247,7 +247,7 @@ To manage invite and manage users in the Enterprise Portal:
 
 ### Manage service accounts
 
-Each service account has one token. Rotating the token invalidates the current token immediately. Installations that use it stop syncing their license and receiving updates until they're moved to the new token, so plan to move each installation as soon as you rotate. For how to move each type of installation, see [Replace a token](/vendor/enterprise-portal-v2-use#replace-a-token) in _Log in to and use the Enterprise Portal_. Embedded Cluster v3 installations can't move to a new token. For how tokens compare to the license ID, see [License IDs and service account tokens](/vendor/licenses-customer-credentials).
+Each service account has one token. Rotating the token invalidates the current token immediately. Installations that use it stop syncing their license and receiving updates until they're moved to the new token, so plan to move each installation as soon as you rotate. For how to move each type of installation, see [Replace a token](/vendor/enterprise-portal-v2-use#replace-a-token) in _Log in to and use the Enterprise Portal_. Embedded Cluster v3 installations earlier than 3.24.0 can't move to a new token, so the Enterprise Portal doesn't let you rotate a token that one of them uses. For how tokens compare to the license ID, see [License IDs and service account tokens](/vendor/licenses-customer-credentials).
 
 To manage service accounts in the Enterprise Portal:
 

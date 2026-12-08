@@ -135,6 +135,20 @@ Online upgrades check for a newer license. If that check fails, the command warn
 
 Upgrades, including license refresh through `upgrade --license`, are blocked while the cluster has exactly two primary hosts. For more information about host counts, see [Limitations](#limitations) in this document.
 
+### Replace a service account token {#replace-token}
+
+In Embedded Cluster 3.24.0 or later, an online installation that was installed with a service account token can move to a new token for the same service account without a reinstall. Customers do this after they rotate the token in the Classic Enterprise Portal, or after they create a new token on the same service account in the new Enterprise Portal.
+
+1. Open **License** in the admin console.
+1. Click **Replace service account token**.
+1. Paste the new token and click **Replace token and deploy**.
+
+The console verifies the new token with Replicated, updates the registry credentials on each node, and deploys the current application version with the saved configuration. The new token must belong to the same service account, application, and customer as the installed token. If the installed token was already rotated or revoked, the console reports that Replicated rejected it, and replacing the token restores update checks, license sync, and registry pulls.
+
+The option isn't available for air gap installations or for online installations that use offline updates. Air gap installations don't use the token after installation.
+
+Embedded Cluster v3 versions earlier than 3.24.0 can't move to a new token. Upgrade those installations to 3.24.0 or later before the token they use is rotated or revoked.
+
 ## High availability for multi-node clusters {#ha}
 
 The Kubernetes control plane becomes highly available (HA) with at least three controller nodes. Existing air gap installations require an additional step to complete HA setup. For more information about completing HA setup, see [Enable HA for an existing cluster](#enable-ha-existing) in this document.
