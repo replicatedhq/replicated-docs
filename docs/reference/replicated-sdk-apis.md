@@ -12,9 +12,9 @@ For information about how to develop against the Replicated SDK API with mock da
 
 ### GET /app/info
 
-List details about an application instance, including the app name, location of the Helm chart in the Replicated OCI registry, and details about the current application release that the instance is running.
+List details about an application instance, including the app name, location of the Helm chart in the Replicated OCI registry, and details about the current application release that the instance is running. 
 
-Use `isEmbeddedCluster` to detect an Embedded Cluster installation. When Embedded Cluster supplies installation metadata to the SDK, the response contains `embeddedClusterID` and, when available, `embeddedClusterVersion`. For a standard Helm installation, `isEmbeddedCluster` is `false` and the SDK omits the ID and version.
+If the installer supplies an Embedded Cluster ID, `isEmbeddedCluster` is `true` and the response includes `embeddedClusterID` and, when available, `embeddedClusterVersion`. Otherwise, `isEmbeddedCluster` is `false` and the response omits the ID and version.
 
 ```bash
 GET http://replicated:3000/api/v1/app/info
@@ -270,11 +270,9 @@ Response: Status `200` OK
 
 ### GET /license/info
 
-List license details, including the license ID, type, customer name, and assigned channel.
+List details about the license that was used to install, including the license ID, type, the customer name, and the channel the customer is assigned.
 
-Use this endpoint to read the built-in flags `isEmbeddedClusterMultiNodeEnabled` and `isDisasterRecoverySupported`. The SDK returns both as booleans across installation types. A value of `true` means the license enables multi-node Embedded Cluster installations or supports disaster recovery, respectively.
-
-On online installations, the SDK fetches current license details when your app calls this endpoint. If the request to Replicated fails, the SDK serves its cached license and sets the `X-Replicated-Served-From-Cache` response header to `true`. On air gap installations, the SDK reads the installed license. For the air gap update procedure, see [Air gap installations with Replicated installers](/vendor/licenses-about#air-gap-installations-with-replicated-installers).
+The response includes the built-in license flags `isEmbeddedClusterMultiNodeEnabled` and `isDisasterRecoverySupported` as booleans on all installation types.
 
 ```bash
 GET http://replicated:3000/api/v1/license/info
@@ -320,7 +318,7 @@ Response:
 
 ### GET /license/fields
 
-List custom license fields, including their names, descriptions, values, and signatures.
+List details about all the custom fields in the license that was used to install, including the field names, descriptions, values, and signatures.
 
 ```bash
 GET http://replicated:3000/api/v1/license/fields
@@ -354,7 +352,7 @@ Response:
 
 ### GET /license/fields/\{field_name\}
 
-List details about one custom license field, including its name, description, value, and signature.
+List details about one of the custom fields in the license that was used to install, including the field name, description, value, and signature.
 
 ```bash
 GET http://replicated:3000/api/v1/license/fields/\{field_name\}

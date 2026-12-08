@@ -4,13 +4,16 @@ This topic describes how to query license entitlements at runtime using the Repl
 
 ## Overview
 
-On online installations, the Replicated SDK retrieves current customer license information when your application queries the SDK API. Use that information to enable application features based on entitlements or revoke access when a license expires. On air gap installations, the SDK reads the installed license. For the update procedure, see [Air gap installations with Replicated installers](/vendor/licenses-about#air-gap-installations-with-replicated-installers).
+The Replicated SDK retrieves customer license information from the Vendor Portal during runtime. This means that changes you make to a customer's license reach the customer environment without the customer needing to deploy a new version. For example, you can revoke access to your application when a license expires, expose additional product functionality dynamically based on entitlements, and more. For more information about distributing the SDK with your application, see [About the Replicated SDK](replicated-sdk-overview).
 
-After the SDK starts, use these in-cluster endpoints to read license information:
+In online environments, the SDK requests the current license from the Vendor Portal each time one of the `license` endpoints is called, so a query returns the license as it exists at that moment. Separately, the SDK refreshes its stored copy of the license when it starts and every four hours after that, which keeps the stored values current even when nothing is querying the endpoints. If the Vendor Portal is unreachable, the endpoints return the most recently retrieved values.
 
-* `/api/v1/license/info` returns license details and built-in flags, including `isEmbeddedClusterMultiNodeEnabled` and `isDisasterRecoverySupported`.
-* `/api/v1/license/fields` lists custom license fields.
-* `/api/v1/license/fields/{field_name}` returns the details of a specific custom field, including its name, description, type, and value.
+In air gap environments, the SDK does not make requests to the Vendor Portal, and the `license` endpoints return the values supplied to the SDK at deployment. For how customers apply an updated license, see [How End Customers Sync Licenses](licenses-about#how-end-customers-sync-licenses) in _About Customers and Licensing_ and [Install the SDK in Air Gap Environments](replicated-sdk-airgap).
+
+After the Replicated SDK is initialized and running in a customer environment, you can use the following SDK API endpoints to get information about the license:
+* `/api/v1/license/info`: List license details, including the license ID, the channel the customer is assigned, and the license type. This endpoint also returns the built-in flags `isEmbeddedClusterMultiNodeEnabled` and `isDisasterRecoverySupported`.
+* `/api/v1/license/fields`: List all the custom fields in the license.
+* `/api/v1/license/fields/{field_name}`: List details about a specific custom license field, including the field name, description, type, and the value.
 
 For more information about these endpoints, see [license](/reference/replicated-sdk-apis#license) in _Replicated SDK API_.
 
