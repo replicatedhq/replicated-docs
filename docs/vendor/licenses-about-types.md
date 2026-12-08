@@ -10,7 +10,7 @@ Community licenses are supported for applications that are installed with Embedd
 
 ## Upgrade a community user to another license type {#upgrade}
 
-To move a community user to a paid or trial license, change the license type of their customer in the Vendor Portal. Installations pick up the new type the next time they sync the license, without a reinstall.
+To move a community user to a paid or trial license, change the license type of their customer in the Vendor Portal. Installations pick up the new type the next time they sync the license, without a reinstall. In Embedded Cluster v3, the customer applies the new type by refreshing the license. See [Refresh the license](/embedded-cluster/v3/embedded-manage-nodes#refresh-license).
 
 A license type change applies to every installation that uses the license. If several users install with the same community license, changing its type upgrades all of them. To upgrade users one at a time, create a separate customer with its own community license for each user.
 
