@@ -8,7 +8,7 @@ This topic provides solutions for common issues when setting up and using the ne
 
 ## Repository not showing in dropdown
 
-If a repository doesn't appear when linking content or Terraform repos, the Replicated GitHub App likely doesn't have access to it. Click **Update GitHub App permissions** on the Content tab, or go to your GitHub installation settings (`https://github.com/settings/installations`), and grant the Replicated GitHub App access to the repository. After updating, return to the Content tab and the repository should appear.
+If a repository doesn't appear when linking content or Terraform repos, the Replicated GitHub App likely doesn't have access to it. Click **Update GitHub App permissions** under the **Repository** dropdown on the tab where you are linking the repo (**Content** for the content repo, **Terraform** for the Terraform repo), or go to your GitHub installation settings (`https://github.com/settings/installations`), and grant the Replicated GitHub App access to the repository. After updating, return to that tab and the repository should appear.
 
 ## Changes not appearing
 
@@ -68,7 +68,7 @@ The preview command's example path is a placeholder. If you see `content path do
 
 ## Terraform proxy registry not working
 
-- Verify the Replicated GitHub App has access to the Terraform repo (**Update GitHub App permissions** on the **Content** tab)
+- Verify the Replicated GitHub App has access to the Terraform repo in your GitHub installation settings (`https://github.com/settings/installations`)
 - Confirm the Terraform repo is linked (this is a separate repo from the content repo)
 - Check the customer's license is active, not expired or archived
 - Ensure `version_label` on the channel release matches the git tag (with `v` prefix: version `1.0.0` requires tag `v1.0.0`)
