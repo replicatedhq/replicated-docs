@@ -14,7 +14,7 @@ To move a community user to a paid or trial license, change the license type of 
 
 A license type change applies to every installation that uses the license. If several users install with the same community license, changing its type upgrades all of them. To upgrade users one at a time, create a separate customer with its own community license for each user.
 
-An installation on a community license can also move to a license for a different customer without a reinstall, for example when you give a community user their own paid customer. On the **License** page in the admin console, the customer clicks **Change license** and selects the new license file. This is available in KOTS, Embedded Cluster v2, and Embedded Cluster 3.24.0 or later. For the Embedded Cluster v3 steps, see [Change a community license](/embedded-cluster/v3/embedded-manage-nodes#change-community-license). Installations on other license types need a reinstall to move to a different customer's license. For more information, see [Replace a license in an existing installation](/vendor/releases-creating-customer#replace-a-license-in-an-existing-installation) in _Create and manage customers_.
+An installation on a community license can also move to a license for a different customer without a reinstall, for example when you give a community user their own paid customer. On the **License** page in the admin console, the customer clicks **Change license** and selects the license file for the new customer. The new license must belong to a different customer and can't be expired. This is available in KOTS, kURL, Embedded Cluster v2, and Embedded Cluster 3.24.0 or later. For the Embedded Cluster v3 steps, see [Change a community license](/embedded-cluster/v3/embedded-manage-nodes#change-community-license). Helm CLI installations have no admin console, so they need a reinstall to move to a different customer's license, as do installations on other license types. For more information, see [Replace a license in an existing installation](/vendor/releases-creating-customer#replace-a-license-in-an-existing-installation) in _Create and manage customers_.
 
 ## Limitations
 
@@ -27,7 +27,7 @@ exceptions:
 
 ## Community license Admin Console branding
 
-In Embedded Cluster 3.24.0 or later, the admin console shows a **Community Edition** label in the navigation bar, on the **License** page, on the login page, and in the install, upgrade, and restore wizards.
+In Embedded Cluster 3.24.0 or later, the admin console shows a **Community Edition** label in the navigation bar, on the **License** page, on the login page, and in the install, upgrade, and restore wizards. Earlier Embedded Cluster v3 versions don't show this label.
 
 For applications installed with KOTS, the branding in the admin console for community users differs in the following ways.
 
