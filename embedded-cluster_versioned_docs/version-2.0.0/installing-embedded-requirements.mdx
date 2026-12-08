@@ -19,17 +19,24 @@ This topic lists the installation requirements for Replicated Embedded Cluster. 
 
 ### Custom partitioning {#custom-partitioning}
 
-If the root filesystem (`/`) is small, put the Embedded Cluster data directory on its own disk or partition. Do one of the following:
+By default, Embedded Cluster stores its data in `/var/lib/embedded-cluster` on the root filesystem (`/`). If the host has a single root volume that meets the disk space requirements in [System requirements](#system-requirements), the default works and you can skip this section.
+
+Consider putting the data directory on its own disk or partition when:
+
+* The root volume is too small for the data directory.
+* The organization's host standards require application data on a separate volume.
+* You want cluster data on a larger or faster disk.
+
+A separate data directory also keeps growth in cluster data, such as container images and PersistentVolumes, from filling the root filesystem that the operating system needs. The tradeoff is that partitions can't share free space, so a host with custom partitioning needs more total disk space than a host with a single root volume.
+
+To put the data directory on its own filesystem, do one of the following:
 
 * Mount the filesystem at the default data directory, `/var/lib/embedded-cluster`.
 * Mount the filesystem at another path, and pass that path with the `--data-dir` flag. For more information about the `--data-dir` flag, see [install](/embedded-cluster/v2/embedded-cluster-install).
 
 Don't use a symbolic link to point the data directory at another location. The host preflight checks fail when the data directory is a symbolic link.
 
-The filesystem that holds the data directory must meet the disk space and write latency requirements in [System requirements](#system-requirements). When you plan the layout, also account for the following:
-
-* **Root filesystem**: Keep at least 10Gi of space available. Embedded Cluster writes to locations outside the data directory, such as `/var/log`, and the host support bundle reports a failure when less than 10Gi is available on `/`. Installations created before Embedded Cluster 2.19.8 store pod logs in `/var/log/pods`, so they also need room on the root filesystem for pod log growth.
-* **Total disk space**: Separate partitions can't share free space, so a host with custom partitioning needs more total disk space than a host with a single root volume.
+The filesystem that holds the data directory must meet the disk space and write latency requirements in [System requirements](#system-requirements). Also keep at least 10Gi of space available on the root filesystem. Embedded Cluster writes to locations outside the data directory, such as `/var/log`, and the host support bundle reports a failure when less than 10Gi is available on `/`. Installations created before Embedded Cluster 2.19.8 store pod logs in `/var/log/pods`, so they also need room on the root filesystem for pod log growth.
 
 ## Host configuration
 
