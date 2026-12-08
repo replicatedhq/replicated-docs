@@ -51,7 +51,7 @@ From the **Customers** page, you can do the following:
 * View instance details for each customer, including the version of the application that this instance is running, the Kubernetes distribution of the cluster, the last check-in time, and more
 * Archive customers
 * Click on a customer to access the following customer-specific pages:
-  * **Reporting:** View insights about the cutomer's active instances. See [Customer Reporting](/vendor/customer-reporting).
+  * **Reporting:** View insights about the customer's active instances. See [Customer Reporting](/vendor/customer-reporting).
   * **Manage customer:** View and edit details about the customer, including the customer name and email, the license expiration policy, custom license fields, and more. See [Create and Manage Customers](releases-creating-customer).
   * **Support bundles:** Upload and analyze support bundles collected in the customer's environment. See [Inspect Support Bundles](/vendor/support-inspecting-support-bundles).
   * **Enterprise Portal access:** Manage the customer's access to the Enterprise Portal, invite users, see the status of emails sent to customers through the Enterprise Portal, and more. For information about the Enterprise Portal, see [About the Enterprise Portal](/vendor/enterprise-portal-v2-about).
@@ -66,7 +66,20 @@ You assign each customer to one of your release channels to determine which appl
 
 <ChangeChannel/>
 
-For example, if the latest release promoted to the Beta channel is version 1.25.0 and version 1.10.0 is marked as required, when you edit an existing customer to assign them to the Beta channel, then the Admin Console always fetches 1.25.0, even though 1.10.0 is marked as required. The required release 1.10.0 is ignored and is not available to the customer for upgrade. For more information about required releases, see [Required Releasees](releases-about#required-releases) in _About Channels and Releases_.
+For example, if the latest release promoted to the Beta channel is version 1.25.0 and version 1.10.0 is marked as required, when you edit an existing customer to assign them to the Beta channel, then the Admin Console always fetches 1.25.0, even though 1.10.0 is marked as required. The required release 1.10.0 is ignored and is not available to the customer for upgrade. For more information about required releases, see [Required Releases](releases-about#required-releases) in _About Channels and Releases_.
+
+### Use one license for multiple environments {#multiple-environments}
+
+An end customer can use a single license to install your application in more than one environment, such as development, staging, and production. Each installation is a separate instance in the Vendor Portal with its own instance ID, status, version, and history. For more information, see [How instances are identified](/vendor/instance-insights-details#instance-identity) in _Instance details_.
+
+To tell environments apart, give each instance a name and tags in the Vendor Portal. See [Name and tag an instance](/vendor/instance-insights-details#name-tag) in _Instance details_. Your application can also set the instance name and tags with the Replicated SDK API (for example, from a setting where the customer selects the environment). See [POST /app/instance-tags](/reference/replicated-sdk-apis#post-appinstance-tags) in _Replicated SDK API_. The SDK can't set instance tags in [air gap mode](/vendor/replicated-sdk-airgap) or [read-only mode](/vendor/replicated-sdk-customizing#read-only-mode).
+
+Instances that share a license can run different versions of your application. Each instance can install or update to any release available on the license's channel, so a customer can try a new release in staging before updating production.
+
+All instances on a license share its channel, entitlements, and expiration date. Create a separate customer for an environment that needs any of the following:
+* Releases from a different channel
+* Different custom license field values (for example, a lower seat count for a test environment)
+* A different expiration date
 
 ### Customer types
 
@@ -162,7 +175,7 @@ The built-in `expires_at` license field defines the expiration date for a custom
 
 Replicated enforces the following logic when a license expires:
 * By default, instances with expired licenses continue to run.
-   To change the behavior of your application when a license expires, you can can add custom logic in your application that queries the `expires_at` field using the Replicated SDK in-cluster API.
+   To change the behavior of your application when a license expires, you can add custom logic in your application that queries the `expires_at` field using the Replicated SDK in-cluster API.
 * Expired licenses cannot log in to the Replicated registry to pull a Helm chart for installation or upgrade.
 * Expired licenses cannot pull application images through the Replicated proxy registry or from the Replicated registry.
 * For installations with a Replicated installer (Embedded Cluster, KOTS, kURL), the installer prevents instances with expired licenses from receiving updates.
