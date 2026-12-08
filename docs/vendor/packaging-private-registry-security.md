@@ -31,6 +31,8 @@ End customer access to the registry is read-only (pull access only). The specifi
 
 In all cases, pull access is scoped to images belonging to the vendor's account. Vendors can further limit which applications' customers can pull an application's Replicated registry images using **App Access** on its **Replicated Private Registry** card. The default is **All apps**, and the current application is always included. For details, see [Limit image access to specific applications](/vendor/private-images-replicated#limit-image-access). All requests to pull images are denied when a customer's license expires or the expiration date is changed to a past date.
 
+When a customer pulls a Helm chart with their credentials, the registry adds customer-specific license, credential, and release values to the chart before serving it. The chart that the customer receives is a different archive from the chart in the release. For more information, see [How the registry modifies your chart](/vendor/helm-install-values-schema#how-the-registry-modifies-your-chart).
+
 
 ## Networking and infrastructure
 
