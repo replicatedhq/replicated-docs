@@ -16,7 +16,7 @@ The Vendor Portal walks you through setup in three steps:
 
 ## Step 1: Create from template
 
-Go to **Enterprise Portal** in Vendor Portal. The **Content** tab is the default landing page. Click **Create Repo from Template** to generate a new content repository from Replicated's template. This opens GitHub's "Create a new repository" flow, pre-configured with the `replicatedhq/enterprise-portal-content` template. The repository name is pre-filled as `<your-app-slug>-enterprise-portal-content` and visibility defaults to **private**. Choose an owner, adjust the name if needed, and click **Create repository** on GitHub.
+Go to **Enterprise Portal** in Vendor Portal. The **Content** tab is the default landing page. Click **Create repo from template** to generate a new content repository from Replicated's template. This opens GitHub's "Create a new repository" flow, pre-configured with the `replicatedhq/enterprise-portal-content` template. The repository name is pre-filled as `<your-app-slug>-enterprise-portal-content` and visibility defaults to **private**. Choose an owner, adjust the name if needed, and click **Create repository** on GitHub.
 
 The template includes a working `toc.yaml` and pages for Installation (release history and each install method), Instances & Updates, Security, Support, and Automation, along with built-in MDX components for interactive install instructions. For what's included out of the box, see [Content template structure](/vendor/enterprise-portal-v2-content#content-template-structure) in _Customize portal content_.
 
@@ -31,12 +31,12 @@ To change the linked GitHub account later (for example, if you move your content
 The GitHub connection belongs to your team, and every app on the team shares it. Each app links its own content repo. When you set up the Enterprise Portal for another app, you don't need to connect GitHub again. Grant the Replicated GitHub App access to that app's content repo, then link it in Step 3.
 
 :::note
-When installing the Replicated GitHub App, grant access to all repositories you plan to use with Enterprise Portal (content repos AND Terraform module repos). If you need to add access to additional repos later, update the GitHub App's repository permissions in your GitHub org settings (Settings > Integrations > Applications > Replicated > Configure > Repository access).
+When installing the Replicated GitHub App, grant access to all repositories you plan to use with Enterprise Portal (content repos AND Terraform module repos). If you need to add access to additional repos later, click **Update GitHub App permissions** on the **Content** tab, or go to your GitHub installation settings (`https://github.com/settings/installations`), and add the repositories to the Replicated GitHub App.
 :::
 
 ## Step 3: Link repository
 
-Select your GitHub organization and the repository containing your Enterprise Portal content, then click **Link Repository**. When only one GitHub organization or repository is available, it is auto-selected for you.
+Select your GitHub organization and the repository containing your Enterprise Portal content, then click **Link repository**. When only one GitHub organization or repository is available, it is auto-selected for you.
 
 If your repository isn't listed, confirm that you selected the GitHub organization that owns it. If you did, the Replicated GitHub App doesn't have access to the repository. Click **Update GitHub App permissions** below the repository list and add the repository under **Repository access**.
 
@@ -76,7 +76,7 @@ When Replicated publishes improvements to the template (new MDX components, upda
 
 ### Reviewing updates
 
-Click **Review** on the Content tab banner to open the template updates modal. Each update includes:
+Click **View updates** on the Content tab banner to open the template updates modal. Each update includes:
 
 - **Title and date**: What changed and when
 - **Impact level**: `required`, `recommended`, or `optional`, indicating how important the update is for your portal
@@ -110,4 +110,4 @@ Verify the result with a [local preview](/vendor/enterprise-portal-v2-access#loc
 Adopting an update on one branch does not propagate it to your other branches. If you maintain version branches, apply the update to each branch where you want it.
 :::
 
-After reviewing the available updates, click **Mark reviewed** to acknowledge them. This only clears the banner for you and does not change your repo. Marking updates as reviewed is per-user, so other team members continue to see the banner until they review it themselves.
+After reviewing the available updates, click **Mark as seen** to acknowledge them. This only clears the banner for you and does not change your repo. Marking updates as reviewed is per-user, so other team members continue to see the banner until they review it themselves.
