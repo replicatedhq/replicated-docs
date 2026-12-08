@@ -137,13 +137,13 @@ Upgrades, including license refresh through `upgrade --license`, are blocked whi
 
 ### Replace a service account token {#replace-token}
 
-In Embedded Cluster 3.24.0 or later, an online installation that was installed with a service account token can move to a new token for the same service account without a reinstall. Customers do this after they rotate the token in the Classic Enterprise Portal, or after they create a new token on the same service account in the new Enterprise Portal.
+In Embedded Cluster 3.24.0 or later, an online installation that was installed with a service account token can move to a new token for the same service account without a reinstall. Customers do this after they rotate the token in the Classic Enterprise Portal, or after they create a new token on the same service account in the new Enterprise Portal. Replacing the token redeploys the application, so plan for a redeploy when you replace it.
 
 1. Open **License** in the admin console.
 1. Click **Replace service account token**.
 1. Paste the new token and click **Replace token and deploy**.
 
-The console verifies the new token with Replicated, updates the registry credentials on each node, and deploys the current application version with the saved configuration. The new token must belong to the same service account, application, and customer as the installed token. If the installed token was already rotated or revoked, the console reports that Replicated rejected it, and replacing the token restores update checks, license sync, and registry pulls.
+The console verifies the new token with Replicated and updates the registry credentials on each node. It then redeploys the current application version with the saved configuration, and application preflight checks run the same as for any redeploy. The new token must belong to the same service account, application, and customer as the installed token. If the installed token was already rotated or revoked, the console reports that Replicated rejected it, and replacing the token restores update checks, license sync, and registry pulls.
 
 The option isn't available for air gap installations or for online installations that use offline updates. Air gap installations don't use the token after installation.
 
