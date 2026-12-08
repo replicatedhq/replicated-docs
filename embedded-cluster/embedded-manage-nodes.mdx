@@ -119,6 +119,18 @@ Use an updated license for the same license ID, application, and customer. Licen
 
 Both options deploy the current application version with the saved configuration. If the license requires additional configuration, the console saves the license pending deployment. Select **Review required configuration and deploy**, complete the required fields, and deploy.
 
+### Change a community license {#change-community-license}
+
+In Embedded Cluster 3.24.0 or later, an installation on a community license can switch to a license for a different customer of the same application without a reinstall, for example when a community user moves to a paid license.
+
+1. Open **License** in the admin console.
+1. Click **Change license** and select the new license file.
+1. Click **Change license and deploy**.
+
+The console verifies the new license with Replicated and deploys the current application version, the same as a license refresh. The new license must belong to a different customer of the same application, and it can't be expired. If the new license isn't a community license, the **Community Edition** label no longer appears once it's deployed.
+
+Changing to a different customer's license is available only in the admin console, and only for installations on a community license. Running `upgrade --license` with a different customer's license fails.
+
 ### Refresh from the command line
 
 To refresh from the command line instead, obtain the updated license file and run the following command on the primary controller (the first controller installed). Use the installer and assets for the installed application version:
