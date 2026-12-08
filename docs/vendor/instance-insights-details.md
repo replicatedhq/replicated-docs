@@ -135,6 +135,16 @@ The **Instance Information** section displays the following details about the cl
 * An optional vendor-defined name for the instance.
 * Optional vendor-defined instance tags in the form of key-value pairs. Each instance can have a maximum of 10 tags.
 
+#### Name and tag an instance {#name-tag}
+
+Names and tags help you tell instances apart, such as when a customer installs with one license in several environments. For more information, see [Use one license for multiple environments](/vendor/licenses-about#multiple-environments) in _About customers and licensing_.
+
+In the **Instance Information** section:
+* To name the instance, click **+ Add name**, or the edit icon next to an existing name. Enter the name and click **Save**.
+* To tag the instance, click **+ Add tags**, or the edit icon next to existing tags. In the **Instance name & tags** dialog, click **Create new tag** to add each tag, then click **Save**.
+
+The instance name is stored as a tag with the `name` key. Your application can also set the name and tags with the Replicated SDK API. See [POST /app/instance-tags](/reference/replicated-sdk-apis#post-appinstance-tags) in _Replicated SDK API_.
+
 In addition to the details listed above, the **Instance Information** section also displays the following for embedded clusters provisioned by Replicated kURL:
 * Node operating systems
 * Node operating systems versions
