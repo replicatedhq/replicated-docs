@@ -8,6 +8,12 @@ This topic describes the options available with the Embedded Cluster `reset` com
 sudo ./<app-slug> reset [flags]
 ```
 
+## Data directory on a separate filesystem {#separate-filesystem}
+
+`reset` deletes the Embedded Cluster data directory. If a filesystem is mounted directly at the data directory path, `reset` deletes the contents of the directory but can't remove the mount point. It reports that it failed to remove the data directory, and finishes with `Reset completed with warnings`. Without `--force`, `reset` prompts you to continue at this point. The empty mount point remains on the host.
+
+To avoid this, mount the filesystem at a different path and pass that path with the `--data-dir` flag when you install. For more information, see [Custom partitioning](installing-embedded-requirements#custom-partitioning) in _Embedded Cluster installation requirements_.
+
 ## Flags
 
 <table>

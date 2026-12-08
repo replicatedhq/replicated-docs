@@ -23,8 +23,8 @@ Before starting installation, you can [run standalone host preflight checks](emb
 
 If the root filesystem (`/`) is small, put the Embedded Cluster data directory on its own disk or partition. Do one of the following:
 
-* Mount the filesystem at the default data directory, `/var/lib/APP_SLUG`.
-* Mount the filesystem at another path, and pass that path with the `--data-dir` flag. Embedded Cluster stores its data in a subdirectory named for the application slug. For example, `--data-dir /mnt/data` stores data in `/mnt/data/APP_SLUG`. For more information about the `--data-dir` flag, see [install](embedded-cluster-install).
+* (Recommended) Mount the filesystem at another path, and pass that path with the `--data-dir` flag. Embedded Cluster stores its data in a subdirectory named for the application slug. For example, `--data-dir /mnt/data` stores data in `/mnt/data/APP_SLUG`. For more information about the `--data-dir` flag, see [install](embedded-cluster-install).
+* Mount the filesystem at the default data directory, `/var/lib/APP_SLUG`. With this layout, `reset` can't remove the mount point and finishes with a warning. For more information, see [reset](embedded-cluster-reset#separate-filesystem).
 
 Don't use a symbolic link to point the data directory at another location. The host preflight checks fail when the data directory is a symbolic link.
 
