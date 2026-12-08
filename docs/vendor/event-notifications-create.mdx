@@ -29,7 +29,7 @@ To create an event notification subscription from the Vendor Portal:
    Alternatively, click **Configure with AI instead**. With the AI-assisted notification builder, you can describe in natural language the events that you want to be notified about. For example, "Notify me when trial customers upload support bundles" or "Alert me when instances fall more than 3 versions behind on the Stable channel". The AI builder has context of pre-defined event types and filters, but cannot create new event types or filters.
    :::
 
-1. (Optional) For each of the events that you selected, click the filter icon to configure event filters. Click **Done** to save the filters.
+1. For each event, click the filter icon to configure filters as needed. For **Product Release Published**, select at least one product in **Products**. Click **Done** to save the filters.
 
     For more information about how the Vendor Portal uses filters to trigger notifications, see [Events and filters](/vendor/event-notifications#events-and-filters) in _About event notifications_.
 
@@ -128,7 +128,7 @@ To create an event notification subscription with the Replicated CLI:
     | `customHeaders` | No | Array of `{"name": "...", "value": "..."}` objects added as HTTP headers on each webhook request |
     | `eventConfigs` | Yes | One or more event type configurations. Each entry has an `eventType` key and a `filters` object |
     | `eventConfigs[].eventType` | Yes | The event type key. For the complete list of available event types, see [Event types and filters](/reference/notifications-events-filters). |
-    | `eventConfigs[].filters` | Yes | Filter conditions for the event. Use `{}` to receive all events of that type |
+    | `eventConfigs[].filters` | Yes | Filter conditions for the event. For event types with no required filters, use `{}` to receive all events of that type |
 
 1. Run the following command:
 
@@ -140,6 +140,16 @@ To create an event notification subscription with the Replicated CLI:
 ## Event notification examples
 
 The following are example event notifications based on common use cases.
+
+### Get notified about Replicated SDK releases
+
+1. In the Vendor Portal, go to **Notifications** and click **Create notification**.
+1. Under **Platform**, select **Product Release Published**.
+1. In **Products**, select **Replicated SDK** and click **Done**.
+1. Select **Email** and enter the address that should receive the alerts.
+1. Click **Create notification**. If you entered an address other than your Vendor Portal account email, follow the instructions in the verification email to validate the address.
+
+For the full list of products and the JSON configuration, see [Product Release Published](/reference/notifications-events-filters#product-release-published) in _Event types and filters_.
 
 ### Customer success manager: Support bundle analyzed
 
