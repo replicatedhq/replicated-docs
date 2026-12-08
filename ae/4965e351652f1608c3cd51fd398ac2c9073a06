@@ -1,0 +1,21 @@
+docs/vendor/packaging-private-images-gar-wif.md
+  s_09ac51cdcc3540::t_315ad5b787ed2f 3-9,13-15,17,21-22,24,29-32,43-45,47-53,55,57,59,64,67-71
+docs/vendor/packaging-private-images.md
+  s_09ac51cdcc3540::t_a9383dcd3a9da4 127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ae4965e351652f1608c3cd51fd398ac2c9073a06",
+  "prompts": {},
+  "sessions": {
+    "s_09ac51cdcc3540": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22ffe-ec75-7fa2-ba4b-d1cceda48c13",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Mikhail Swift <mikhail@replicated.com>"
+    }
+  }
+}

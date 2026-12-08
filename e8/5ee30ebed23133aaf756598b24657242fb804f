@@ -1,0 +1,21 @@
+embedded-cluster/embedded-persistent-console.mdx
+  s_8d863bfc41fb5a::t_d9b3289fba843b 40
+embedded-cluster/updating-embedded.mdx
+  s_8d863bfc41fb5a::t_cf390b559a92b7 134-140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e85ee30ebed23133aaf756598b24657242fb804f",
+  "prompts": {},
+  "sessions": {
+    "s_8d863bfc41fb5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_8d863bfc41fb5a",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

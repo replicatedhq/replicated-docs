@@ -1,0 +1,19 @@
+docs/vendor/policies-infrastructure-and-subprocessors.md
+  s_6764a1e620413b::t_68faea143eb345 19,25,29,39,47,55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f1fe1a1b6f717c73e41c1ae538a01984177118be",
+  "prompts": {},
+  "sessions": {
+    "s_6764a1e620413b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_6764a1e620413b",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
