@@ -12,6 +12,31 @@ Additionally, these release notes list the versions of Kubernetes that are avail
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
 
+## 3.24.0<span data-release-version="3.24.0" />
+
+Released on December 8, 2026
+
+<table>
+  <tr>
+    <th>Version</th>
+    <td id="center">3.24.0+k8s-1.37</td>
+    <td id="center">3.24.0+k8s-1.36</td>
+    <td id="center">3.24.0+k8s-1.35</td>
+  </tr>
+  <tr>
+    <th>Kubernetes Version</th>
+    <td id="center">1.37.1</td>
+    <td id="center">1.36.5</td>
+    <td id="center">1.35.8</td>
+  </tr>
+</table>
+### New Features {#new-features-3-24-0}
+* Adds support for rotating Service Account tokens.
+* Adds support for moving instances on Community licenses to non-Community licenses.
+
+### Bug Fixes {#bug-fixes-3-24-0}
+* Hidden license fields are no longer shown on the License page in Admin Console.
+
 ## 3.23.0<span data-release-version="3.23.0" />
 
 Released on December 4, 2026
