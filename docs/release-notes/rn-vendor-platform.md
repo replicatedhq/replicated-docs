@@ -14,7 +14,7 @@ This topic contains release notes for the Replicated Vendor Platform, which incl
 Released on December 8, 2026
 
 ### Improvements {#improvements-v2026-12-08-1}
-* Smoother UI transitions when linking or unlinking an Enterprise Portal content repository.
+* Smoother transitions within Vendor Portal UI when linking or unlinking an Enterprise Portal content repository.
 ## v2026.12.07-5<span data-release-version="v2026.12.07-5" />
 
 Released on December 7, 2026
