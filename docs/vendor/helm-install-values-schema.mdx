@@ -60,7 +60,16 @@ The `global.replicated` values schema contains the following fields:
 
 ## How the registry modifies your chart
 
-The registry adds these values so that a customer can install your chart with a plain `helm install`, without passing their license or registry credentials as install-time values. The added values give your templates and the Replicated SDK the customer's license and entitlements, the credentials to pull images through the Replicated registry and proxy registry, and details about the release that the customer pulled.
+When a customer pulls your chart, the registry builds a copy of the chart for that customer. The copy contains the values that are specific to the customer and to the release they pulled, so the customer can install and upgrade with standard Helm commands.
+
+Replicated builds this copy at pull time for the following reasons:
+
+* **Release values match the chart version.** Values such as the version label, channel sequence, and release images change with every release. The registry adds the values for the exact chart version that the customer pulls, so they always match. If customers passed these values at install time, they would need to find and supply the matching values for every upgrade.
+* **The license travels with the chart.** The registry adds the customer's license, which Replicated signs, so the Replicated SDK can verify it and your templates can check entitlements. In air gap environments, the customer transfers a single chart archive that already contains their license and registry credentials.
+* **Image pull credentials are ready to use.** The `global.replicated.dockerconfigjson` value contains credentials for the Replicated registry and proxy registry, including any custom domains, so your chart can create the image pull secret.
+* **You publish one chart for every customer.** You don't maintain a separate chart for each customer, and customers don't need to know which license values your chart expects.
+
+Because the registry builds a copy for each customer, the chart that a customer pulls is a different archive from the chart in your release.
 
 When a customer pulls a chart, the registry unpacks the chart archive, makes the following changes, and packages a new archive:
 
