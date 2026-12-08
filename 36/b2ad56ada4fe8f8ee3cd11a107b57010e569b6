@@ -1,0 +1,23 @@
+docs/vendor/enterprise-portal-v2-portal-features.mdx
+  s_0cb679f57cde78::t_3e30edf675b494 4
+docs/vendor/enterprise-portal-v2-terraform.mdx
+  s_0cb679f57cde78::t_e63bf42cbd0aef 91
+docs/vendor/enterprise-portal-v2-troubleshooting.mdx
+  s_0cb679f57cde78::t_c202ae4504dc86 11,71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "36b2ad56ada4fe8f8ee3cd11a107b57010e569b6",
+  "prompts": {},
+  "sessions": {
+    "s_0cb679f57cde78": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_0cb679f57cde78",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
