@@ -1,0 +1,25 @@
+docs/vendor/concepts-license.mdx
+  s_8311128da5cd21::t_43fe5083fa7ca3 14-15
+docs/vendor/enterprise-portal-v2-invite.mdx
+  s_8311128da5cd21::t_abf011a9ba2227 126
+docs/vendor/instance-insights-details.md
+  s_8311128da5cd21::t_42f976f9dfbd91 138-147
+docs/vendor/licenses-about.mdx
+  s_8311128da5cd21::t_d29c88d163f7df 54,69-82,178
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "04834780536aefc3c0b76b6a5d5b08b44cde14ec",
+  "prompts": {},
+  "sessions": {
+    "s_8311128da5cd21": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_8311128da5cd21",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
