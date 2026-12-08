@@ -489,7 +489,7 @@ The following frequency options control how often the notification triggers:
 
 ## Platform events
 
-Platform events cover account-level activity such as registry egress and releases of Replicated products. For events about releases of your own application, see [Release events](#release-events).
+Platform events are account-level events that are not scoped to a single application instance, customer, channel, or release of your application.
 
 ### Egress Threshold Reached
 
@@ -528,7 +528,7 @@ New subscriptions apply to future releases. A release can trigger an alert when 
 
 The Vendor Portal can release several times a day, so selecting it can generate several notifications in a day.
 
-In the Vendor Portal, you can select only products your team is entitled to. When you use the Replicated CLI or Vendor API, Replicated rejects the entire create or update request if it includes a product outside your team's entitlements.
+If you create or update a subscription with the Replicated CLI or Vendor API and include a product that your team is not entitled to, the request is rejected and the subscription is not saved.
 
 #### JSON definition
 
