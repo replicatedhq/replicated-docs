@@ -14,7 +14,7 @@ For information about how to develop against the Replicated SDK API with mock da
 
 List details about an application instance, including the app name, location of the Helm chart in the Replicated OCI registry, and details about the current application release that the instance is running. 
 
-If the installer supplies an Embedded Cluster ID, `isEmbeddedCluster` is `true` and the response includes `embeddedClusterID` and, when available, `embeddedClusterVersion`. Otherwise, `isEmbeddedCluster` is `false` and the response omits the ID and version.
+If the installer supplies an Embedded Cluster ID, `isEmbeddedCluster` is `true` and the response includes `embeddedClusterID` and, when available, `embeddedClusterVersion`. Otherwise, `isEmbeddedCluster` is `false` and the response omits the ID and version. In integration mode, these fields describe the running installation.
 
 ```bash
 GET http://replicated:3000/api/v1/app/info
@@ -30,7 +30,7 @@ Response:
   "appStatus": "ready",
   "isEmbeddedCluster": true,
   "embeddedClusterID": "d141e21b-0cf0-40ae-bc28-84a44abfa39d",
-  "embeddedClusterVersion": "3.0.0",
+  "embeddedClusterVersion": "3.22.1+k8s-1.37",
   "helmChartURL": "oci://registry.replicated.com/my-app/beta/my-helm-chart",
   "currentRelease": {
     "versionLabel": "0.1.72",
@@ -274,6 +274,8 @@ List details about the license that was used to install, including the license I
 
 The response includes the built-in license flags `isEmbeddedClusterMultiNodeEnabled` and `isDisasterRecoverySupported` as booleans on all installation types.
 
+On online installations, if the SDK cannot refresh the license from Replicated, it returns the stored license and sets the `X-Replicated-Served-From-Cache` response header to `true`.
+
 ```bash
 GET http://replicated:3000/api/v1/license/info
 ```
@@ -318,7 +320,7 @@ Response:
 
 ### GET /license/fields
 
-List details about all the custom fields in the license that was used to install, including the field names, descriptions, values, and signatures.
+List details about license entitlements, including `expires_at` and custom fields. Each field has a name, description, value, and signature.
 
 ```bash
 GET http://replicated:3000/api/v1/license/fields
@@ -352,7 +354,7 @@ Response:
 
 ### GET /license/fields/\{field_name\}
 
-List details about one of the custom fields in the license that was used to install, including the field name, description, value, and signature.
+List details about one license entitlement, including its name, description, value, and signature.
 
 ```bash
 GET http://replicated:3000/api/v1/license/fields/\{field_name\}
