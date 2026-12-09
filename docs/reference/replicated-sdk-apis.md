@@ -16,13 +16,13 @@ List details about an application instance, including the app name, location of 
 
 If the installer supplies an Embedded Cluster ID, Replicated SDK 1.21.0 and later returns `isEmbeddedCluster: true` and `embeddedClusterID`. When the SDK returns an ID, it also returns `embeddedClusterVersion` if the installer supplies a version.
 
-Embedded Cluster v3 supplies the ID. By default, Embedded Cluster v2 and other installations return `isEmbeddedCluster: false` and omit the ID and version.
+Embedded Cluster v3 supplies the ID. By default, Embedded Cluster v2 and other installations return `isEmbeddedCluster: false` and omit the ID and version. SDK versions earlier than 1.21.0 omit all three fields, including on Embedded Cluster v3.
 
 ```bash
 GET http://replicated:3000/api/v1/app/info
 ```
 
-Response:
+Example response from an Embedded Cluster v3 installation using Replicated SDK 1.21.0
 
 ```json
 {
@@ -276,13 +276,13 @@ For more information about how these endpoints use stored license data, see [Ove
 
 List details about the license that was used to install, including the license ID, type, the customer name, and the channel the customer is assigned.
 
-In Replicated SDK 1.21.0 and later, the response includes two built-in license flags on all installation types. Both `isEmbeddedClusterMultiNodeEnabled` and `isDisasterRecoverySupported` are booleans.
+In Replicated SDK 1.21.0 and later, the response includes two built-in license flags on all installation types. Both `isEmbeddedClusterMultiNodeEnabled` and `isDisasterRecoverySupported` are booleans. SDK versions earlier than 1.21.0 omit both fields.
 
 ```bash
 GET http://replicated:3000/api/v1/license/info
 ```
 
-Response:
+Example response from Replicated SDK 1.21.0
 
 ```json
 {
