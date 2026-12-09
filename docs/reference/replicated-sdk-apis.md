@@ -14,9 +14,11 @@ For information about how to develop against the Replicated SDK API with mock da
 
 List details about an application instance, including the app name, location of the Helm chart in the Replicated OCI registry, and details about the current application release that the instance is running. 
 
+SDK versions earlier than 1.21.0 omit `isEmbeddedCluster`, `embeddedClusterID`, and `embeddedClusterVersion` on all installation types.
+
 If the installer supplies an Embedded Cluster ID, Replicated SDK 1.21.0 and later returns `isEmbeddedCluster: true` and `embeddedClusterID`. When the SDK returns an ID, it also returns `embeddedClusterVersion` if the installer supplies a version.
 
-Embedded Cluster v3 supplies the ID. By default, Embedded Cluster v2 and other installations return `isEmbeddedCluster: false` and omit the ID and version. SDK versions earlier than 1.21.0 omit all three fields, including on Embedded Cluster v3.
+Embedded Cluster v3 supplies the ID by default. Embedded Cluster v2 leaves the ID unset by default. When the ID is unset, Replicated SDK 1.21.0 and later returns `isEmbeddedCluster: false` and omits the ID and version.
 
 ```bash
 GET http://replicated:3000/api/v1/app/info
