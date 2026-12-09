@@ -1,17 +1,15 @@
-The Replicated Enterprise Portal is a customizable, web-based portal where your customers can find installation instructions, check for application updates, manage their team members, upload support bundles, and more. For more information, see [About the Classic Enterprise Portal](/vendor/enterprise-portal-about).
+The Replicated Enterprise Portal is a customizable, web-based portal where your customers can find installation and update instructions, download installation assets, manage their team members, upload support bundles, and more. For more information, see [About the Enterprise Portal](/vendor/enterprise-portal-v2-about).
 
 To set up the Enterprise Portal:
 
-1. (Recommended) Add a custom domain for the Enterprise Portal. See [Use Custom Domains](/vendor/custom-domains-using).
+1. Connect a GitHub repository for your portal content. The Vendor Portal opens GitHub's create-from-template page, where you create the repository, and then walks you through connecting it. The Enterprise Portal requires a GitHub organization. See [Connect a Git repo](/vendor/enterprise-portal-v2-connect-repo).
 
-    :::note
-    You can also do this later as part of [Alias Replicated Endpoints With Your Own Domains](#custom-domains).
-    :::
+1. Customize the portal branding and content in your repository. See [Customize portal branding](/vendor/enterprise-portal-v2-branding) and [Customize portal content](/vendor/enterprise-portal-v2-content).
 
-1. Customize Enterprise Portal settings and the customer-facing install and upgrade instructions. See [Customize the Classic Enterprise Portal](/vendor/enterprise-portal-configure).
+1. (Recommended) Add a custom domain for the Enterprise Portal. See [Configure a custom domain](/vendor/enterprise-portal-v2-domains).
 
-1. Enable the Enterprise Portal for an internal development customer so that you can test your changes. For information about how to enable and then access the Enterprise Portal for a customer, see [Manage Classic Enterprise Portal customer access](/vendor/enterprise-portal-invite) and [View a customer's Classic Enterprise Portal](/vendor/enterprise-portal-access). For information about how end customers can log in to and use the Enterprise Portal, see [Log in to and use the Classic Enterprise Portal](/vendor/enterprise-portal-use).
+1. Preview the portal as one of your development customers to test your changes. See [Test and preview the Enterprise Portal](/vendor/enterprise-portal-v2-access).
 
-1. When you are ready, enable the Enterprise Portal so that it is available to one or more of your end customers. You can enable the Enterprise Portal for all customers by default, or manage access on a per-customer basis. For more information, see [Manage Classic Enterprise Portal customer access](/vendor/enterprise-portal-invite).
+1. When you are ready, invite your customers' users to the portal. See [Invite users](/vendor/enterprise-portal-v2-invite#inviting-users) in _Manage customer access_. If your team also has the Classic Enterprise Portal, move customers to the new portal first. See [Give customers access to the new Enterprise Portal](/vendor/enterprise-portal-v2-invite#give-customers-access). For information about what your customers see when they log in, see [Log in to and use the Enterprise Portal](/vendor/enterprise-portal-v2-use).
 
-1. (Optional) Enable self-service signups so that current and potential customers can access your application by signing up for a trial or community license through the Enterprise Portal. See [Enable self-service sign-ups in the Classic Enterprise Portal](/vendor/enterprise-portal-self-serve-signup).
+1. (Optional) Enable self-service sign-ups so that current and potential customers can access your application by signing up for a trial or community license through the Enterprise Portal. See [Enable self-service sign-ups](/vendor/enterprise-portal-v2-self-serve-signup).
