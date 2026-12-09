@@ -14,11 +14,15 @@ For information about how to develop against the Replicated SDK API with mock da
 
 List details about an application instance, including the app name, location of the Helm chart in the Replicated OCI registry, and details about the current application release that the instance is running. 
 
+SDK versions earlier than 1.21.0 omit `isEmbeddedCluster`, `embeddedClusterID`, and `embeddedClusterVersion` on all installation types.
+
+In Replicated SDK 1.21.0 and later, on Embedded Cluster v3 installations, `isEmbeddedCluster` is `true` and the response includes `embeddedClusterID` and `embeddedClusterVersion`. On all other installations, including Embedded Cluster v2, `isEmbeddedCluster` is `false` and the response omits the ID and version.
+
 ```bash
 GET http://replicated:3000/api/v1/app/info
 ```
 
-Response:
+Example response from an Embedded Cluster v3 installation using Replicated SDK 1.21.0
 
 ```json
 {
@@ -26,6 +30,9 @@ Response:
   "appSlug": "my-app",
   "appName": "My App",
   "appStatus": "ready",
+  "isEmbeddedCluster": true,
+  "embeddedClusterID": "d141e21b-0cf0-40ae-bc28-84a44abfa39d",
+  "embeddedClusterVersion": "3.22.1+k8s-1.37",
   "helmChartURL": "oci://registry.replicated.com/my-app/beta/my-helm-chart",
   "currentRelease": {
     "versionLabel": "0.1.72",
@@ -263,15 +270,19 @@ Response: Status `200` OK
 
 ## license
 
+For more information about how these endpoints use stored license data, see [Overview](/vendor/licenses-reference-sdk#overview) in _Query entitlements with the Replicated SDK API_.
+
 ### GET /license/info
 
 List details about the license that was used to install, including the license ID, type, the customer name, and the channel the customer is assigned.
+
+In Replicated SDK 1.21.0 and later, the response includes two built-in license flags on all installation types. Both `isEmbeddedClusterMultiNodeEnabled` and `isDisasterRecoverySupported` are booleans. SDK versions earlier than 1.21.0 omit both fields.
 
 ```bash
 GET http://replicated:3000/api/v1/license/info
 ```
 
-Response:
+Example response from Replicated SDK 1.21.0
 
 ```json
 {
@@ -288,6 +299,8 @@ Response:
   "isIdentityServiceSupported": false,
   "isGeoaxisSupported": false,
   "isSnapshotSupported": false,
+  "isDisasterRecoverySupported": false,
+  "isEmbeddedClusterMultiNodeEnabled": true,
   "isSupportBundleUploadSupported": false,
   "isSemverRequired": true,
   "endpoint": "https://replicated.app",
@@ -309,7 +322,7 @@ Response:
 
 ### GET /license/fields
 
-List details about all the fields in the license that was used to install, including the field names, descriptions, values, and signatures.
+List details about license entitlements, including `expires_at` and custom fields. Each field has a name, description, value, and signature.
 
 ```bash
 GET http://replicated:3000/api/v1/license/fields
@@ -343,7 +356,7 @@ Response:
 
 ### GET /license/fields/\{field_name\}
 
-List details about one of the fields in the license that was used to install, including the field name, description, value, and signature.
+List details about one license entitlement, including its name, description, value, and signature.
 
 ```bash
 GET http://replicated:3000/api/v1/license/fields/\{field_name\}
