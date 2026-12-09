@@ -9,6 +9,16 @@ pagination_prev: null
 This topic contains release notes for the [Replicated SDK](/vendor/replicated-sdk-overview). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## 1.21.0<span data-release-version="1.21.0" />
+
+Released on December 9, 2026
+
+### Improvements {#improvements-1-21-0}
+* The SDK API now returns built-in multi-node and disaster recovery license flags and identifies Embedded Cluster installations when cluster metadata is available.
+
+### Bug Fixes {#bug-fixes-1-21-0}
+* Prevents oversized instance tags from interrupting SDK license sync and instance reporting. The SDK rejects tag writes exceeding 64 KiB of serialized JSON and omits oversized tags already stored when contacting Replicated.
+* Prevents superseded SDK pods from reporting their installed release during Helm rollouts while preserving license and custom metrics requests.
 ## 1.20.1<span data-release-version="1.20.1" />
 
 Released on November 24, 2026
