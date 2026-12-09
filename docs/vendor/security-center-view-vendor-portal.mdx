@@ -78,10 +78,20 @@ The Release Security dashboard includes the following:
 * An overview of vulnerabilities present in the release, including a breakdown of CVE severity (Critical, High, Medium, Low) and a detailed list of the top security risks
 * The software bill of materials (SBOM) for the release, with a **Download SBOM** option
 * On the **Container images** tab, a complete image inventory with scan status and vulnerability counts per image
-* On the **CVE details** tab, for each CVE identified:
+* On the **Finding details** tab, for each CVE identified:
   * The CVE identifier and description
   * The highest severity rating across affected images
   * A list of images affected by the CVE
+
+### Check for Replicated component updates
+
+In **Release Security**, select a release type and channel. On the **Overview** tab, expand **Newer Replicated versions are available for this release** when the notice appears. It shows the component versions used by the channel’s currently promoted release, newer available versions, and links to their release notes.
+
+For Embedded Cluster releases, Security Center checks for updates within the same major version. Embedded Cluster v2 releases show v2 updates, and Embedded Cluster v3 releases show v3 updates.
+
+On the **Container images** tab, find the Replicated SDK image. If the image is hidden, clear **Show only vulnerable images**. The SDK image card shows the newer SDK version, a link to its release notes, and the newer image’s finding count when scan results are available.
+
+On the **Finding details** tab, select a scan architecture. When comparable scans are available for that architecture and SDK image variant, **Not present in SDK [version]** appears beside the affected SDK image for findings absent from the newer image’s scan. Other images affected by the same finding continue to appear in the affected images list.
 
 ### Software bill of materials (SBOM)
 
@@ -122,7 +132,7 @@ The **All Releases** list also shows a **Total exposure** count of active instan
 
 ### Filter CVEs by severity
 
-On the **CVE details** tab, you can filter the list of CVEs by severity level. Select any combination of the following to narrow the list:
+On the **Finding details** tab, you can filter the list of CVEs by severity level. Select any combination of the following to narrow the list:
 
 * **All**: All CVEs in the release. This is the default. Selecting one or more individual severity levels clears it.
 * **Critical**, **High**, **Medium**, and **Low**: Show only CVEs with the selected severity levels. Each option displays the number of CVEs at that level in the release.
