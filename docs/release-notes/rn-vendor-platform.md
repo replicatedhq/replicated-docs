@@ -9,6 +9,12 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.09-7<span data-release-version="v2026.12.09-7" />
+
+Released on December 9, 2026
+
+### Bug Fixes {#bug-fixes-v2026-12-09-7}
+* Archived channels can now be viewed and permanently deleted from the Channels page to free a slug for reuse. Archived customers assigned to a deleted channel are reassigned to the application's active default channel after the vendor reviews the impact and confirms the deletion.
 ## v2026.12.09-5<span data-release-version="v2026.12.09-5" />
 
 Released on December 9, 2026
