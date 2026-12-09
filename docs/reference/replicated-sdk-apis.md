@@ -14,7 +14,7 @@ For information about how to develop against the Replicated SDK API with mock da
 
 List details about an application instance, including the app name, location of the Helm chart in the Replicated OCI registry, and details about the current application release that the instance is running. 
 
-If the installer supplies an Embedded Cluster ID, `isEmbeddedCluster` is `true` and the response includes `embeddedClusterID` and, when available, `embeddedClusterVersion`. Otherwise, `isEmbeddedCluster` is `false` and the response omits the ID and version.
+On Embedded Cluster v3 installations, the SDK sets `isEmbeddedCluster` to `true` and returns `embeddedClusterID` and `embeddedClusterVersion` from its pod environment. On other installations, including Embedded Cluster v2, the SDK defaults to `isEmbeddedCluster: false` and omits the ID and version.
 
 ```bash
 GET http://replicated:3000/api/v1/app/info
@@ -268,13 +268,13 @@ Response: Status `200` OK
 
 ## license
 
+For more information about how these endpoints use stored license data, see [Overview](/vendor/licenses-reference-sdk#overview) in _Query Entitlements with the Replicated SDK API_.
+
 ### GET /license/info
 
 List details about the license that was used to install, including the license ID, type, the customer name, and the channel the customer is assigned.
 
 The response includes the built-in license flags `isEmbeddedClusterMultiNodeEnabled` and `isDisasterRecoverySupported` as booleans on all installation types.
-
-On online installations, if the SDK cannot refresh the license from Replicated, it returns the stored license and sets the `X-Replicated-Served-From-Cache` response header to `true`.
 
 ```bash
 GET http://replicated:3000/api/v1/license/info
