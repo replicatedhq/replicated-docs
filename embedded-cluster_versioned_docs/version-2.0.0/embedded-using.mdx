@@ -17,7 +17,7 @@ To add the Embedded Cluster Config:
 
 1. Create a new release that includes your application and a unique [HelmChart v2](/reference/custom-resource-helmchart-v2) custom resource for each Helm chart in the release.
 
-   If you have not yet configured the HelmChart custom resource for your application, see [Onboard to the Replicated Platform](/vendor/replicated-onboarding) for more detailed instructions on how to configure releases that support installation with a Replicated installer.
+   If you have not yet configured the HelmChart custom resource for your application, see [Support installations with HelmChart v2](/vendor/helm-native-v2-using). To pull private images through the Replicated proxy registry, see [Embedded Cluster v2, KOTS, or kURL](/vendor/private-images-kots#embedded-cluster-v2-kots-or-kurl) in _Use the proxy registry with Replicated installers_.
 
 1. In the release, add an [Embedded Cluster Config](embedded-config) manifest that specifies the Embedded Cluster version to use:
 
