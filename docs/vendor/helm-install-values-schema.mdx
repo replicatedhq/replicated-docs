@@ -4,7 +4,7 @@ import GitStorage from "../partials/helm/_storing-charts-git.mdx"
 
 # Helm global.replicated values schema
 
-This topic describes the `global.replicated` values that are injected into a Helm chart's `values.yaml` by the Replicated registry. The information in this topic applies to Helm CLI installations with Replicated.
+This topic describes the `global.replicated` values that are injected into a Helm chart's `values.yaml` by the Replicated registry, and the other changes that the registry makes to a chart when a customer pulls it. The information in this topic applies to Helm CLI installations with Replicated.
 
 ## Overview
 
@@ -57,6 +57,32 @@ The `global.replicated` values schema contains the following fields:
 | `licenseFields.[FIELD_NAME].valueType` | String | Type of the license field value |
 | `licenseID` | String | The unique identifier for the license |
 | `licenseType` | String | The type of license, such as "dev" or "prod". For more information, see [Customer Types](/vendor/licenses-about#customer-types) in _About Customers and Licensing_. |
+
+## How the registry modifies your chart
+
+When a customer pulls your chart, the registry builds a copy of the chart for that customer. The copy contains the values that are specific to the customer and to the release they pulled, so the customer can install and upgrade with standard Helm commands.
+
+Replicated builds this copy at pull time for the following reasons:
+
+* **Release values match the chart version.** Values such as the version label, channel sequence, and release images change with every release. The registry adds the values for the exact chart version that the customer pulls, so they always match. If customers passed these values at install time, they would need to find and supply the matching values for every upgrade.
+* **The license travels with the chart.** The registry adds the customer's license, which Replicated signs, so the Replicated SDK can verify it and your templates can check entitlements. In air gap environments, the customer transfers a single chart archive that already contains their license and registry credentials.
+* **Image pull credentials are ready to use.** The `global.replicated.dockerconfigjson` value contains credentials for the Replicated registry and proxy registry, including any custom domains, so your chart can create the image pull secret.
+* **You publish one chart for every customer.** You don't maintain a separate chart for each customer, and customers don't need to know which license values your chart expects.
+
+Because the registry builds a copy for each customer, the chart that a customer pulls is a different archive from the chart in your release.
+
+When a customer pulls a chart, the registry unpacks the chart archive, makes the following changes, and packages a new archive:
+
+* **`values.yaml`**: Adds the `global.replicated` values described on this page. The registry adds these values to every chart in the release, whether or not the chart includes the Replicated SDK.
+* **`values.yaml` (charts that include the SDK)**: If the chart is the Replicated SDK or includes the SDK as a subchart, adds values to the SDK's section of `values.yaml`. These include the customer's complete signed license and details about the release. See [Replicated SDK Helm values](#replicated-sdk-helm-values) on this page.
+* **`values.schema.json`**: If the chart includes a values schema, adds schema entries for the values that the registry adds, so that validation accepts them. The registry only adds missing entries and does not change your existing constraints.
+* **`templates/`**: If the release includes a release-level `v1beta3` Preflight spec, adds the spec to the chart as a template file. The template renders only when `global.preflight` is set, so it has no effect on a normal installation.
+
+### Effect on chart signatures and digests
+
+Because the registry packages a new archive for each customer, the chart that a customer pulls never matches the chart archive in your release. Its digest differs from your chart's digest and is specific to that customer.
+
+Helm provenance verification is not supported for charts pulled from the Replicated registry. The registry does not accept or serve provenance (`.prov`) files, so `helm pull --verify` and `helm install --verify` fail. If a customer gets your `.prov` file another way, `helm verify` still fails against the pulled chart because the archive is different from the one you signed.
 
 ## About securely storing charts in git
 

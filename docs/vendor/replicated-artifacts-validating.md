@@ -6,6 +6,10 @@ This topic describes the verification material that Replicated publishes for its
 
 Replicated publishes signatures, Supply Chain Levels for Software Artifacts (SLSA) provenance, and software bills of materials (SBOMs) for its components. You and your customers can use this material to confirm that an artifact was built by Replicated and has not been modified, and to review the components that it contains.
 
+:::note
+This topic covers Replicated components only. It does not cover the Helm charts in your releases. The Replicated registry modifies your charts when customers pull them, so customers can't verify a pulled chart against your own signature. See [How the registry modifies your chart](/vendor/helm-install-values-schema#how-the-registry-modifies-your-chart).
+:::
+
 What Replicated publishes depends on the component and the type of artifact. Use the following table to find the verification steps for the artifact that you have. All of the procedures use [Cosign](https://github.com/sigstore/cosign).
 
 ## Verification by artifact
