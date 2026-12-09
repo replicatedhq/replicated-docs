@@ -4,7 +4,7 @@ This tutorial demonstrates how to install a release with Replicated Embedded Clu
 
 ## Introduction
 
-Enterprise customers often install in air-gapped environments with no outbound internet access. An application that calls out to the internet, even for something small, can fail or misbehave there. Replicated Compatibility Matrix (CMX) lets you test for this before you ship: you set a VM's network policy to `airgap` to block outbound traffic, and turn on network reporting to record every connection attempt and DNS query. For more information, see [Collect and view network reports](/vendor/testing-network-policy).
+Enterprise customers often install in air-gapped environments with no outbound internet access. An application that calls out to the internet, even for something small, can fail or misbehave there. Replicated Compatibility Matrix (CMX) lets you test for this before you ship: you set the network policy for a VM's network to `airgap` to block outbound traffic, and turn on network reporting to record every connection attempt and DNS query. For more information, see [Collect and view network reports](/vendor/testing-network-policy).
 
 In this tutorial, you will:
 
@@ -63,6 +63,7 @@ Embedded Cluster installs from an air gap bundle that the Vendor Portal builds f
 1. Download and extract the files for the release:
 
     ```bash
+    mkdir tutorial-airgap && cd tutorial-airgap
     curl -O https://docs.replicated.com/nginx-0.2.0-release.tar.gz
     tar -xzf nginx-0.2.0-release.tar.gz && rm nginx-0.2.0-release.tar.gz
     cd manifests
@@ -78,7 +79,7 @@ Embedded Cluster installs from an air gap bundle that the Vendor Portal builds f
    ```
    The contents include the NGINX Helm chart archive (`nginx-0.2.0.tgz`) and the Replicated manifests that define how Embedded Cluster installs it.
 
-1. In `ec-config.yaml`, replace `EC_VERSION` with the latest version of Embedded Cluster, including its Kubernetes suffix. For example, `3.22.1+k8s-1.37`. See [Embedded Cluster v3 release notes](/release-notes/rn-embedded-cluster-v3).
+1. In `ec-config.yaml`, replace `EC_VERSION` with the latest version of Embedded Cluster, including its Kubernetes suffix. For example, `3.X.Y+k8s-1.37`. See [Embedded Cluster v3 release notes](/release-notes/rn-embedded-cluster-v3).
 
 1. Open `nginx.yaml` to see how the release supports air gap installations:
 
@@ -114,7 +115,7 @@ Embedded Cluster installs from an air gap bundle that the Vendor Portal builds f
    replicated release create --yaml-dir . --promote Unstable --version 0.0.1
    ```
 
-   Because you turned on automatic air gap builds, the Vendor Portal starts building the air gap bundle for the release. The build takes a few minutes. To check its status, go to **Channels** and click **Release history** on the **Unstable** channel card.
+   Because you turned on automatic air gap builds, the Vendor Portal starts building the air gap bundle for the release. The build takes a few minutes. To check its status, go to **Channels** and click **Release history** on the **Unstable** channel card. Wait until the build completes before you download the installation assets.
 
 ### Create a customer
 
@@ -162,7 +163,7 @@ Download the air gap installation assets onto the VM while it still has internet
 
 ### Block outbound traffic and turn on network reporting
 
-On your local machine, set the VM's network policy to `airgap` and turn on network reporting:
+On your local machine, set the network policy for the VM's network to `airgap` and turn on network reporting:
 
 ```bash
 replicated network update NETWORK_ID --policy airgap --collect-report
@@ -183,7 +184,7 @@ Where `NETWORK_ID` is the `NETWORK` value from the output of the `vm create` com
     ```
     Where:
     * `APP_SLUG` is the slug of your application.
-    * `INSTALLER_PASSWORD` is a password of at least six characters. You use it if you log in to the admin console later.
+    * `INSTALLER_PASSWORD` is a password of at least six characters.
 
     The installation takes a few minutes. Preflight checks run automatically, and the command prints its progress. When it finishes, it prints `Installation complete`.
 
@@ -193,10 +194,10 @@ Where `NETWORK_ID` is the `NETWORK` value from the output of the `vm create` com
 
 ### Check the network report
 
-1. On your local machine, list the destinations in the network report and the processes that tried to reach them:
+1. On your local machine, list the destinations in the network report, the processes that tried to reach them, and the pod each request came from:
 
     ```bash
-    replicated network report NETWORK_ID | jq -r '.events[] | "\(.dnsQueryName // .dstIp)  \(.comm // "-")"' | sort | uniq -c
+    replicated network report NETWORK_ID | jq -r '.events[] | "\(.dnsQueryName // .dstIp)  \(.comm // "-")  \(.sourcePod // "-")"' | sort | uniq -c
     ```
 
     You can also view the report in the Vendor Portal at **Compatibility Matrix > Network Policy** by clicking **View report** for the network.
@@ -205,7 +206,7 @@ Where `NETWORK_ID` is the `NETWORK` value from the output of the `vm create` com
 
     * **Traffic that stays inside the environment.** Destinations that start with `ff02:` are local network multicast from the operating system and from Kubernetes components such as `etcd` and `calico-node`. A `*` entry from `preflight` is a DNS lookup that the Embedded Cluster host preflight checks make through the VM's own resolver. None of this traffic leaves the environment, and you see it in every installation.
     * **Outbound attempts from the operating system.** Some processes on the VM itself reach for public addresses, such as `chronyd` contacting public time servers. These come from the host operating system, not from your application, so they don't depend on your release.
-    * **Outbound attempts from your application.** A public address or domain name requested by your application or one of its pods. In the Vendor Portal report, the **Source Pod** column identifies the pod. Anything in this group fails in your customer's air-gapped environment and needs to be fixed before you ship.
+    * **Outbound attempts from your application.** A public address or domain name requested by your application or one of its pods. The last column of the output, or the **Source Pod** column in the Vendor Portal report, identifies the pod. Anything in this group fails in your customer's air-gapped environment and needs to be fixed before you ship.
 
     For this release, the report shows only the first two groups: the NGINX installation made no outbound calls.
 
@@ -217,7 +218,7 @@ Where `NETWORK_ID` is the `NETWORK` value from the output of the `vm create` com
     replicated vm rm VM_ID
     ```
 
-1. (Optional) Within a minute after the VM is deleted, CMX generates a summary of the network report that lists every domain and destination address requested. To view it, run:
+1. (Optional) After the VM is deleted, CMX terminates its network and generates a summary of the network report that lists every domain and destination address requested. When the network appears in the output of `replicated network ls --show-terminated`, run:
 
     ```bash
     replicated network report NETWORK_ID --summary
