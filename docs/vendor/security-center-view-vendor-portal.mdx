@@ -85,13 +85,13 @@ The Release Security dashboard includes the following:
 
 ### Check for Replicated component updates
 
-In **Release Security**, select a release type and channel. On the **Overview** tab, expand **Newer Replicated versions are available for this release** when the notice appears. It shows the component versions used by the channel’s currently promoted release, newer available versions, and links to their release notes.
+In **Release Security**, select a release type and channel. On the **Overview** tab, expand **Newer Replicated versions are available for this release** when the notice appears. It shows the component versions used by the channel's currently promoted release, newer available versions, and links to their release notes. These updates appear only in the Security Center Release Security view, not on the **Releases > [version] > Security** page.
 
-For Embedded Cluster releases, Security Center checks for updates within the same major version. Embedded Cluster v2 releases show v2 updates, and Embedded Cluster v3 releases show v3 updates.
+For Embedded Cluster releases, Security Center checks for updates within the same major version. Embedded Cluster v2 releases show v2 updates, and Embedded Cluster v3 releases show v3 updates. Finding counts for the newer version and the comparison on the **Finding details** tab are available for the Replicated SDK only.
 
-On the **Container images** tab, find the Replicated SDK image. If the image is hidden, clear **Show only vulnerable images**. The SDK image card shows the newer SDK version, a link to its release notes, and the newer image’s finding count when scan results are available.
+On the **Container images** tab, find the Replicated SDK image. If the image is hidden, clear **Show only vulnerable images**. The SDK image card shows the newer SDK version, a link to its release notes, and the newer image's finding count when scan results are available.
 
-On the **Finding details** tab, select a scan architecture. When comparable scans are available for that architecture and SDK image variant, **Not present in SDK [version]** appears beside the affected SDK image for findings absent from the newer image’s scan. Other images affected by the same finding continue to appear in the affected images list.
+On the **Finding details** tab, **Not present in SDK [version]** appears beside the affected SDK image for findings absent from the newer image's scan. The comparison uses the architecture selected at the top of **Release Security** and appears only when scans of both SDK images are available for that architecture. A FIPS SDK image is compared with the newer FIPS image. Other images affected by the same finding continue to appear in the affected images list.
 
 ### Software bill of materials (SBOM)
 
