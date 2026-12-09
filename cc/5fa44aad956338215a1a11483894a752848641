@@ -1,0 +1,27 @@
+docs/partials/replicated-sdk/_sdk-values.mdx
+  s_9bcd7e1692ca78::t_51c08cd244cb52 1-4,6-7,15
+docs/vendor/helm-install-overview.mdx
+  s_9bcd7e1692ca78::t_b472d0d2fc21d3 32
+docs/vendor/helm-install-values-schema.mdx
+  s_9bcd7e1692ca78::t_d3bd7a4ba99e7e 7,61-79
+docs/vendor/packaging-private-registry-security.md
+  s_9bcd7e1692ca78::t_003610289d10be 34-35
+docs/vendor/replicated-artifacts-validating.md
+  s_9bcd7e1692ca78::t_5bf2ffb017236e 9-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "cc5fa44aad956338215a1a11483894a752848641",
+  "prompts": {},
+  "sessions": {
+    "s_9bcd7e1692ca78": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_9bcd7e1692ca78",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
