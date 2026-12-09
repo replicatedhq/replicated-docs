@@ -26,7 +26,7 @@ For Linux, Windows Subsystem for Linux (WSL2), Docker, and other ways to authent
 
 ### Install Helm
 
-Replicated recommends that you package applications distributed with the Replicated Platform as Helm charts. You use the Helm CLI to package your charts and to test installations in existing clusters.
+Replicated requires that you package applications distributed with the Replicated Platform as Helm charts. You use the Helm CLI to package your charts and to test installations in existing clusters.
 
 To install the Helm CLI on macOS with Homebrew, run:
 
@@ -48,7 +48,7 @@ brew install kubectl
 
 For other options, see [Install Tools](https://kubernetes.io/docs/tasks/tools/) in the Kubernetes documentation.
 
-### (Optional) Install the preflight and support bundle plugins
+### (Optional) Install the preflight and support bundle plugins {#install-the-preflight-and-support-bundle-plugins}
 
 The `preflight` and `support-bundle` plugins from the open source Troubleshoot project let you run preflight checks and collect support bundles while you develop your specs. For more information, see [About Preflight Checks and Support Bundles](/vendor/preflight-support-bundle-about).
 
@@ -81,6 +81,8 @@ To install them on macOS with Homebrew, run:
 ```bash
 brew install jq yq
 ```
+
+For other options, see [Download jq](https://jqlang.org/download/) and the [yq install instructions](https://github.com/mikefarah/yq#install).
 
 ## Set up development environments for testing {#dev}
 
