@@ -3,7 +3,6 @@ import SupportAirGapV3 from "../partials/embedded-cluster/v3/_support-air-gap-re
 import HelmCrBuilderIntro from "../partials/helm/_helm-cr-builder-airgap-intro.mdx"
 import AirGapBundle from "../partials/airgap/_airgap-bundle.mdx"
 import BuilderKeyDetails from "../partials/airgap/_builder-key-details-dropdown.mdx"
-import CmxAirGapVm from "../partials/cmx/_air-gap-vm-commands.mdx"
 import CmxAirGapCluster from "../partials/cmx/_air-gap-cluster-commands.mdx"
 import BitnamiAllowInsecureImages from "../partials/image-registry/_bitnami-allow-insecure-images.mdx"
 
@@ -107,90 +106,21 @@ After selecting their network availability, customers can continue to view the i
 
 ## Configure releases to support air gap installation
 
-This section describes how to configure releases to support air gap installation. It includes steps for Embedded Cluster v3, Embedded CLuster v2, and Helm CLI installations.
+This section describes how to configure releases to support air gap installation. It includes steps for Embedded Cluster and Helm CLI installations.
 
 ### Prerequisite
 
 These steps assume you already onboarded your application to the platform for online (connected) installations. For more information, see [Onboard to the Replicated Platform](replicated-onboarding).
 
-### Embedded Cluster v3
+### Embedded Cluster v3 {#embedded-cluster}
+
+For Embedded Cluster v2, see [Add support for air gap installations](/embedded-cluster/v2/embedded-using#local-image-registry) in _Configure Embedded Cluster_.
 
 :::note
 For information about the limitations and known issues of air gap installations with Embedded Cluster v3, see [Limitations and Known Issues](/embedded-cluster/v3/embedded-using#limitations-and-known-issues) in _Configure Embedded Cluster_.
 :::
 
 <SupportAirGapV3/>
-
-### Embedded Cluster v2
-
-To support air gap installations with Embedded Cluster v2:
-
-1. If there are any images for your application that are not listed in your Helm chart, list these images in the `additionalImages` attribute of the Replicated Application custom resource. This ensures the air gap bundle for the release includes these images. One common use case for this is applications that use Kubernetes Operators. See [Define Additional Images](/vendor/operator-defining-additional-images).
-
-1. Configure each HelmChart custom resource's `builder` key. This ensures that all the required and optional images for your application are available in environments without internet access. See [`builder`](/reference/custom-resource-helmchart-v2#builder) in _HelmChart v2_.
-
-   <BuilderKeyDetails/>
-
-1. Configure each HelmChart custom resource to ensure that all image references resolve correctly in both online and air gap installations. You do this in `optionalValues` key using the [HasLocalRegistry](/reference/template-functions-config-context#haslocalregistry), [LocalRegistryHost](/reference/template-functions-config-context#localregistryhost), and [LocalRegistryNamespace](/reference/template-functions-config-context#localregistrynamespace) template functions. These functions return the location of the image in the user's local registry in air gap installations.
-
-   **Example:**
-
-   ```yaml
-   # HelmChart custom resource
-
-   apiVersion: kots.io/v1beta2
-   kind: HelmChart
-   metadata:
-     name: samplechart
-   spec:
-     optionalValues:
-       # Define the conditional statement in the when field
-       - when: 'repl{{ HasLocalRegistry }}'
-         values:
-           postgres:
-             image:
-               registry: '{{repl LocalRegistryHost }}'
-               repository: '{{repl LocalRegistryNamespace }}/cloudnative-pg/cloudnative-pg'
-   ```
-
-   <BitnamiAllowInsecureImages/>
-
-1. Configure the HelmChart `optionalValues` key to conditionally rewrite the Replicated SDK image to the user's local registry. The default location for the image used by the Replicated SDK Helm chart is `proxy.replicated.com/library/replicated-sdk-image`.
-
-    ```yaml
-    # HelmChart custom resource
-    apiVersion: kots.io/v1beta2
-    kind: HelmChart
-    metadata:
-      name: samplechart
-    spec:
-      optionalValues:
-        # Rewrite Replicated SDK image to local registry
-        - when: 'repl{{ HasLocalRegistry }}'
-          values:
-            replicated:
-              image:
-                registry: '{{repl LocalRegistryHost }}'
-                repository: '{{repl LocalRegistryNamespace }}/library/replicated-sdk-image'
-    ```
-
-1. <CreateRelease/>
-
-1. In the [Vendor Portal](https://vendor.replicated.com), go to the channel where you promoted the release to build the air gap bundle.
-
-   :::note
-   Embedded Cluster requires the **Enable new air gap bundle format** channel setting. If the channel does not use this format, the air gap build fails. To check the setting, click the gear icon on the channel card to open **Edit channel settings**. See [Create and Edit Channels](/vendor/releases-creating-channels).
-   :::
-
-   Do one of the following:
-     * If you enabled the **Automatically create airgap builds for newly promoted releases in this channel** setting for the channel, watch for the build status to complete.
-     * If automatic air gap builds are not enabled, go to the **Release history** page for the channel and build the air gap bundle manually.
-
-1. Create or edit a customer with the **Air Gap Installation Option (Replicated Installers only)** entitlement enabled so that you can test air gap installations. See [Create and Manage Customers](/vendor/releases-creating-customer).
-
-1. <CmxAirGapVm/>
-
-1. Install in your development environment to test. See [Install in Air Gap Environments with Embedded Cluster](/embedded-cluster/v2/installing-embedded-air-gap).
 
 ### Helm CLI
 
