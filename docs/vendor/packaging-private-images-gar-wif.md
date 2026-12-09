@@ -10,6 +10,11 @@ For authentication with a JSON key or token, see [Add and manage external regist
 
 Google Cloud trusts the Replicated Vendor API as an OpenID Connect (OIDC) identity provider. Replicated uses your team's OIDC token to obtain a short-lived access token for your Google Cloud service account. The account's permissions determine which repositories Replicated can pull images from.
 
+Workload Identity Federation is scoped to your Replicated team, not to an application or registry. Each OIDC token identifies your team: its `sub` claim is your team ID, and no claim identifies the application or registry entry that requested it. As a result:
+
+* One workload identity pool and provider can serve every application and every Artifact Registry hostname in your team. After you set them up for your first registry, reuse the same provider resource name for later registries.
+* A Google Cloud attribute condition can't limit a service account to one Replicated application, such as a production application but not a development application. To keep applications' image access separate, use a different service account for each registry entry, grant each one only the repositories it needs, and use **App Access** on the registry entry to choose the applications that can use it. Replicated enforces this separation, not Google Cloud. Your team's federated principal can impersonate every service account you grant it access to, so any registry entry in your team can use any of those service accounts.
+
 ## Prerequisites
 
 * A private Docker repository in Artifact Registry with an image to test.
@@ -18,12 +23,14 @@ Google Cloud trusts the Replicated Vendor API as an OpenID Connect (OIDC) identi
 
 ## Step 1. Get your Replicated issuer and team ID
 
-1. In the [Vendor Portal](https://vendor.replicated.com), open your application and go to **Image Registries**.
+1. In the [Vendor Portal](https://vendor.replicated.com), open any application in your team and go to **Image Registries**.
 1. To connect a repository, click **Add external registry** and select **Google Artifact Registry** as the **Provider**. To migrate an existing registry, click **Edit** on its registry card.
 1. For **Auth Type**, select **Workload Identity Federation**.
 1. Expand **Set up access in Google Cloud**. Copy the issuer URL (`https://api.replicated.com/vendor`) and the team ID shown in the attribute condition.
 
 ## Step 2. Set up a workload identity pool
+
+If your team already has a workload identity pool and provider for Replicated, copy its provider resource name and skip to step 3. If you manage Google Cloud IAM as code, see [Manage the Google Cloud setup as code](#manage-the-google-cloud-setup-as-code).
 
 1. Create a workload identity pool for Replicated and add an OpenID Connect (OIDC) provider. Set the issuer URI to the URL from the Vendor Portal. Use the default audience.
 1. Map `google.subject` to `assertion.sub`. Set the attribute condition to `assertion.sub == 'TEAM_ID'`, replacing `TEAM_ID` with your Replicated team ID. This condition limits federation through the provider to your team.
@@ -62,6 +69,18 @@ Replicated tests the same private image again before saving a registry or changi
 
 1. Use a fresh private image in a test release. Confirm that a customer with a valid test license can pull it through the Replicated proxy registry using your application's normal installation method.
 1. If you distribute air gap bundles, build a fresh bundle for that test release and confirm that it contains the private image. See [View the images in an air gap bundle](replicated-onboarding-air-gap#view-the-images-in-an-air-gap-bundle).
+
+## Manage the Google Cloud setup as code
+
+If you manage Google Cloud IAM with an infrastructure as code tool, you can create the same configuration from steps 2 and 3 with that tool instead of the Google Cloud console. Replicated doesn't provide or test examples for specific tools. For the resources and syntax to use, see your tool's documentation for Google Cloud.
+
+The configuration consists of the following:
+
+* A workload identity pool with an OIDC provider that uses the issuer, default audience, attribute mapping, and attribute condition from step 2
+* A **Workload Identity User** binding on the service account for your team's federated principal
+* An **Artifact Registry Reader** binding for the service account on each repository that Replicated pulls from
+
+The **Set up access in Google Cloud** section of the registry form in the Vendor Portal shows the Replicated values for these settings, with your team ID filled in. After you apply the configuration, enter the provider resource name and service account email in [step 4](#step-4-configure-the-registry-in-the-vendor-portal). The provider resource name must use the numeric project number.
 
 ## Switch an existing registry from a JSON key
 
