@@ -1,0 +1,25 @@
+docs/vendor/enterprise-portal-use.mdx
+  s_2ff6290c2a0362::t_924ba714b5da19 250
+docs/vendor/enterprise-portal-v2-use.mdx
+  s_2ff6290c2a0362::t_3474523a0d1e83 152,167
+docs/vendor/licenses-customer-credentials.mdx
+  s_2ff6290c2a0362::t_1d741baf2124c4 41
+embedded-cluster/embedded-manage-nodes.mdx
+  s_2ff6290c2a0362::t_bd0eda4b75645f 138-151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4f07c140eed1f307c8e0cccc83dc9f26a2ac4d8b",
+  "prompts": {},
+  "sessions": {
+    "s_2ff6290c2a0362": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_2ff6290c2a0362",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
