@@ -1,627 +1,495 @@
 import DependencyYaml from "../partials/replicated-sdk/_dependency-yaml.mdx"
-import HelmPackage from "../partials/helm/_helm-package.mdx"
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import HelmChartCr from "../partials/getting-started/_slackernews-chart.mdx"
-import KotsCr from "../partials/getting-started/_slackernews-repl-app.mdx"
-import K8sCr from "../partials/getting-started/_slackernews-k8s-app.mdx"
-import EcCr from "../partials/getting-started/_slackernews-embedded-cluster.mdx"
-import ConfigCr from "../partials/getting-started/_slackernews-config.mdx"
-import Requirements from "../partials/embedded-cluster/v2/_requirements.mdx"
 
 # Replicated quick start
 
-This topic provides a quick start workflow to help new users learn about the Replicated Platform.
-Complete this quick start before you onboard your application to the platform.
+This quick start walks you through distributing a sample application with the Replicated Platform. You add the Replicated SDK to a Helm chart, create a release, and install that release on a VM with Replicated Embedded Cluster. Then you see the running instance in the Vendor Portal. An optional final section shows you how to ship an update to that instance.
 
-## Introduction
+You use SlackerNews, a sample Helm chart that Replicated maintains, so you don't need to prepare your own application first. When you're ready to bring your own application, continue to [Onboard to the Replicated Platform](replicated-onboarding).
 
-This quick start demonstrates how to create, install, and update releases for a sample Helm chart in the Replicated Platform.
-You will repeat these same basic steps to create and test releases throughout the onboarding process to integrate Replicated features with your own application.
+Plan for about 30 minutes. Much of that time is spent waiting for the VM to start and for the installation to finish.
 
-The goals of this quick start are to introduce new Replicated users to the following common tasks for the purpose of preparing to onboard to the Replicated Platform:
+## Before you begin
 
-* Adding the Replicated SDK to a Helm chart as a dependency
+* Create a Vendor Portal account. You can create a new team or join an existing one. See [Create a vendor account](vendor-portal-creating-account).
 
-* Working with _applications_, _channels_, _releases_, and _customers_ in the Replicated Platform
+* Install the Helm CLI. See [Install Helm](/vendor/environment-setup#install-helm).
 
-* Working with the Replicated CLI
+* Get access to a Linux VM. You can either:
 
-* Installing and updating applications on a VM with Replicated Embedded Cluster v2 through the Replicated Admin Console UI.
+   * **Use Replicated Compatibility Matrix (CMX).** You create the VM later in this quick start. Before you start, do the following:
 
-Replicated recommends that you allow one to two hours to complete this quick start. No prior knowledge of Replicated, Helm, or interacting with the command line is required. However, if you are unfamiliar with these tools, you might allow more time. If you have any questions or need help, don't hesitate to reach out to our team at https://www.replicated.com/contact.
+      * Request CMX credits in the Vendor Portal at [**Compatibility Matrix > Request more credits**](https://vendor.replicated.com/compatibility-matrix). For more information, see [Billing and credits](/vendor/testing-about#billing-and-credits).
 
-## Set up your environment
+         :::note
+         If you are new to the Replicated Platform, you might be eligible for $100 in free CMX credits. To request them, contact our sales team at https://www.replicated.com/contact and mention that you are completing the Replicated quick start.
+         :::
 
-Before you begin, do the following to set up your environment:
+      * Add an SSH key to your GitHub account, then add your GitHub username to your Vendor Portal [**Account Settings**](https://vendor.replicated.com/account-settings). CMX uses this key for SSH access to your VM. See [Set up SSH](/vendor/testing-vm-create#set-up-ssh) in _Connect to CMX VMs (SSH and file transfer)_.
 
-* Install the Helm CLI, which is the tool for interacting with Helm and managing Helm charts. See [Install Helm](/vendor/environment-setup#install-helm).
+   * **Bring your own VM.** The VM must meet the [Embedded Cluster installation requirements](/embedded-cluster/v3/installing-embedded-requirements), and your firewall must allow inbound traffic on ports 30000 and 80.
 
-* Ensure that you have access to a VM that meets the requirements for Embedded Cluster v2:
+## Create an application
 
-   * **Option 1: Use Compatibility Matrix.** To use Replicated Compatibility Matrix (CMX) to create a VM, do the following before proceeding:
-      
-      * Request CMX credits. You can request credits by creating a Vendor Portal account and then going to [**Compatibility Matrix > Request more credits**](https://vendor.replicated.com/compatibility-matrix) in the Vendor Portal. For more information about creating an account, see [Create a Vendor Account](vendor-portal-creating-account). For more information about CMX credits, see [Billing and Credits](/vendor/testing-about#billing-and-credits).
+1. On your local machine, install the Replicated CLI:
 
-          :::note
-          If you are new to the Replicated platform, you might be eligible for $100 in free CMX credits. To request your free credits, reach out to our sales team at https://www.replicated.com/contact and note in the comments that you are completing the Replicated Quick Start.
-          :::
-      
-      * Ensure that you have an SSH key in your GitHub account. Then, add your GitHub username to your Vendor Portal [**Account Settings**](https://vendor.replicated.com/account-settings). This will provide SSH access to VMs that you create with CMX. For more information, see [Prerequisite: Set Up SSH](/vendor/testing-vm-create#set-up-ssh) in _Connect to CMX VMs (SSH and File Transfer)_.
-
-      After you complete the prerequisites above, continue to the [Quick Start](#quick-start). You will create the VM with CMX as part of the tutorial.
-
-   * **Option 2: Bring your own VM.** Your VM must meet these requirements:
-
-      * Firewalls must allow HTTP and HTTPS traffic.
-
-      <Requirements/>
-
-   For more information, see [Set Up Development Environments for Testing](/vendor/environment-setup#dev).   
-
-## Quick start
-
-1. If you have not done so already, create an account in the Vendor Portal. You can either create a new team or join an existing team. For more information, see [Create a Vendor Account](vendor-portal-creating-account).
-
-1. Create an application using the Replicated CLI:
-
-   1. On your local machine, install the Replicated CLI:
-
-      * MacOS
-
-        ```bash
-        brew install replicatedhq/replicated/cli
-        ```
-      * Linux / Windows Subsystem for Linux (WSL)
-
-        ```bash
-        version=$(curl -s https://api.github.com/repos/replicatedhq/replicated/releases/latest \
-          | grep -m1 -Po '"tag_name":\s*"v\K[^"]+')
-        curl -Ls \
-          "https://github.com/replicatedhq/replicated/releases/download/v${version}/replicated_${version}_linux_amd64.tar.gz" \
-          -o replicated.tar.gz
-        tar xf replicated.tar.gz replicated && rm replicated.tar.gz
-        mv replicated /usr/local/bin/replicated
-        ``` 
-      For more information and additional installation options, see [Install the Replicated CLI](/reference/replicated-cli-installing).
-
-   1. Authorize the Replicated CLI:
+   * macOS
 
       ```bash
-      replicated login
+      brew install replicatedhq/replicated/cli
       ```
-      In the browser window that opens, follow the prompt to log in to your Vendor Portal account and authorize the CLI.
 
-   1. Create an application named `SlackerNews`:
+   * Linux or Windows Subsystem for Linux (WSL)
 
       ```bash
-      replicated app create SlackerNews
+      version=$(curl -s https://api.github.com/repos/replicatedhq/replicated/releases/latest \
+        | grep -m1 -Po '"tag_name":\s*"v\K[^"]+')
+      curl -Ls \
+        "https://github.com/replicatedhq/replicated/releases/download/v${version}/replicated_${version}_linux_amd64.tar.gz" \
+        -o replicated.tar.gz
+      tar xf replicated.tar.gz replicated && rm replicated.tar.gz
+      mv replicated /usr/local/bin/replicated
       ```
 
-   1. Set the `REPLICATED_APP` environment variable to the application that you created:
-
-      ```bash
-      export REPLICATED_APP=APP_SLUG
-      ```
-      Where `APP_SLUG` is the unique application slug provided in the output of the `app create` command.
-
-      Setting the `REPLICATED_APP` environment variable allows you to interact with the application using the Replicated CLI without needing to use the `--app` flag with every command.
-
-1. Get the sample SlackerNews Helm chart:
-
-   1. Run the following command to download version 1.0.0 of the sample SlackerNews Helm chart to a new `quick-start` directory: 
-
-      ```
-      curl -O --create-dirs --output-dir quick-start https://docs.replicated.com/slackernews-1.0.0.tar.gz
-      ```
-   
-   1. Untar the chart:
-
-      ```
-      tar -xzf quick-start/slackernews-1.0.0.tar.gz -C quick-start/ && rm quick-start/slackernews-1.0.0.tar.gz
-      ```
-
-   1. Change to the `slackernews` chart directory:
-      
-      ```bash
-      cd quick-start/chart/slackernews
-      ```
-
-   1. List the files in the `slackernews` directory to view the contents of the Helm chart:
-      ```bash
-      ls
-      ```
-      ```bash
-      Chart.lock  Chart.yaml  NOTES.txt   README.md   templates   values.yaml
-      ```
-
-   1. In the SlackerNews Helm chart `Chart.yaml`, add the Replicated SDK as a dependency:
-
-      <DependencyYaml/>
-
-      The Replicated SDK is a Helm chart that provides access to Replicated features and can be installed as a small service alongside your application. For more information, see [About the Replicated SDK](/vendor/replicated-sdk-overview).
-
-   1. Update dependencies and package the Helm chart to a `.tgz` chart archive:
-
-      ```bash
-      helm package --dependency-update .
-      ```
-      Where `--dependency-update` (or `-u`) is an option for the `helm package` command that updates chart dependencies before packaging. For more information, see [Helm Package](https://helm.sh/docs/helm/helm_package/) in the Helm documentation.
-
-      The output of this command is a file named `slackernews-1.0.0.tgz`.
-
-1. Add the `slackernews-1.0.0.tgz` chart archive to a release in the Replicated Platform:
-
-   1. Change to the `quick-start` directory:
-
-      ```bash
-      cd ../..
-      ```
-   
-   1. In the `quick-start` directory, create a directory named `manifests`:
-
-      ```
-      mkdir manifests
-      ```
-      You will add the files required to support installation with Embedded Cluster to this subdirectory.
-
-   1. Move the `slackernews-1.0.0.tgz` chart archive that you created to `manifests`:
-
-      ```
-      mv chart/slackernews/slackernews-1.0.0.tgz manifests
-      ```
-
-   1. In `manifests`, create the following YAML files:
-      ```
-      cd manifests
-      ```
-      ```
-      touch slackernews.yaml replicated-app.yaml k8s-app.yaml embedded-cluster.yaml config.yaml
-      ```
-      These manifests will be used by Embedded Cluster to install SlackerNews.
-
-   1. In each of the files that you created, paste the corresponding YAML provided in the tabs below:
-
-      <Tabs>
-      <TabItem value="helmchart" label="slackernews.yaml" default>
-      <h5>Description</h5>
-      <p>The HelmChart custom resource provides instructions to the installer about how to deploy the Helm chart. The <code>name</code> and <code>chartVersion</code> listed in the HelmChart custom resource must match the name and version of a Helm chart archive in the release. This HelmChart resource includes several `values` and conditional `optionalValues` that are supplied to `helm template` during deployment.</p>
-      <h5>YAML</h5>
-      <HelmChartCr/>
-      </TabItem>
-      <TabItem value="replicated-app" label="replicated-app.yaml">
-      <h5>Description</h5>
-      <p>The Replicated Application custom resource enables features in the Replicated Admin Console UI, which is used to configure, install, update, and manage applications. This Application resource provides a name for the application to display in the Admin Console, adds custom <em>status informers</em> that are used to display the status of the deployment in the Admin Console dashboard, and adds a custom application icon.</p>
-      <h5>YAML</h5>
-      <KotsCr/>
-      </TabItem>
-      <TabItem value="k8s-app" label="k8s-app.yaml">
-      <h5>Description</h5>
-      <p>The Kubernetes SIG Application custom resource supports functionality such as including buttons and links on the Admin Console dashboard. This SIG Application resource adds an <strong>Open SlackerNews</strong> button that opens the application.</p>
-      <h5>YAML</h5>
-      <K8sCr/>
-      </TabItem>
-      <TabItem value="ec" label="embedded-cluster.yaml">
-      <h5>Description</h5>
-      <p>To install your application with Embedded Cluster, an Embedded Cluster Config must be present in the release. At minimum, the Embedded Cluster Config sets the version of Embedded Cluster that will be installed. You can also define several characteristics about the cluster.</p>
-      <h5>YAML</h5>
-      <EcCr/>
-      </TabItem>
-      <TabItem value="config" label="config.yaml">
-      <h5>Description</h5>
-      <p>The Config custom resource defines the application configuration fields that are exposed to the user in the Admin Console. These fields can then be mapped to the `values.yaml` file for the Helm chart. This Config resource includes several fields, but you will only use a few of them when installing SlackerNews for the purpose of this tutorial.</p>
-      <h5>YAML</h5>
-      <ConfigCr/>
-      </TabItem>
-      </Tabs>
-
-   1. Lint the YAML files in the `manifests` directory:
-
-      ```bash
-      replicated release lint --yaml-dir .
-      ```
-      **Example output:**
-      ```bash
-      RULE                                TYPE   FILENAME             LINE   MESSAGE
-      may-contain-secrets                 info   slackernews.yaml     142    It looks like there might be secrets in this file
-      preflight-spec                      warn                               Missing preflight spec
-      troubleshoot-spec                   warn                               Missing troubleshoot spec
-      nonexistent-status-informer-object  warn   replicated-app.yaml  14     Status informer points to a nonexistent kubernetes object. If this is a Helm resource, this warning can be ignored.
-      nonexistent-status-informer-object  warn   replicated-app.yaml  15     Status informer points to a nonexistent kubernetes object. If this is a Helm resource, this warning can be ignored.
-      nonexistent-status-informer-object  warn   replicated-app.yaml  16     Status informer points to a nonexistent kubernetes object. If this is a Helm resource, this warning can be ignored.
-      ```
-      :::note
-      You can ignore `info` or `warn` messages for the purpose of this quick start.
-      :::
-
-   1. From the `manifests` directory, create a release and promote it to the Unstable channel:
-
-      ```bash
-      replicated release create --yaml-dir . --promote Unstable
-      ```
-      **Example output**:
-      ```bash
-        • Reading manifests from . ✓
-        • Creating Release ✓
-          • SEQUENCE: 1
-        • Promoting ✓
-          • Channel 2kvjwEj4uBaCMoTigW5xty1iiw6 successfully set to release 1
-      ```
-
-1. Create a test customer so that you can install the release in your VM with Embedded Cluster:
-
-   1. Log in to the [Vendor Portal](https://vendor.replicated.com).
-   
-   1. Under the application drop down, select the SlackerNews application that you created.
-
-      <img alt="App drop down" src="/images/quick-start-app-dropdown-slackernews.png" width="250px"/>
-
-      [View a larger version of this image](/images/quick-start-app-dropdown-slackernews.png)
-   
-   1. Click **Customers > Create customer**.
-
-      On the **Create a new customer** page:
-
-      1. For **Customer name**, enter a name for the customer. For example, `Example Customer`.
-
-      1. For **Assigned Channel**, select **Unstable**. This allows the customer to install releases promoted to the Unstable channel.
-
-      1. For **Customer type**, select **Development**.
-
-      1. For **Install types**, enable **Embedded Cluster (current generation product)** and disable the other install type options.
-
-      1. Click **Save Changes**.
-
-1. (Optional) In the Vendor Portal, click **Releases** to view the release that you promoted. In the release viewer, you can see the Replicated manifests as well as the SlackerNews `Chart.yaml` and `values.yaml` files.
-
-1. If you brought your own VM, SSH onto your VM. Otherwise, follow these steps to create and SSH onto a VM with CMX:
-
-   1. Create an Ubuntu VM that expires after two hours:
-
-      ```bash
-      replicated vm create --distribution ubuntu --version 24.04 --instance-type r1.small --disk 50 --ttl 2h
-      ```
-      **Example output:**
-      ```bash
-      ID        NAME             DISTRIBUTION  VERSION  STATUS  NETWORK   CREATED               EXPIRES   COST
-      97940819  practical_black  ubuntu        24.04    queued  c726ffff  2025-08-20 14:32 MDT  -         $0.69
-      ```
-
-   1. After a few minutes, check the status of the VM to see when it is `running`:
-
-      ```bash
-      replicated vm ls
-      ```
-      **Example output:**
-      ```bash
-      ID        NAME             DISTRIBUTION  VERSION  STATUS   NETWORK   CREATED               EXPIRES                COST
-      97940819  practical_black  ubuntu        24.04    running  c726ffff  2025-08-20 14:32 MDT  2025-08-20 16:33 MDT   $0.69
-      ```
-   
-   1. Run the following command to use the CMX Forwarder to SSH onto the VM:
-
-      ```bash
-      ssh VM_ID@replicatedvm.com
-      ```
-      Where `VM_ID` is the `ID` from the output of the `replicated vm ls` command.
+   For other installation options, see [Install the Replicated CLI](/reference/replicated-cli-installing).
+
+1. Log in to the Replicated CLI:
+
+   ```bash
+   replicated login
+   ```
+
+   In the browser window that opens, log in to your Vendor Portal account and authorize the CLI.
+
+1. Create an application named `SlackerNews`:
 
-      :::note
-      If you are prompted to add the fingerprint for replicatedvm.com, type `yes` and press Enter.
-      :::
+   ```bash
+   replicated app create SlackerNews
+   ```
+
+1. Set the `REPLICATED_APP` environment variable to the slug of the application you created:
+
+   ```bash
+   export REPLICATED_APP=APP_SLUG
+   ```
+
+   Where `APP_SLUG` is the `SLUG` value in the output of the `app create` command. With this variable set, you don't need to pass the `--app` flag to each Replicated CLI command.
 
-   1. When prompted, provide the passphrase for the SSH key in your linked GitHub account. CMX uses GitHub SSH to provide access to the VM. 
+## Add the Replicated SDK to the sample chart
+
+The Replicated SDK runs alongside your application and sends instance data back to the Vendor Portal. Embedded Cluster also uses it to report the status of your application. For more information, see [About the Replicated SDK](/vendor/replicated-sdk-overview).
+
+1. Download version 1.0.0 of the SlackerNews Helm chart to a new `quick-start` directory and extract it:
+
+   ```bash
+   curl -O --create-dirs --output-dir quick-start https://docs.replicated.com/slackernews-1.0.0.tar.gz
+   tar -xzf quick-start/slackernews-1.0.0.tar.gz -C quick-start/ && rm quick-start/slackernews-1.0.0.tar.gz
+   ```
+
+1. Change to the chart directory:
+
+   ```bash
+   cd quick-start/chart/slackernews
+   ```
+
+1. In `Chart.yaml`, add the Replicated SDK as a dependency. When you're done, the file looks similar to the following:
+
+   ```yaml
+   apiVersion: v2
+   name: slackernews
+   version: 1.0.0
+   icon: https://uploads-ssl.webflow.com/6310ad0e6a18aa1620da6ae8/6330e04f42bc6a7ba03b4725_snicon.png
+   dependencies:
+   - name: replicated
+     repository: oci://proxy.replicated.com/library
+     version: SDK_VERSION
+   ```
+
+   Where `SDK_VERSION` is the latest version of the Replicated SDK. For example:
+
+   <DependencyYaml/>
+
+1. Create a `templates/preflights.yaml` file with the following content:
+
+   ```yaml
+   apiVersion: v1
+   kind: Secret
+   metadata:
+     name: slackernews-preflight
+     labels:
+       troubleshoot.sh/kind: preflight
+   stringData:
+     preflight.yaml: |-
+       apiVersion: troubleshoot.sh/v1beta3
+       kind: Preflight
+       metadata:
+         name: slackernews-preflight
+       spec:
+         collectors:
+           - http:
+               collectorName: slack
+               get:
+                 url: https://api.slack.com/methods/api.test
+                 timeout: 20s
+         analyzers:
+           - textAnalyze:
+               checkName: Slack Accessible
+               fileName: slack.json
+               regex: '"status": 200,'
+               outcomes:
+                 - pass:
+                     when: "true"
+                     message: "Can access the Slack API"
+                 - fail:
+                     when: "false"
+                     message: "Cannot access the Slack API. Check that the server can reach the internet."
+   ```
+
+   This adds a preflight check that confirms the installation environment can reach the Slack API. Embedded Cluster runs preflight checks before it deploys your application, so your customers find problems before they affect the installation. For more information, see [About preflight checks and support bundles](/vendor/preflight-support-bundle-about).
+
+1. Update dependencies and package the chart:
+
+   ```bash
+   helm package --dependency-update .
+   ```
+
+   The output is a chart archive named `slackernews-1.0.0.tgz`.
+
+## Create a release
+
+A release contains your Helm chart and the Replicated manifests that tell Embedded Cluster how to install it.
+
+1. Create a `manifests` directory in `quick-start` and move the chart archive into it:
+
+   ```bash
+   mkdir ../../manifests
+   mv slackernews-1.0.0.tgz ../../manifests
+   cd ../../manifests
+   ```
+
+1. In `manifests`, create the following files with the YAML shown in each tab:
+
+   <Tabs>
+   <TabItem value="helmchart" label="slackernews.yaml" default>
+   <p>The HelmChart custom resource tells Embedded Cluster how to deploy the chart. The <code>name</code> and <code>chartVersion</code> must match the chart archive in the release. The <code>values</code> pass the hostname that the customer enters during installation to the chart, and expose SlackerNews on port 80 of the VM.</p>
+
+   ```yaml
+   apiVersion: kots.io/v1beta2
+   kind: HelmChart
+   metadata:
+     name: slackernews
+   spec:
+     chart:
+       name: slackernews
+       chartVersion: 1.0.0
+     values:
+       slackernews:
+         domain: repl{{ ConfigOption "slackernews_domain" }}
+       nginx:
+         service:
+           type: NodePort
+           nodePort:
+             port: 80
+   ```
+   </TabItem>
+   <TabItem value="config" label="config.yaml">
+   <p>The Config custom resource defines the fields that the customer fills in on the <b>Configure</b> screen of the installer.</p>
+
+   ```yaml
+   apiVersion: kots.io/v1beta1
+   kind: Config
+   metadata:
+     name: slackernews-config
+   spec:
+     groups:
+       - name: slackernews
+         title: SlackerNews
+         items:
+           - name: slackernews_domain
+             title: Hostname
+             help_text: The hostname where users access SlackerNews. Don't include `http://` or a path.
+             type: text
+             required: true
+   ```
+   </TabItem>
+   <TabItem value="replicated-app" label="replicated-app.yaml">
+   <p>The Replicated Application custom resource sets the application name and icon shown in the installer. Its status informers tell the Replicated SDK which resources to watch when it reports application status.</p>
+
+   ```yaml
+   apiVersion: kots.io/v1beta1
+   kind: Application
+   metadata:
+     name: slackernews
+   spec:
+     title: SlackerNews
+     icon: https://uploads-ssl.webflow.com/6310ad0e6a18aa1620da6ae8/6330e04f42bc6a7ba03b4725_snicon.png
+     statusInformers:
+       - deployment/slackernews
+       - deployment/slackernews-nginx
+   ```
+   </TabItem>
+   <TabItem value="k8s-app" label="k8s-app.yaml">
+   <p>The Kubernetes SIG Application custom resource adds an <b>Open SlackerNews</b> link to the last screen of the installer.</p>
+
+   ```yaml
+   apiVersion: app.k8s.io/v1beta1
+   kind: Application
+   metadata:
+     name: slackernews
+   spec:
+     descriptor:
+       links:
+         - description: Open SlackerNews
+           url: 'https://repl{{ ConfigOption "slackernews_domain" }}'
+   ```
+   </TabItem>
+   <TabItem value="ec" label="embedded-cluster.yaml">
+   <p>The Embedded Cluster Config is required for installing with Embedded Cluster. At minimum, it sets the version of Embedded Cluster to install.</p>
+
+   ```yaml
+   apiVersion: embeddedcluster.replicated.com/v1beta1
+   kind: Config
+   spec:
+     version: EC_VERSION
+   ```
 
-1. Install the application with Embedded Cluster:
-     
-    1. In the Vendor Portal, on the page for the customer that you created, click **Embedded Cluster install instructions**.
+   <p>Where <code>EC_VERSION</code> is the latest version of Embedded Cluster, including its Kubernetes suffix. For example, <code>3.24.0+k8s-1.37</code>. See <a href="/release-notes/rn-embedded-cluster-v3">Embedded Cluster v3 release notes</a>.</p>
+   </TabItem>
+   </Tabs>
 
-       ![Customer install instructions](/images/quick-start-slackernews-customer-install-instructions-button.png)
+1. Lint the release files:
 
-       [View a larger version of this image](/images/quick-start-slackernews-customer-install-instructions-button.png)
+   ```bash
+   replicated release lint --yaml-dir .
+   ```
 
-    1. On your VM, run the commands in the **Embedded cluster install instructions** dialog to download the latest release, extract the installation assets, and install SlackerNews.
+   You can ignore any `info` or `warn` messages for this quick start.
 
-       <img width="600px" src="/images/embedded-cluster-install-dialog-latest.png" alt="embedded cluster install instructions dialog"/>
+1. Create a release with version label `0.0.1` and promote it to the Unstable channel:
 
-       [View a larger version of this image](/images/embedded-cluster-install-dialog-latest.png)
+   ```bash
+   replicated release create --yaml-dir . --promote Unstable --version 0.0.1
+   ```
 
-   1. When prompted by the `install` command, set a password for accessing the Admin Console.
-   
-      :::note
-      Remember this password because you will use it to log in to the Admin Console in a later step.
-      :::
+   **Example output:**
 
-      The installation command takes a few minutes to complete.
+   ```
+     • Reading manifests from . ✓
+     • Creating Release ✓
+       • SEQUENCE: 1
+     • Promoting ✓
+   ```
 
-      **Example output:**
+   The output might also include a warning that the Unstable channel doesn't use the new air gap bundle format. That setting only affects air gap installations, so you can ignore it for this quick start.
 
-      ```bash
-      ? Set the Admin Console password (minimum 6 characters): ********
-      ? Confirm the Admin Console password: ********
+## Create a test customer
 
-      ✔  Initialization complete
-      ✔  Host preflights passed
-      ✔  Node is ready
-      ✔  Storage is ready
-      ✔  Runtime Operator is ready
-      ✔  Admin Console is ready
-      ✔  Additional components are ready
+A customer represents one of your end customers. Each customer has a license, and the license controls which channel and installation methods that customer can use.
 
-      -----------------------------------------------------------------
-      Visit the Admin Console to configure and install slackernews-gnu:
+Create a development customer assigned to the Unstable channel, with Embedded Cluster installations enabled:
 
-      http://10.0.0.11:30000
-      -----------------------------------------------------------------
-      ```
+```bash
+replicated customer create --name "Example Customer" --channel Unstable --type dev \
+  --embedded-cluster-download --kots-install=false --kurl-install=false
+```
 
-      At this point, the cluster is provisioned and the Admin Console is deployed, but the application is not yet installed.
+The `--kots-install=false` and `--kurl-install=false` flags turn off the KOTS and kURL installation methods, which this quick start doesn't use.
 
-   1. Do one of the following to access the Admin Console:
-       * If you brought your own VM, go to the URL provided in the output of the install command. 
-          :::note
-          The IP address in the provided URL might be the private IP address of your VM. You might need to edit the URL to use the public IP address.
-          :::
-       * If you created the VM with CMX:
-         1. In the Vendor Portal, go to [**Compatibility Matrix**](https://vendor.replicated.com/compatibility-matrix/overview).
-         1. Open the dot menu for your VM and click **Edit VM**.
+## Create a VM
 
-            ![Edit VM in the dot menu](/images/compatibility-matrix-edit-vm.png)
+If you brought your own VM, SSH onto it and skip to [Install with Embedded Cluster](#install-with-embedded-cluster).
 
-            [View a larger version of this image](/images/compatibility-matrix-edit-vm.png)
+1. Create an Ubuntu VM that expires after two hours:
 
-         1. Under **Ingress & Ports**, for **Add DNS record**, click **Add** to create a DNS record using the default settings. This will provide a hostname where you can access the Admin Console.
+   ```bash
+   replicated vm create --name quick-start --distribution ubuntu --version 24.04 --instance-type r1.small --disk 50 --ttl 2h --wait 10m
+   ```
 
-         1. Add another DNS record with a **Target Port** of **443**. This will provide a hostname where you can access SlackerNews after it's installed.
+   The command returns when the VM is running. Note the `ID` in the output.
 
-             The following shows an example of both of these DNS records added to a VM:
+1. Expose two ports on the VM. Port 30000 is where the installer runs, and port 80 is where SlackerNews runs after installation.
 
-             ![DNS record for a VM](/images/compatibility-matrix-dns-record.png)
-             [View a larger version of this image](/images/compatibility-matrix-dns-record.png)
+   ```bash
+   replicated vm port expose VM_ID --port 30000 --protocol https
+   replicated vm port expose VM_ID --port 80 --protocol https
+   ```
 
-         1. (Optional) Copy the URL for the DNS record with a target port of 443 and save it somewhere on your local machine. You will be asked to provide this hostname in the Admin Console as part of the installation process for SlackerNews.
-         
-         1. In a browser, navigate to the URL for the DNS record with a target port of 30000.
+   Where `VM_ID` is the ID of the VM. The `EXPOSED PORT` column in the output of each command shows a URL ending in `ingress.replicatedcluster.com`. Note both URLs because you use them during installation.
 
-            The Admin Console opens.
-   
-   1. If you are directed to the Admin Console landing page:
-       1. Click **Start**.
-       1. On the **Secure the Admin Console** screen, review the instructions and click **Continue**. In your browser, follow the instructions that were provided on the **Secure the Admin Console** screen to bypass the warning.
-       1. On the **Certificate type** screen, either select **Self-signed** to continue using the self-signed Admin Console certificate or click **Upload your own** to upload your own private key and certificate. By default, a self-signed TLS certificate is used to secure communication between your browser and the Admin Console. You will see a warning in your browser every time you access the Admin Console unless you upload your own certificate.
+1. SSH onto the VM:
 
-       :::note
-       If you created the VM with CMX, you might not see these pages. Instead, your browser might automatically redirect to the Admin Console login screen.
-       :::
-   
-   1. On the login screen, enter the Admin Console password that you set and click **Log in**.
+   ```bash
+   ssh VM_ID@replicatedvm.com
+   ```
 
-       ![Admin console login screen](/images/quick-start-slackernews-admin-console-login.png)
+   If prompted to add the fingerprint for `replicatedvm.com`, type `yes`. When prompted, enter the passphrase for the SSH key in your GitHub account.
 
-       [View a larger version of this image](/images/quick-start-slackernews-admin-console-login.png)
+## Install with Embedded Cluster
 
-   1. On the **Configure the cluster** screen, you can view details about the VM where you installed, including its node role, status, CPU, and memory. Users can also optionally add additional nodes on this page before deploying the application. Click **Continue**. 
+1. In the [Vendor Portal](https://vendor.replicated.com), go to **Customers** and select **Example Customer**.
 
-       ![Admin console login screen](/images/quick-start-slackernews-configure-the-cluster.png)
+1. Click **Install instructions** and select **Embedded Cluster**.
 
-       [View a larger version of this image](/images/quick-start-slackernews-configure-the-cluster.png)
+1. On your VM, run the commands from the dialog in order. They download the installation assets, extract them, and start the installation.
 
-   1. On the **Configure SlackerNews** screen, complete the following fields:
-   
-       * For **Ingress Hostname**:
-          * If you created the VM with CMX, enter the URL that you copied for the DNS record with a target port of 443. For example, `pensive-keldysh.ingress.replicatedcluster.com`.
+1. When prompted, enter and confirm a password for the installer. Remember this password because you use it to log in to the installer and, later, to the admin console.
 
-          * If you are using your own VM, provide the public IP address for your VM. You can copy the IP address from your browser's address bar where you are currently accessing the Admin Console. Alternatively, if you have a hostname for your VM's IP address, you can provide that instead.
+1. When asked whether to continue with a self-signed certificate, type `yes`. The default is `NO`, and the installation stops if you don't type `yes`.
 
-       * For **Application Access > Service Type**, ensure that **NodePort** is selected. Leave the **Node Port** field blank to use the default port of 443. 
-       
-       * For **Postgresql**, ensure that **Deploy Postgresql Database** is enabled to deploy the built-in Postgresql database.
+   When setup is complete, the command prints a URL ending in `:30000`.
 
-       Leave the other fields on the **Configure SlackerNews** screen empty. They are not applicable for this quick start.
+1. In a browser, open the installer:
 
-       ![Configure slackernews screen](/images/quick-start-slackernews-configure-slackernews.png)
+   * If you created the VM with CMX, go to the URL you noted for port 30000.
+   * If you brought your own VM, go to the URL printed by the install command. If it shows a private IP address, replace it with the public IP address of your VM. Your browser warns you about the self-signed certificate. You can bypass the warning for this quick start.
 
-       [View a larger version of this image](/images/quick-start-slackernews-configure-slackernews.png)
-   
-   1. Click **Continue**.
+1. Log in with the password you set.
 
-       The Admin Console dashboard opens. The application status changes from Missing to Unavailable while the application is being deployed. You can click **Details** next to the status for more information about the status of specific application resources.
+1. On the **Configure** screen, for **Hostname**, enter one of the following, then click **Next: Setup**:
 
-       After a few minutes, the status changes to Ready when the application is deployed:
+   * If you created the VM with CMX, the URL you noted for port 80, without `https://`. For example, `gifted-jepsen.ingress.replicatedcluster.com`.
+   * If you brought your own VM, the public IP address or a hostname for the VM.
 
-       ![Slackernews with ready status on admin console dashboard](/images/quick-start-slackernews-adm-dashboard-ready.png)
+   <img alt="Configure screen with the Hostname field filled in" src="/images/quick-start-v3-configure.png" width="600px"/>
 
-       [View a larger version of this image](/images/quick-start-slackernews-adm-dashboard-ready.png)
+   [View a larger version of this image](/images/quick-start-v3-configure.png)
 
-   1. After a few minutes when the application status is Ready, click **Open SlackerNews** to view SlackerNews in a browser.
+1. On the **Set Up** screen, leave the defaults and click **Next: Run**.
 
-       ![Slackernews landing page](/images/slackernews-landing-page.png)
+1. On the **Run** screen, the installer runs host preflight checks and installs Kubernetes.
 
-       [View a larger version of this image](/images/slackernews-landing-page.png)
+1. When the installer reaches **Add Hosts**, click **Continue Installation**. In the dialog that confirms your environment has one host, click **Continue Installation** again.
 
-1. View telemetry for the instance that you just deployed:
+   <img alt="Confirm Host Configuration dialog" src="/images/quick-start-v3-confirm-hosts.png" width="400px"/>
 
-    1. Return to the Vendor Portal, select the SlackerNews application, and go to **Customers**. Under the name of the customer, confirm that you can see an active instance.
+   [View a larger version of this image](/images/quick-start-v3-confirm-hosts.png)
 
-       ![Slackernews instance on customers page](/images/quick-start-slackernews-customer-instance.png)
+   You can join more hosts here to create a multi-node cluster. This quick start uses a single host.
 
-       [View a larger version of this image](/images/quick-start-slackernews-customer-instance.png)
+1. The installer installs its infrastructure components, runs your preflight checks, and deploys SlackerNews. When a step finishes, a check mark appears next to it under **Install Progress**, including the **Preflight Checks** step that ran the Slack Accessible check you added. When all steps are complete, click **Next: Finish**.
 
-       This instance telemetry is automatically collected and sent back to the Vendor Portal by Embedded Cluster and the Replicated SDK. For more information, see [About Instance and Event Data](/vendor/instance-insights-event-data).
+   <img alt="Run screen with all Install Progress steps complete" src="/images/quick-start-v3-run-complete.png" width="600px"/>
 
-    1. (Optional) Under **Instance ID**, click on the ID to view additional insights including the versions of Kubernetes and the Replicated SDK running in the cluster where you installed the application. 
+   [View a larger version of this image](/images/quick-start-v3-run-complete.png)
 
-1. Create a new release that adds preflight checks to the application:
+1. On the **Finish** screen, wait for the application status to change to **Ready**, then click the link under **Open SlackerNews**.
 
-   1. In your local filesystem, go to the `quick-start/chart/slackernews` directory.
+   <img alt="Finish screen showing SlackerNews Ready" src="/images/quick-start-v3-finish.png" width="600px"/>
 
-   1. Create a `preflights.yaml` file in the `templates` directory for the chart:
+   [View a larger version of this image](/images/quick-start-v3-finish.png)
 
-      ```
-      touch templates/preflights.yaml
-      ```
+   SlackerNews opens in your browser.
 
-   1. In the `preflights.yaml` file, add the following YAML to create a Kubernetes Secret with a simple preflight spec: 
+   <img alt="SlackerNews landing page" src="/images/slackernews-landing-page.png" width="600px"/>
 
-      ```yaml
-      apiVersion: v1
-      kind: Secret
-      metadata:
-        name: slackernews-preflight
-        labels:
-          troubleshoot.sh/kind: preflight
-      stringData:
-        preflight.yaml: |-
-          apiVersion: troubleshoot.sh/v1beta2
-          kind: Preflight
-          metadata:
-            name: slackernews-preflight
-          spec:
-            collectors:
-              - clusterInfo: {}
-              - clusterResources: {}
-              - http:
-                  collectorName: slack
-                  get:
-                    url: https://api.slack.com/methods/api.test
-                    timeout: 20s
-            analyzers:
-              # verify that slack is accessible
-              - textAnalyze:
-                  checkName: Slack Accessible
-                  fileName: slack.json
-                  regex: '"status": 200,'
-                  outcomes:
-                    - pass:
-                        when: "true"
-                        message: "Can access the Slack API"
-                    - fail:
-                        when: "false"
-                        message: "Cannot access the Slack API. Check that the server can reach the internet and check [status.slack.com](https://status.slack.com)."
-      ```
-      
-      The YAML above defines a preflight check that confirms that an HTTP request to the Slack API at `https://api.slack.com/methods/api.test` made from the cluster returns a successful response of `"status": 200,`.
+   [View a larger version of this image](/images/slackernews-landing-page.png)
 
-   1. In the `Chart.yaml` file, increment the version to 1.0.1:
+## See the instance in the Vendor Portal
 
-      ```yaml
-      # Chart.yaml
-      version: 1.0.1
-      ```
+1. In the Vendor Portal, go to **Customers**. Under **Example Customer**, confirm that the instance you installed appears and is active.
 
-   1. Update dependencies and package the chart to a `.tgz` chart archive:
+   The Replicated SDK sends this instance data to the Vendor Portal. For more information, see [About instance and event data](/vendor/instance-insights-event-data).
 
-      ```bash
-      helm package --dependency-update .
-      ```
+1. (Optional) Click the instance ID to see details such as the Kubernetes version and the version of the Replicated SDK running on the VM.
 
-   1. Move the `slackernews-1.0.1.tgz` chart archive to the `manifests` directory:
+## (Optional) Ship an update
 
-      ```bash
-      mv slackernews-1.0.1.tgz ../../manifests
-      ```
+In this section, you add a new configuration field to SlackerNews, create a release, and upgrade your instance to it.
 
-   1. Change to the `manifests` directory.   
+1. On your local machine, go to `quick-start/chart/slackernews` and change the version in `Chart.yaml` to `1.0.1`:
 
-   1. In the `manifests` directory, open the HelmChart custom resource (`slackernews.yaml`) and update the `chartVersion` to match the new archive:
+   ```yaml
+   version: 1.0.1
+   ```
 
-      ```yaml
-      # slackernews.yaml HelmChart
-      chartVersion: 1.0.1
-      ```  
+1. Package the chart and move it to `manifests`, removing the old archive:
 
-   1. Remove the unused chart archive for version 1.0.0 from the `manifests` directory:
+   ```bash
+   helm package --dependency-update .
+   mv slackernews-1.0.1.tgz ../../manifests
+   cd ../../manifests
+   rm slackernews-1.0.0.tgz
+   ```
 
-      ```
-      rm slackernews-1.0.0.tgz
-      ```        
+1. In `slackernews.yaml`, change `chartVersion` to `1.0.1` and pass a new configuration value to the chart:
 
-   1. From the `manifests` directory, lint the release manifests:
+   ```yaml
+   spec:
+     chart:
+       name: slackernews
+       chartVersion: 1.0.1
+     values:
+       slackernews:
+         domain: repl{{ ConfigOption "slackernews_domain" }}
+         adminUserEmails: repl{{ ConfigOption "slackernews_admin_user_emails" | quote }}
+   ```
 
-      ```bash
-      replicated release lint --yaml-dir .
-      ```
+   Keep the `nginx` values as they are.
 
-      :::note
-      If you see a `helm-archive-missing` error, confirm that you have only one chart archive in `manifests` for version 1.0.1, and that the `chartVersion` in the HelmChart resource is also set to `1.0.1`. If you notice that any of the errors are from files in your `.history/` directory, run `rm -rf .history` and then lint the files again.
-      :::
-   
-   1. Create and promote a new release, setting the version label of the release to `0.0.2`:  
+1. In `config.yaml`, add a field for the new value under `items`:
 
-      ```bash
-      replicated release create --yaml-dir . --promote Unstable --version 0.0.2
-      ```
-      **Example output**:
-      ```bash
-        • Reading manifests from . ✓
-        • Creating Release ✓
-          • SEQUENCE: 2
-        • Promoting ✓
-          • Channel 2kvjwEj4uBaCMoTigW5xty1iiw6 successfully set to release 2
-      ```
+   ```yaml
+           - name: slackernews_admin_user_emails
+             title: Admin Users
+             help_text: Comma-separated email addresses of users who can access the SlackerNews admin page.
+             type: text
+   ```
 
-1. On your VM, update the application instance to the new version that you just promoted:
+1. Lint the release files, then create a release with version label `0.0.2` and promote it to Unstable:
 
-   1. In the Admin Console, go to the **Version history** tab.
+   ```bash
+   replicated release lint --yaml-dir .
+   replicated release create --yaml-dir . --promote Unstable --version 0.0.2
+   ```
 
-      The new version is displayed automatically.
+1. On your VM, download the new release by running the first two commands from the **Embedded Cluster** install instructions dialog again.
 
-      ![Admin console version history tab](/images/quick-start-slackernews-available-updates.png)
+1. Instead of `install`, run `upgrade`:
 
-      [View a larger version of this image](/images/quick-start-slackernews-available-updates.png)
+   ```bash
+   sudo ./APP_SLUG upgrade --license license.yaml
+   ```
 
-   1. Click **Deploy** next to the new version.
+   Where `APP_SLUG` is the slug of your application.
 
-      The Embedded Cluster upgrade wizard opens. Follow the steps until you see the **Preflight checks** screen.
+1. In a browser, open the installer again and log in. The **Upgrade Wizard** opens.
 
-   1. On the **Preflight checks** screen, note that the "Slack Accessible" preflight check that you added was successful. Click **Next: Confirm and deploy**.   
+1. On the **Configure** screen, your hostname is already filled in, and the new **Admin Users** field appears. Enter an email address, then click **Next: Setup**.
 
-      ![preflights screen in the upgrade wizard](/images/quick-start-slackernews-preflight.png)
+   <img alt="Upgrade Wizard Configure screen with the new Admin Users field" src="/images/quick-start-v3-upgrade-configure.png" width="600px"/>
 
-      [View a larger version of this image](/images/quick-start-slackernews-preflight.png)  
+   [View a larger version of this image](/images/quick-start-v3-upgrade-configure.png)
 
-   1. On the **Confirm and Deploy** page, click **Deploy**.
+1. Click **Start Upgrade**. When the upgrade reaches **Manage Hosts**, click **Continue Upgrade**.
 
-1. Clean up the installation:
+1. When the upgrade finishes, go to **Customers** in the Vendor Portal. The instance now shows version `0.0.2`.
 
-    * If you created the VM with CMX, delete the VM:
+## Clean up
 
-       ```bash
-       replicated vm rm VM_ID
-       ```
-       Where VM_ID is the ID of the VM. You can run `replicated vm ls` to get the ID.
+* If you created the VM with CMX, delete it:
 
-    * If you brought your own VM, use Embedded Cluster to reset and reboot the VM to remove the installation:
+   ```bash
+   replicated vm rm VM_ID
+   ```
 
-       ```bash
-       sudo ./APP_SLUG reset
-       ```
-       Where `APP_SLUG` is the unique slug for the application.
+* If you brought your own VM, remove the installation by running the following on the VM:
 
-       :::note
-       You can find the application slug by running replicated app ls on your local machine.  
-       ::: 
+   ```bash
+   sudo ./APP_SLUG reset
+   ```
 
 ## Next steps
 
-Congratulations! As part of this quick start, you:
-* Added the Replicated SDK to a Helm chart
-* Created a release with the Helm chart
-* Installed the release on a VM with Embedded Cluster
-* Viewed telemetry for the installed instance in the Vendor Portal
-* Created a new release to add preflight checks to the application
-* Updated the application to the new version using Embedded Cluster
+You added the Replicated SDK to a Helm chart, created a release, installed it on a VM with Embedded Cluster, and saw the instance in the Vendor Portal. If you completed the optional section, you also shipped an update to that instance.
 
-Now that you are familiar with the workflow of creating, installing, and updating releases, you can begin onboarding your own application to the Replicated Platform.
-
-To get started, see [Onboard to the Replicated Platform](replicated-onboarding).
+To repeat this workflow with your own application, see [Onboard to the Replicated Platform](replicated-onboarding).
 
 ## Related topics
 
-For more information about the Replicated Platform features mentioned in this quick start, see:
-
-* [Embedded Cluster Overview](/embedded-cluster/v2/embedded-overview)
+* [Embedded Cluster overview](/embedded-cluster/v3/embedded-overview)
+* [Online installation with Embedded Cluster](/embedded-cluster/v3/installing-embedded)
+* [Perform updates in embedded clusters](/embedded-cluster/v3/updating-embedded)
 * [About CMX](/vendor/testing-about)
-* [About Preflight Checks and Support Bundles](/vendor/preflight-support-bundle-about)
-* [About the Replicated SDK](/vendor/replicated-sdk-overview)
-* [Manage Releases with the CLI](/vendor/releases-creating-cli)
-* [Package a Helm Chart for a Release](/vendor/helm-install-release)
+* [About preflight checks and support bundles](/vendor/preflight-support-bundle-about)
+* [Manage releases with the CLI](/vendor/releases-creating-cli)
