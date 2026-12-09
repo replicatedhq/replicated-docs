@@ -43,6 +43,10 @@ Before you begin, do the following to set up your environment:
    replicated app create SlackerNews
    ```
 
+   :::note
+   If your team already has an application named SlackerNews, use a different name, such as `SlackerNews Tutorial`.
+   :::
+
 1. Set the `REPLICATED_APP` environment variable to the slug of the application you created:
 
    ```bash
@@ -71,7 +75,7 @@ Before you begin, do the following to set up your environment:
    ```
    The contents include the SlackerNews Helm chart archive (`slackernews-1.0.1.tgz`) and the Replicated manifests that define how Embedded Cluster installs it.
 
-1. In `embedded-cluster.yaml`, replace `EC_VERSION` with the latest version of Embedded Cluster, including its Kubernetes suffix. For example, `3.21.0+k8s-1.37`. See [Embedded Cluster v3 release notes](/release-notes/rn-embedded-cluster-v3).
+1. In `embedded-cluster.yaml`, replace `EC_VERSION` with the latest version of Embedded Cluster, including its Kubernetes suffix. For example, `3.24.0+k8s-1.37`. See [Embedded Cluster v3 release notes](/release-notes/rn-embedded-cluster-v3).
 
 1. Lint the YAML files in the directory:
 
@@ -169,7 +173,7 @@ Where `YOUR_DOMAIN` is the hostname where you access SlackerNews:
     ```
     Where:
     * `APP_SLUG` is the slug of your application.
-    * `INSTALLER_PASSWORD` is a password of at least six characters. You use it if you log in to the admin console later.
+    * `INSTALLER_PASSWORD` is a password of at least six characters.
 
     The `--yes` flag accepts prompts automatically, including the prompt to generate a self-signed certificate for the admin console. Without it, the command stops and waits for input, which blocks an automated installation.
 
