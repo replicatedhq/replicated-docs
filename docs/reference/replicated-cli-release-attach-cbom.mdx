@@ -1,0 +1,37 @@
+# replicated release attach cbom
+
+Attach a CycloneDX CBOM to a release (alpha)
+
+```
+replicated release attach cbom SEQUENCE --service NAME (--generate [--skip-attach] | --file CBOM.json) [flags]
+```
+
+### Examples
+
+```
+replicated release attach cbom 42 --service backend --generate
+```
+
+### Options
+
+```
+      --file string      Path to an existing CycloneDX CBOM JSON file
+      --generate         Scan the committed Git HEAD through Vendor API and Doomer
+  -h, --help             help for cbom
+      --service string   Service or component name within the release
+      --skip-attach      Print the generated CBOM without attaching it to the release
+```
+
+### Options inherited from parent commands
+
+```
+      --app string       The app slug or app id to use in all calls
+      --debug            Enable debug output
+  -o, --output string    The output format to use. Supported formats vary by command (json, table, wide). (default 'table', override with REPLICATED_OUTPUT env var) (default "table")
+      --profile string   The authentication profile to use for this command
+      --token string     The API token to use to access your app in the Vendor API
+```
+
+### SEE ALSO
+
+* [replicated release attach](replicated-cli-release-attach)	 - Attach evidence to a release

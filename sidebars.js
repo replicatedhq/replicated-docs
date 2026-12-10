@@ -703,6 +703,8 @@ const sidebars = {
       "reference/replicated-cli-registry-rm",
       "reference/replicated-cli-registry-test",
       "reference/replicated-cli-release",
+      "reference/replicated-cli-release-attach",
+      "reference/replicated-cli-release-attach-cbom",
       "reference/replicated-cli-release-compatibility",
       "reference/replicated-cli-release-create",
       "reference/replicated-cli-release-download",

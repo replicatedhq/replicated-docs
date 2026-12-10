@@ -4,7 +4,7 @@ List all of an app's releases
 
 ### Synopsis
 
-List all of an app's releases
+List all of an app's releases, newest first
 
 ```
 replicated release ls [flags]
@@ -16,10 +16,29 @@ replicated release ls [flags]
 ls, list
 ```
 
+### Examples
+
+```
+# List all releases
+replicated release ls
+
+# List the 500 most recent releases
+replicated release ls --limit 500
+
+# List the 500 most recent releases, fetching 100 per request
+replicated release ls --limit 500 --page-size 100
+
+# Fetch a single page (second page of 50)
+replicated release ls --page 1 --page-size 50
+```
+
 ### Options
 
 ```
-  -h, --help   help for ls
+  -h, --help            help for ls
+      --limit int       Maximum number of most recent releases to list, fetched across as many pages as needed (0 means no limit)
+      --page int        The page to fetch, starting at 0. Use with --page-size (KOTS apps only).
+      --page-size int   The number of releases per page. Without --limit, only one page is fetched (KOTS apps only).
 ```
 
 ### Options inherited from parent commands
