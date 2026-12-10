@@ -21,6 +21,12 @@ Released on December 9, 2026
 
 ### Improvements {#improvements-v2026-12-09-9}
 * The Enterprise Portal login page now tells people who do not receive a sign-in email to ask a team admin for an invitation or contact their account manager.
+## v2026.12.09-8<span data-release-version="v2026.12.09-8" />
+
+Released on December 9, 2026
+
+### Improvements {#improvements-v2026-12-09-8}
+* The Enterprise Portal local preview toolbar can now search customers and preview a customer's releases.
 ## v2026.12.09-7<span data-release-version="v2026.12.09-7" />
 
 Released on December 9, 2026
