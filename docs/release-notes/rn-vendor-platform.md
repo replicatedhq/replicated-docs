@@ -14,7 +14,7 @@ This topic contains release notes for the Replicated Vendor Platform, which incl
 Released on December 10, 2026
 
 ### Bug Fixes {#bug-fixes-v2026-12-10-3}
-* Customers table in the Vendor Portal displays "Paid" vs "Prod" license for paid customers.
+* Customers table in the Vendor Portal correctly displays `Paid` instead of `Prod` type for paid licenses.
 ## v2026.12.10-0<span data-release-version="v2026.12.10-0" />
 
 Released on December 10, 2026
