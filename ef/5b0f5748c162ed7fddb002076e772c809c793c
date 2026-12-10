@@ -1,0 +1,19 @@
+docs/vendor/support-bundle-generating.mdx
+  s_7aaeeda8e8f08d::t_15e5017a111909 20-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ef5b0f5748c162ed7fddb002076e772c809c793c",
+  "prompts": {},
+  "sessions": {
+    "s_7aaeeda8e8f08d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_7aaeeda8e8f08d",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
