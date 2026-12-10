@@ -1,0 +1,19 @@
+docs/vendor/security-center-view-vendor-portal.mdx
+  s_7b64cf6050611d::t_6fc592b9f1e8bb 88,90,92,94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f109b1671dc4adfa1ae107be98d99ac9367df422",
+  "prompts": {},
+  "sessions": {
+    "s_7b64cf6050611d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25c50-07eb-7700-8fde-78d287b4b63e",
+        "model": "unknown"
+      },
+      "human_author": "Olivia Campbell <olivia.susan.campbell@gmail.com>"
+    }
+  }
+}
