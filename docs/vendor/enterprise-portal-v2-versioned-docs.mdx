@@ -25,7 +25,7 @@ The dropdown has one entry for each set of content, not one entry per release. R
 - `2.1.0 to 2.2.1`: the releases span more than one minor version, for example when a release ships before its own branch exists. See [Naming your branches](#naming-your-branches).
 - `2.1.0`: the entry has a single release.
 
-To give a release its own entry, push a branch named for it or [pin](#pinning-releases-to-branches) it to a different branch. No other step is needed.
+To give a release its own entry, push a branch named for it or [pin](#pinning-releases-to-branches) it to a different branch.
 
 Entries are sorted newest first by the newest release in each entry. Labels that are not valid semantic versions are listed after them.
 
@@ -110,7 +110,7 @@ In the second case, leave **Require matching content for release versions** off 
 
 ## Version gating by channel
 
-The version dropdown lists only releases promoted to the customer's assigned channel, however you name your branches. For example, a customer on the Stable channel with releases `1.0.0` and `2.0.0` sees only those two releases. With a branch for each release, the dropdown has two entries. With one `1.0.0` branch that both releases resolve to, it has one entry, `1.0.0 to 2.0.0`. A customer cannot open a version that is not on their channel, including by entering its URL.
+The version dropdown lists only releases promoted to the customer's assigned channel, however you name your branches. For example, a customer on the Stable channel with releases `1.0.0` and `2.0.0` sees only those two releases. With a branch for each release, the dropdown has two entries. With one `1.0.0` branch that both releases resolve to, both show the same content, so the dropdown is hidden. A customer cannot open a version that is not on their channel, including by entering its URL.
 
 Local preview doesn't apply this filtering. Selecting a customer applies their entitlements, license fields, and channel to your content. The version dropdown still lists your local branches, not that customer's releases. To check which versions a specific customer sees, use **Login as customer** after you push. For more information, see [Test and preview the Enterprise Portal](/vendor/enterprise-portal-v2-access).
 
