@@ -17,6 +17,34 @@ The information in this topic applies to generating support bundles in clusters 
 
 After you have a bundle, upload it to the Vendor Portal for analysis. You can also inspect the bundle locally with sbctl. For more information, see [Inspect Support Bundles](/vendor/support-inspecting-support-bundles).
 
+## Upload a bundle from the command line
+
+The support-bundle plugin can upload a bundle to the Vendor Portal directly. This requires version 0.123.0 or later of the plugin.
+
+To generate a bundle and upload it in one step, add `--auto-upload`:
+
+```bash
+kubectl support-bundle --load-cluster-specs --auto-upload
+```
+
+To upload a bundle that you already generated, run:
+
+```bash
+kubectl support-bundle upload BUNDLE_FILE
+```
+
+Replace `BUNDLE_FILE` with the path to the bundle archive.
+
+The plugin reads the license ID and application slug from the bundle. If it can't find them, provide them with `--license-id` and `--app-slug`.
+
+By default, the plugin uploads to `replicated.app`. If you use a custom domain for the Replicated app service and the customer's network allows only that domain, add `--upload-domain` with your custom domain. For example:
+
+```bash
+kubectl support-bundle upload BUNDLE_FILE --upload-domain updates.example.com
+```
+
+Bundles larger than 500 MB can't be uploaded from the command line.
+
 ## Generate a bundle when a Helm installation fails
 
 If a Helm installation fails and you want to collect a support bundle to assist with diagnostics, you can use a Replicated default specification to generate the support bundle.
