@@ -1,0 +1,21 @@
+docs/vendor/enterprise-portal-v2-use.mdx
+  s_12981b92193414::t_0f8307c409ef05 152
+embedded-cluster/embedded-manage-nodes.mdx
+  s_12981b92193414::t_d6139c179d2d90 140,146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c01e0e1df1aaf0e8fc3e1bae6edb0fda977f4cf1",
+  "prompts": {},
+  "sessions": {
+    "s_12981b92193414": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_12981b92193414",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

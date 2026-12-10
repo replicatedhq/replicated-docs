@@ -1,0 +1,24 @@
+docs/reference/notifications-events-filters.md
+  s_3418982196361d::t_11cac9045ca36f 517-520,522-541
+  s_3418982196361d::t_5b6581ed7d614c 521
+docs/vendor/event-notifications-create.mdx
+  s_3418982196361d::t_845758921e50c1 32,131,144-153
+docs/vendor/event-notifications-manage.mdx
+  s_3418982196361d::t_e8aa6fc95cdeb4 22-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ea4bf7ff9c78a5d23a241662edf26cebd5407aee",
+  "prompts": {},
+  "sessions": {
+    "s_3418982196361d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24294-47e2-7e63-a432-3493a1976769",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Olivia Campbell <olivia.susan.campbell@gmail.com>"
+    }
+  }
+}
