@@ -1,0 +1,19 @@
+docs/vendor/enterprise-portal-v2-content.mdx
+  s_d6d44a9af535eb::t_c0b6ed2e698629 509
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "18807b0258ef23e727cdbfa31b7f1e2b8dbfeb6c",
+  "prompts": {},
+  "sessions": {
+    "s_d6d44a9af535eb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98f75f5f-c434-4c71-8d73-83d0928cdfa8",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Nicholas Mullen <nwmullen@gmail.com>"
+    }
+  }
+}
