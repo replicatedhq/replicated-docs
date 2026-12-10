@@ -14,7 +14,7 @@ This topic contains release notes for the Replicated Vendor Platform, which incl
 Released on December 9, 2026
 
 ### Improvements {#improvements-v2026-12-09-8}
-* Enterprise Portal local preview: the toolbar can search customers and preview a customer's releases.
+* The Enterprise Portal local preview toolbar can now search customers and preview a customer's releases.
 ## v2026.12.09-5<span data-release-version="v2026.12.09-5" />
 
 Released on December 9, 2026
