@@ -1,0 +1,25 @@
+docs/vendor/custom-domains-using.md
+  s_ca0a6b48d6b9e8::t_8b10912f945237 75,106,126
+docs/vendor/custom-domains.md
+  s_ca0a6b48d6b9e8::t_a66b07937e1fb9 35
+embedded-cluster/embedded-config.mdx
+  s_ca0a6b48d6b9e8::t_6b944aca3905ee 169,171
+embedded-cluster_versioned_docs/version-2.0.0/embedded-config.mdx
+  s_ca0a6b48d6b9e8::t_f898c1992e21ea 141-143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7d1b9998dbfeced566257123460d44a2d8f771db",
+  "prompts": {},
+  "sessions": {
+    "s_ca0a6b48d6b9e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_ca0a6b48d6b9e8",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
