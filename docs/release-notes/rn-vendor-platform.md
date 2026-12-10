@@ -14,7 +14,7 @@ This topic contains release notes for the Replicated Vendor Platform, which incl
 Released on December 10, 2026
 
 ### Improvements {#improvements-v2026-12-10-10}
-* Removed the Access Denied - No Account email template from Enterprise Portal customer emails because this email is no longer sent.
+* Removed the `Access Denied - No Account email` template from Enterprise Portal customer emails because this email is no longer available.
 ## v2026.12.10-3<span data-release-version="v2026.12.10-3" />
 
 Released on December 10, 2026
