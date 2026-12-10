@@ -166,9 +166,9 @@ Embedded Cluster uses the custom domains specified in `domains.proxyRegistryDoma
 
 You must add the custom domains that you specify in the `domains.proxyRegistryDomain` and `domains.replicatedAppDomain` fields to the Vendor Portal before Embedded Cluster can use them. For more information, see [Add a Custom Domain in the Vendor Portal](/vendor/custom-domains-using#add-domain) in _Using Custom Domains_.
 
-If `domains.proxyRegistryDomain` and `domains.replicatedAppDomain` are not set, Embedded Cluster uses the custom domains in the customer's license. The license includes the custom domains assigned to the customer's channel or, if the channel does not have any, your default custom domains. If you have not configured custom domains in either place, Embedded Cluster uses the default Replicated domains. For more information about aliasing Replicated endpoints with custom domains, see [About Custom Domains](/vendor/custom-domains).
+If `domains.proxyRegistryDomain` and `domains.replicatedAppDomain` are not set, Embedded Cluster uses the domains in the customer's license. The license included in the Embedded Cluster download uses the default Replicated domains, so set your custom domains in the Embedded Cluster Config to use them in Embedded Cluster installations. For more information about aliasing Replicated endpoints with custom domains, see [About Custom Domains](/vendor/custom-domains).
 
-Embedded Cluster records the app service domain during installation. Changing the domains in a later release or in the Vendor Portal does not change the domain that existing installations use to check for updates and sync the license.
+When you change the domains in a new release, existing installations start using the new domains when they upgrade to that release.
 
 :::note
 Setting `domains.proxyRegistryDomain` is not the same as using a customer-managed (BYO) registry. A custom domain still fronts the Replicated proxy registry, so images continue to originate from Replicated. To pull all images from a registry that the customer controls instead, use a BYO registry. See [Install with a customer-managed registry](installing-embedded-byo-registry).
