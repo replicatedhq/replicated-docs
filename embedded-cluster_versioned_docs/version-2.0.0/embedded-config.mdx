@@ -138,7 +138,9 @@ When `domains.proxyRegistryDomain` and `domains.replicatedAppDomain` are set, Em
 
 The custom domains that you specify in the `domains.proxyRegistryDomain` and `domains.replicatedAppDomain` fields must be added to the Vendor Portal before they can be used by Embedded Cluster. For more information, see [Add a Custom Domain in the Vendor Portal](/vendor/custom-domains-using#add-domain) in _Using Custom Domains_.
 
-If `domains.proxyRegistryDomain` and `domains.replicatedAppDomain` are not set, Embedded Cluster uses the default Replicated domains. For more information about aliasing Replicated endpoints with custom domains, see [About Custom Domains](/vendor/custom-domains).
+If `domains.proxyRegistryDomain` and `domains.replicatedAppDomain` are not set, Embedded Cluster uses the default Replicated domains. Embedded Cluster v2 and the KOTS Admin Console do not use the default custom domains or the custom domains assigned to channels in the Vendor Portal. This differs from Embedded Cluster v3, which uses those domains when the Embedded Cluster Config does not set them. For more information about aliasing Replicated endpoints with custom domains, see [About Custom Domains](/vendor/custom-domains).
+
+Existing installations keep using their current domains until they upgrade to a release that includes the `domains` settings.
 
 #### Example
 
