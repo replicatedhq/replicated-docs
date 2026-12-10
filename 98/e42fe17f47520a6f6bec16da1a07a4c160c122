@@ -1,0 +1,21 @@
+embedded-cluster/embedded-cluster-reset.mdx
+  s_d3b66b7ffc3d5d::t_79ac1a15ea6036 11-16
+embedded-cluster/installing-embedded-requirements.mdx
+  s_d3b66b7ffc3d5d::t_321cfdadc89ad0 26-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "98e42fe17f47520a6f6bec16da1a07a4c160c122",
+  "prompts": {},
+  "sessions": {
+    "s_d3b66b7ffc3d5d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_d3b66b7ffc3d5d",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

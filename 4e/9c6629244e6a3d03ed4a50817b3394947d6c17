@@ -1,0 +1,19 @@
+docs/vendor/support-modular-support-bundle-specs.md
+  s_50f41790741008::t_9d5d84b1ed6ceb 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4e9c6629244e6a3d03ed4a50817b3394947d6c17",
+  "prompts": {},
+  "sessions": {
+    "s_50f41790741008": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_50f41790741008",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

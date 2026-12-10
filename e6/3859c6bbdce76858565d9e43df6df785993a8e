@@ -1,0 +1,23 @@
+docs/vendor/licenses-about-types.md
+  s_c6de01e5e1402f::t_2a22ffd0fc369c 17,30-32
+docs/vendor/releases-creating-customer.mdx
+  s_c6de01e5e1402f::t_a8a8dc7f172a6f 211
+embedded-cluster/embedded-manage-nodes.mdx
+  s_c6de01e5e1402f::t_27ffd1be688bd0 122-133
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e63859c6bbdce76858565d9e43df6df785993a8e",
+  "prompts": {},
+  "sessions": {
+    "s_c6de01e5e1402f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_c6de01e5e1402f",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
