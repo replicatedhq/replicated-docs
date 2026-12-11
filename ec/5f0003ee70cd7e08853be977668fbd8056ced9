@@ -1,0 +1,21 @@
+docs/vendor/ci-overview.md
+  s_e788d5e00f302f::t_3cfb9dd0d3b5f7 27
+docs/vendor/ci-workflows.mdx
+  s_e788d5e00f302f::t_1f01fed8a9e9a5 17-72,74,76,78,397
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ec5f0003ee70cd7e08853be977668fbd8056ced9",
+  "prompts": {},
+  "sessions": {
+    "s_e788d5e00f302f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_e788d5e00f302f",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
