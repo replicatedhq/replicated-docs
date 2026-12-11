@@ -1,0 +1,21 @@
+docs/partials/install/_firewall-openings-intro.mdx
+  s_0f5c61da34529d::t_91cfb3c04dd613 3
+docs/vendor/private-images-about.md
+  s_0f5c61da34529d::t_112937761e29ce 46-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6e6dd042c9c53d04fe21a9c0957f766f6e74644e",
+  "prompts": {},
+  "sessions": {
+    "s_0f5c61da34529d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_0f5c61da34529d",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
