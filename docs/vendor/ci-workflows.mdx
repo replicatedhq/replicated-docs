@@ -14,13 +14,68 @@ For each step, the corresponding Replicated CLI command is provided. Additionall
 How you implement CI/CD workflows varies depending on the platform, such as GitHub, GitLab, CircleCI, TravisCI, or Jenkins. Refer to the documentation for your CI/CD platform for additional guidance on how to create jobs and workflows.
 :::
 
-## About creating RBAC policies for CI/CD
+## Set up credentials for CI/CD {#credentials}
 
-Replicated recommends using custom RBAC policies to control the actions that can be performed in your CI/CD workflows. For example, you can create a policy using the [`kots/app/[]/channel/[]/promote`](/vendor/team-management-rbac-resource-names#kotsappchannelpromote) resource that blocks the ability to promote releases to your production channel. This allows for using CI/CD for the purpose of testing, without accidentally releasing to customers.
+Give each pipeline its own service account with a custom RBAC policy that allows only what the pipeline does. A service account isn't tied to a team member, so the pipeline keeps working when people join or leave the team, and you can revoke its token without affecting anyone else.
 
-For more information about creating custom RBAC policies in the Vendor Portal, including examples, see [Configure RBAC Policies](/vendor/team-management-rbac-configuring).
+To set up credentials for a pipeline:
 
-For a full list of available RBAC resources, see [RBAC Resource Names](/vendor/team-management-rbac-resource-names).
+1. Create a custom RBAC policy for the pipeline. See [Configure RBAC policies](/vendor/team-management-rbac-configuring).
+
+    The following policy allows the steps in the workflows on this page: creating and promoting releases, creating and archiving channels and customers, and creating and removing CMX clusters and VMs.
+
+    ```json
+    {
+      "v1": {
+        "name": "CI pipeline",
+        "resources": {
+          "allowed": [
+            "kots/app/*/read",
+            "kots/app/*/release/create",
+            "kots/app/*/channel/create",
+            "kots/app/*/channel/*/read",
+            "kots/app/*/channel/*/promote",
+            "kots/app/*/channel/*/archive",
+            "kots/app/*/license/create",
+            "kots/app/*/license/*/read",
+            "kots/app/*/license/*/archive",
+            "kots/license/*/archive",
+            "kots/cluster/create",
+            "kots/cluster/list",
+            "kots/cluster/*",
+            "kots/cluster/*/kubeconfig",
+            "kots/cluster/*/delete",
+            "kots/vm/create",
+            "kots/vm/list",
+            "kots/vm/*",
+            "kots/vm/*/delete",
+            "kots/vm/*/port/expose",
+            "kots/network/list",
+            "kots/network/*",
+            "kots/network/*/update"
+          ],
+          "denied": [
+            "kots/cluster/increase-quota"
+          ]
+        }
+      }
+    }
+    ```
+
+    Note the following about this policy:
+
+    * The CLI looks up your application before every release, channel, and customer command, so the policy needs `kots/app/*/read`.
+    * The CLI finds a channel by name by listing the channels it can read. The policy needs read access to every channel that the pipeline promotes to or assigns customers to.
+    * Archiving a customer checks both the `kots/license/*` and the `kots/app/*/license/*` resources, so the policy includes both. Without the archive resources, the cleanup steps fail while the rest of the workflow succeeds. See [Clean up CI resources](#cleanup).
+    * `kots/cluster/*`, `kots/vm/*`, and `kots/network/*` let the CLI look up a cluster, VM, or network by ID. Each also matches other resources at the same level, such as `kots/cluster/increase-quota`, so the policy denies that one.
+    * If the pipeline doesn't use CMX, remove the `kots/cluster`, `kots/vm`, and `kots/network` resources. To limit the policy to one application, replace the `*` after `kots/app/` with the application ID.
+    * To keep the pipeline from releasing to customers, add the promote resource for each customer-facing channel to `denied`. For example, `kots/app/APP_ID/channel/CHANNEL_ID/promote`. A denied resource for a specific channel takes precedence over the wildcard in `allowed`.
+
+    Test the policy with a run of your pipeline before you rely on it. For the full list of resources, see [RBAC resource names](/vendor/team-management-rbac-resource-names).
+
+1. Create a service account that uses the policy. Don't select **Limit to read-only version of above policy**, because a read-only service account can't create releases, channels, customers, or CMX resources. See [Create a service account](/vendor/replicated-api-tokens#create-a-service-account).
+
+1. Store the service account token as a secret in your CI platform. Pass the token and your application slug to the CLI in the `REPLICATED_API_TOKEN` and `REPLICATED_APP` environment variables. See [Set environment variables](/reference/replicated-cli-installing#env-var) in _Install the Replicated CLI_.
 
 ## About automating customer management in CI/CD
 
@@ -339,7 +394,7 @@ Archive each resource when the work that it was created for is done:
 
 Configure each cleanup step to run even when an earlier step fails or the workflow is canceled. Otherwise, every failed run leaves resources behind. For example, in GitHub Actions, add `if: ${{ always() }}` to the cleanup job or step.
 
-The token that your workflow uses also needs permission to archive customers and channels. If its RBAC policy doesn't allow archiving, the cleanup step fails while the rest of the workflow succeeds. For an example policy that includes these permissions, see [Set up authentication](/vendor/licenses-automate-customer-management#set-up-authentication) in _Automate customer management_.
+The token that your workflow uses also needs permission to archive customers and channels. If its RBAC policy doesn't allow archiving, the cleanup step fails while the rest of the workflow succeeds. For a policy that includes these permissions, see [Set up credentials for CI/CD](#credentials).
 
 ### Name CI resources consistently {#cleanup-naming}
 
