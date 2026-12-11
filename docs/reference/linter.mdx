@@ -57,6 +57,8 @@ To lint manifest files from the command line, you can run the Replicated CLI `re
 This section lists the linter rules and the default rule levels (Info, Warn, Error). You can customize the default rule levels in the Replicated LinterConfig custom resource.
 For more information, see [LintConfig](custom-resource-lintconfig).
 
+You can't change the levels of the Replicated SDK, Embedded Cluster, and Kubernetes version rules or turn them off in LintConfig. These rules run only when you create or save a release in the Vendor Portal. They don't run with `replicated release lint` or `replicated release create --lint`.
+
 ### allow-privilege-escalation
 
 <table>
@@ -532,6 +534,63 @@ For more information, see [LintConfig](custom-resource-lintconfig).
     <td>
     All files
     </td>
+  </tr>
+</table>
+
+### embedded-cluster-kubernetes-version-out-of-support
+
+<table>
+  <tr>
+    <th>Description</th>
+    <td>
+      <p>Reports an error when the bundled Kubernetes minor version is past its support end date.</p>
+      <p>For more information, see <a href="/vendor/policies-support-lifecycle#supported-replicated-installer-versions">Supported Replicated Installer versions</a> in <em>Support lifecycle policy</em>.</p>
+    </td>
+  </tr>
+  <tr>
+    <th>Level</th>
+    <td>Error</td>
+  </tr>
+  <tr>
+    <th>Applies To</th>
+    <td>Embedded Cluster v2 and v3 Config custom resources</td>
+  </tr>
+</table>
+
+### embedded-cluster-kubernetes-version-outdated
+
+<table>
+  <tr>
+    <th>Description</th>
+    <td>
+      <p>Warns when the bundled Kubernetes minor version is still supported and a newer supported minor version is available within the same Embedded Cluster major version.</p>
+      <p>The warning identifies the next minor upgrade and gives the bundled minor version's end-of-support date.</p>
+    </td>
+  </tr>
+  <tr>
+    <th>Level</th>
+    <td>Warn</td>
+  </tr>
+  <tr>
+    <th>Applies To</th>
+    <td>Embedded Cluster v2 and v3 Config custom resources</td>
+  </tr>
+</table>
+
+### embedded-cluster-version-outdated
+
+<table>
+  <tr>
+    <th>Description</th>
+    <td>Warns when the release pins an older version of Embedded Cluster. The warning identifies the latest eligible version within the same Embedded Cluster major version.</td>
+  </tr>
+  <tr>
+    <th>Level</th>
+    <td>Warn</td>
+  </tr>
+  <tr>
+    <th>Applies To</th>
+    <td>Embedded Cluster v2 and v3 Config custom resources</td>
   </tr>
 </table>
 
@@ -1052,6 +1111,23 @@ For more information, see [LintConfig](custom-resource-lintconfig).
   <tr>
     <th>Example</th>
     <td><p>Example of matching YAML for this rule:</p><Replicas1/></td>
+  </tr>
+</table>
+
+### replicated-sdk-version-outdated
+
+<table>
+  <tr>
+    <th>Description</th>
+    <td>Warns when the release pins an older version of the Replicated SDK. The warning identifies the latest eligible version.</td>
+  </tr>
+  <tr>
+    <th>Level</th>
+    <td>Warn</td>
+  </tr>
+  <tr>
+    <th>Applies To</th>
+    <td>Helm charts that include the Replicated SDK and manifests that pin a Replicated SDK container image by tag</td>
   </tr>
 </table>
 
