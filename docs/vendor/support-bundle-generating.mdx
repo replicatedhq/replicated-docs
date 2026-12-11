@@ -37,6 +37,8 @@ Replace `BUNDLE_FILE` with the path to the bundle archive.
 
 The plugin reads the license ID and application slug from the bundle. If it can't find them, provide them with `--license-id` and `--app-slug`.
 
+The license must not be expired. With an expired license, the upload fails with a 403 status and no other detail.
+
 By default, the plugin uploads to `replicated.app`. If you use a custom domain for the Replicated app service and the customer's network allows only that domain, add `--upload-domain` with your custom domain. For example:
 
 ```bash
