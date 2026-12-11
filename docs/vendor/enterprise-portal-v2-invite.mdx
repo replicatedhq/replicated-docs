@@ -49,14 +49,14 @@ To carry existing Classic sign-ins to the new portal, ask Replicated Support to 
 Moving a customer to the new Enterprise Portal requires a Vendor Portal team admin. A content repo must be linked before you can move customers.
 
 1. Set up the new Enterprise Portal. In the Vendor Portal, go to **Enterprise Portal** and select **New Portal**. Customers continue using their current portal until you move them.
-1. Connect a content repo. Follow the steps in [Connect a Git repo](/vendor/enterprise-portal-v2-connect-repo). On an existing app, connecting a repo has no effect on any customer's portal version, and no customer sees the new portal until you explicitly move them. On a new app that already uses the new portal for all customers, connecting a repo is what lets you invite customers and log in as them.
+1. Connect a content repo. Follow the steps in [Connect a Git repo](/vendor/enterprise-portal-v2-connect-repo). If **Use new Enterprise Portal for all customers** is off, connecting a repo has no effect on any customer's portal version, and no customer sees the new portal until you explicitly move them. If it is on, connecting a repo is what lets you invite customers and log in as them.
 1. Test it yourself. Use the local CLI preview (`replicated enterprise-portal preview`) or open the new portal URL directly to see how your content renders. You can also use **Login as customer** on a customer's **Enterprise Portal access** tab. For more information, see [Test and preview the Enterprise Portal](/vendor/enterprise-portal-v2-access).
 1. Move individual customers. On the customer's **Enterprise Portal access** tab, turn on **Manage this customer in Enterprise Portal** if access is off.
 
    On teams with Classic, **Portal Version** appears when the customer has Enterprise Portal access and your new Enterprise Portal is published. Access includes access from the app-wide **Enable Enterprise Portal for all customers** setting. On an app with **Use new Enterprise Portal for all customers** on, **Portal Version** also appears before the portal is published.
 
    - If **Use new Enterprise Portal for all customers** is on, the customer goes to the new portal and **Portal Version** is locked.
-   - If the app-wide version setting is off, turn on **Use new Enterprise Portal for this customer**. On an app with the setting off, Classic is the default.
+   - If the app-wide version setting is off, turn on **Use new Enterprise Portal for this customer**. Classic is the default.
 
 1. Move customers back if needed. On teams with the Classic Enterprise Portal, set **Portal Version** back to Classic. If the app-wide version setting is on, turn it off first. The customer immediately returns to the Classic experience and can use their Classic entry link to sign in if prompted.
 1. To move everyone off the Download Portal, go to **Enterprise Portal > Customer Access** and turn on **Enable Enterprise Portal for all customers**. The change takes effect immediately.
@@ -79,9 +79,9 @@ On a team with both Classic and the new portal, you can move all of an app's Ent
 
 :::note
 On teams that also have the Classic Enterprise Portal, new apps use the new Enterprise Portal for all customers by default. Existing apps keep their current setting, so customers already on Classic stay there until you move them. Until you connect a content repository for a new app, you cannot invite its customers or log in as them, and their Download Portal links show the portal as unavailable.
+:::
 
 To keep a new app on Classic, turn off **Use new Enterprise Portal for all customers**. You cannot turn the setting back on until the new portal is published and a content repository is linked.
-:::
 
 1. Go to **Enterprise Portal > Customer Access**. In **Portal Access**, turn on **Use new Enterprise Portal for all customers**.
 1. Review the counts for customers moving and customers already on the new portal, then confirm. The change takes effect immediately.
@@ -106,7 +106,7 @@ The new Enterprise Portal supports KOTS and kURL customers, with some difference
 
 Moving a KOTS or kURL customer works the same way as moving a Helm or Embedded Cluster customer. The app-level **Enable Enterprise Portal for all customers** option applies to KOTS and kURL customers too.
 
-Most KOTS and kURL customers don't have Enterprise Portal access enabled yet, since they've been using the Download Portal. On teams with only the Download Portal and the new Enterprise Portal, turning on **Manage this customer in Enterprise Portal** moves the customer to the new Enterprise Portal. On teams that also have the Classic Enterprise Portal, turning on access makes the **Portal Version** control appear. KOTS and kURL customers need the new Enterprise Portal. If **Use new Enterprise Portal for all customers** is off on a team with Classic, set **Portal Version** to **Use new Enterprise Portal for this customer**. On an app with that setting off, leaving the default selects Classic.
+Most KOTS and kURL customers don't have Enterprise Portal access enabled yet, since they've been using the Download Portal. On teams with only the Download Portal and the new Enterprise Portal, turning on **Manage this customer in Enterprise Portal** moves the customer to the new Enterprise Portal. On teams that also have the Classic Enterprise Portal, turning on access makes the **Portal Version** control appear. KOTS and kURL customers need the new Enterprise Portal. If **Use new Enterprise Portal for all customers** is off on a team with Classic, set **Portal Version** to **Use new Enterprise Portal for this customer**. Leaving the default selects Classic.
 
 To automate this instead of using the Vendor Portal UI, use [Patch a customer](https://replicated-vendor-api.readme.io/reference/patchcustomer) with `is_enterprise_portal_enabled: true` to grant access. If your team also has the Classic Enterprise Portal and **Use new Enterprise Portal for all customers** is off, use [Update Enterprise Portal settings](https://replicated-vendor-api.readme.io/reference/updateenterpriseportalsettings) with `portalVersion: "v2"` to select the new Enterprise Portal.
 
