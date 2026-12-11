@@ -44,7 +44,7 @@ Image layer caching is enabled for accounts based on the terms of their agreemen
 The proxy registry requires read-only credentials to your private registry to access your application images. See [Add and Manage External Registries](/vendor/packaging-private-images).
 
 :::note
-Replicated does not publish the source IP addresses that the proxy registry uses to pull images from your registry, and does not commit to keeping those addresses stable. To restrict access to your registry, use registry credentials rather than a source IP allowlist. The IP addresses published in [replicatedhq/ips](https://github.com/replicatedhq/ips/blob/main/ip_addresses.json) are the addresses that Replicated services listen on for connections from installations. They are not the addresses that the proxy registry connects from.
+Replicated does not publish the source IP addresses that the proxy registry uses to pull images from your registry. Replicated does not commit to keeping those addresses stable. To restrict access to your registry, use registry credentials rather than a source IP allowlist. The IP addresses published in [replicatedhq/ips](https://github.com/replicatedhq/ips/blob/main/ip_addresses.json) are the addresses that Replicated services listen on for connections from installations. They are not the addresses that the proxy registry connects from.
 :::
 
 After connecting your registry, the steps to enable the proxy registry vary depending on your application deployment method:
