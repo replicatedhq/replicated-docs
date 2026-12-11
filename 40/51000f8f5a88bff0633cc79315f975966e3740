@@ -1,0 +1,19 @@
+docs/vendor/enterprise-portal-v2-invite.mdx
+  s_0b186954cfddab::t_28a467b790b5f6 49-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4051000f8f5a88bff0633cc79315f975966e3740",
+  "prompts": {},
+  "sessions": {
+    "s_0b186954cfddab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3065d827-97ca-4510-9623-6f90dbe9de70",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Nicholas Mullen <nwmullen@gmail.com>"
+    }
+  }
+}
