@@ -16,6 +16,12 @@ All customers can access the portal. You do not need an app-level or per-custome
 
 If your team also uses the Classic Enterprise Portal or the Download Portal, you can adopt the new Enterprise Portal incrementally. Run the portals side by side, then move customers over individually or all together. All portals share the same backend, so customer data, licenses, and instance information are consistent across them.
 
+:::note
+On teams that also have the Classic Enterprise Portal, new apps use the new Enterprise Portal for all customers by default. Existing apps keep their current setting, so customers already on Classic stay there until you move them. Until you connect a content repository for a new app, you cannot invite its customers or log in as them, and their Download Portal links show the portal as unavailable.
+:::
+
+To keep a new app on Classic, turn off **Use new Enterprise Portal for all customers**. You cannot turn the setting back on until the new portal is published and a content repository is linked.
+
 #### Portal coexistence
 
 You can run the Download Portal, the Classic Enterprise Portal, and the new Enterprise Portal side by side, with different customers on each, indefinitely. Treat this as an ongoing state, not only a step toward a full migration.
@@ -45,12 +51,6 @@ To carry existing Classic sign-ins to the new portal, ask Replicated Support to 
 1. Move one test customer before moving the rest. Open their published link, sign in, and check that they see the expected team, license, and installation downloads. Test SAML if your customers use it.
 
 #### Move customers {#move-customers}
-
-:::note
-On teams that also have the Classic Enterprise Portal, new apps use the new Enterprise Portal for all customers by default. Existing apps keep their current setting, so customers already on Classic stay there until you move them. Until you connect a content repository for a new app, you cannot invite its customers or log in as them, and their Download Portal links show the portal as unavailable.
-:::
-
-To keep a new app on Classic, turn off **Use new Enterprise Portal for all customers**. You cannot turn the setting back on until the new portal is published and a content repository is linked.
 
 Moving a customer to the new Enterprise Portal requires a Vendor Portal team admin. A content repo must be linked before you can move customers.
 
