@@ -46,6 +46,12 @@ To carry existing Classic sign-ins to the new portal, ask Replicated Support to 
 
 #### Move customers {#move-customers}
 
+:::note
+On teams that also have the Classic Enterprise Portal, new apps use the new Enterprise Portal for all customers by default. Existing apps keep their current setting, so customers already on Classic stay there until you move them. Until you connect a content repository for a new app, you cannot invite its customers or log in as them, and their Download Portal links show the portal as unavailable.
+:::
+
+To keep a new app on Classic, turn off **Use new Enterprise Portal for all customers**. You cannot turn the setting back on until the new portal is published and a content repository is linked.
+
 Moving a customer to the new Enterprise Portal requires a Vendor Portal team admin. A content repo must be linked before you can move customers.
 
 1. Set up the new Enterprise Portal. In the Vendor Portal, go to **Enterprise Portal** and select **New Portal**. Customers continue using their current portal until you move them.
@@ -76,12 +82,6 @@ To automate these steps with the Vendor API, see [Customer access](/vendor/enter
 #### Move all Enterprise Portal customers
 
 On a team with both Classic and the new portal, you can move all of an app's Enterprise Portal customers in one change. This requires a published portal, a linked content repository, and permission to update the app's portal access settings.
-
-:::note
-On teams that also have the Classic Enterprise Portal, new apps use the new Enterprise Portal for all customers by default. Existing apps keep their current setting, so customers already on Classic stay there until you move them. Until you connect a content repository for a new app, you cannot invite its customers or log in as them, and their Download Portal links show the portal as unavailable.
-:::
-
-To keep a new app on Classic, turn off **Use new Enterprise Portal for all customers**. You cannot turn the setting back on until the new portal is published and a content repository is linked.
 
 1. Go to **Enterprise Portal > Customer Access**. In **Portal Access**, turn on **Use new Enterprise Portal for all customers**.
 1. Review the counts for customers moving and customers already on the new portal, then confirm. The change takes effect immediately.
