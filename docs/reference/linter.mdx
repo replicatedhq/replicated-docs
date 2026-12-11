@@ -57,7 +57,7 @@ To lint manifest files from the command line, you can run the Replicated CLI `re
 This section lists the linter rules and the default rule levels (Info, Warn, Error). You can customize the default rule levels in the Replicated LinterConfig custom resource.
 For more information, see [LintConfig](custom-resource-lintconfig).
 
-The Replicated SDK, Embedded Cluster, and Kubernetes version checks use fixed levels. They run only when you create or save a release in the Vendor Portal with release validation v1.
+You can't change the levels of the Replicated SDK, Embedded Cluster, and Kubernetes version rules or turn them off in LintConfig. These rules run only when you create or save a release in the Vendor Portal. They don't run with `replicated release lint` or `replicated release create --lint`.
 
 ### allow-privilege-escalation
 
