@@ -9,6 +9,13 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.11-8<span data-release-version="v2026.12.11-8" />
+
+Released on December 11, 2026
+
+### Improvements {#improvements-v2026-12-11-8}
+* The Vendor Portal release editor warns when a release pins an older Replicated SDK, Embedded Cluster, or supported Kubernetes version. It reports an error when the pinned Kubernetes version is past its support date.
+* You can now sort the Vendor Portal Customers table by clicking the Name, Type, License Expiration Date, or Created Date header. The table highlights the active sort and keeps it in sync with the Sort by menu.
 ## v2026.12.11-5<span data-release-version="v2026.12.11-5" />
 
 Released on December 11, 2026
