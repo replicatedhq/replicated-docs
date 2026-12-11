@@ -1,0 +1,23 @@
+docs/partials/install/_firewall-openings-intro.mdx
+  s_b60bf9d326a00b::t_87d456c73c9fbe 13
+docs/vendor/custom-domains-using.md
+  s_b60bf9d326a00b::t_2d9996e4ecbaa4 106,126
+docs/vendor/custom-domains.md
+  s_b60bf9d326a00b::t_d0710735a3c402 35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d4935cf908d5d9b3ca869dd63c4e2eb5e574168f",
+  "prompts": {},
+  "sessions": {
+    "s_b60bf9d326a00b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_b60bf9d326a00b",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
