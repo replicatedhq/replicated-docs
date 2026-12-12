@@ -39,7 +39,7 @@ Problems in `theme.yaml` don't stop a sync.
 - A release uses the branch named with its exact label first, then the nearest lower version branch, then `main`. Check whether a lower branch, such as a stray `v0.0.1`, is catching the release. If you don't maintain version-specific docs, delete stray version branches so every release uses `main`.
 - Check the **Content** tab for a pin on the release.
 - A release label that isn't a valid semantic version matches only a branch with exactly that name. Otherwise it uses `main`.
-- Branch names don't change which releases appear in the version dropdown. The dropdown lists the releases on the customer's channel.
+- Branch names don't change which releases a customer can open. They do change how the version dropdown groups releases: releases that resolve to the same branch appear as one entry, such as `2.1.x (3 releases)`.
 
 For more information, see [Manage content versions](/vendor/enterprise-portal-v2-versioned-docs).
 
