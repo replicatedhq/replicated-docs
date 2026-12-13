@@ -69,7 +69,7 @@ To upload a support bundle with the Vendor API:
    curl --fail -X PUT --upload-file support-bundle.tar.gz "$(echo "$UPLOAD" | jq -r .url)"
    ```
 
-   The upload URL expires two minutes after you request it. If the upload fails, request a new URL and upload again before you continue.
+   The upload URL expires shortly after you request it, so upload the file right away. If the upload fails, request a new URL and upload again before you continue.
 
 1. Link the uploaded bundle to your application, where `APP_ID` is the ID of the application. To get application IDs, run `replicated app ls`.
 
