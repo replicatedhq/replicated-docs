@@ -4,7 +4,7 @@ This topic provides an example CI workflow that tests a release with Replicated 
 
 ## About this example
 
-The example is a GitHub Actions workflow, but every step runs Replicated CLI commands in a shell. To use it on another CI/CD platform, run the same commands in that platform's jobs. For the workflows that this example implements, see the Embedded Cluster steps in [Recommended CI/CD workflows](ci-workflows).
+The example is a GitHub Actions workflow, but every step runs Replicated CLI commands in a shell. To use it on another CI/CD platform, run the same commands in that platform's jobs. For more information about the workflows that this example implements, see the Embedded Cluster steps in [Recommended CI/CD workflows](ci-workflows).
 
 The workflow does the following:
 
@@ -20,11 +20,11 @@ The workflow does the following:
 
 To use this example, you need:
 
-* A Replicated CLI token for a service account whose RBAC policy allows the workflow's commands. See [Set up credentials for CI/CD](ci-workflows#credentials) in _Recommended CI/CD workflows_. Store the token as a GitHub Actions secret named `REPLICATED_API_TOKEN`.
+* A Replicated CLI token for a service account whose RBAC policy allows the workflow's commands. For more information about setting up the service account, see [Set up credentials for CI/CD](ci-workflows#credentials) in _Recommended CI/CD workflows_. Store the token as a GitHub Actions secret named `REPLICATED_API_TOKEN`.
 * Your application slug, stored as a GitHub Actions variable named `REPLICATED_APP`.
 * A `manifests` directory in your repository that contains your release files, including an [Embedded Cluster Config](/embedded-cluster/v3/embedded-config).
-* A `configvalues.yaml` file in the root of your repository with the values for your application's configuration fields. See [ConfigValues](/reference/custom-resource-configvalues).
-* CMX credits. See [Billing and credits](/vendor/testing-about#billing-and-credits) in _About CMX_.
+* A `configvalues.yaml` file in the root of your repository with the values for your application's configuration fields. For more information about the file format, see [ConfigValues](/reference/custom-resource-configvalues).
+* CMX credits. For more information about credits, see [Billing and credits](/vendor/testing-about#billing-and-credits) in _About CMX_.
 
 ## Workflow
 
@@ -128,7 +128,7 @@ jobs:
 
 Note the following about the steps in the workflow:
 
-* **Run names:** `RUN_NAME` includes the GitHub Actions run ID, so every run creates its own channel, customer, and VM. If a run leaves anything behind, you can find it by name. See [Name CI resources consistently](ci-workflows#cleanup-naming) in _Recommended CI/CD workflows_.
+* **Run names:** `RUN_NAME` includes the GitHub Actions run ID, so every run creates its own channel, customer, and VM. If a run leaves anything behind, you can find it by name. For more information about naming, see [Name CI resources consistently](ci-workflows#cleanup-naming) in _Recommended CI/CD workflows_.
 
 * **License ID:** The workflow reads the customer's license ID from `customer ls` and masks it in the logs, because the license ID authorizes downloads for the customer.
 
@@ -138,11 +138,11 @@ Note the following about the steps in the workflow:
 
 * **Tests:** The test steps only check that the application responds on port 80 of the VM. Replace them with your own tests.
 
-* **Cleanup:** The cleanup step runs even when an earlier step fails, so that failed runs don't leave a VM, customer, or channel behind. Each command reports when there's nothing to remove instead of failing the step, because an earlier failure might have stopped the workflow before it created that resource. The VM also has a two-hour TTL as a fallback. See [Clean up CI resources](ci-workflows#cleanup) in _Recommended CI/CD workflows_.
+* **Cleanup:** The cleanup step runs even when an earlier step fails, so that failed runs don't leave a VM, customer, or channel behind. Each command reports when there's nothing to remove instead of failing the step, because an earlier failure might have stopped the workflow before it created that resource. The VM also has a two-hour TTL as a fallback. For more information about cleanup, see [Clean up CI resources](ci-workflows#cleanup) in _Recommended CI/CD workflows_.
 
 ## Adapt the example
 
-* **Triggers:** The example runs only when you start it manually. To run it on commits or tags, change the `on` section. See [Define workflow triggers](ci-workflows#rel-triggers) in _Recommended CI/CD workflows_.
+* **Triggers:** The example runs only when you start it manually. To run it on commits or tags, change the `on` section. For more information about triggers, see [Define workflow triggers](ci-workflows#rel-triggers) in _Recommended CI/CD workflows_.
 
 * **Other CI/CD platforms:** Store the token and application slug in your platform's secrets and variables, and run the same commands in its jobs. Configure the cleanup job to run even when earlier jobs fail.
 
