@@ -135,7 +135,7 @@ jobs:
 
 Add a job that installs the application in a CMX environment and runs tests. How you install depends on how your customers install the application:
 
-* **Helm installations in existing clusters:** Use the `cluster prepare` command. It creates a cluster, creates a release from your Helm chart, and installs the release in the cluster in one step, without promoting the release to a channel or creating a customer. Use the `--ttl` flag so that the cluster is removed automatically if the job doesn't remove it. For workflows that run many times a day, choose distributions that start quickly, such as kind or k3s. See [`cluster prepare`](/reference/replicated-cli-cluster-prepare).
+* **Helm installations in existing clusters:** Use the `cluster prepare` command. In one step, it creates a cluster, creates a release from your Helm chart, creates a customer for the test, and installs the release in the cluster, without promoting the release to a channel. The customer has the same name as the cluster and isn't archived automatically, so archive it when the tests complete. Use the `--ttl` flag so that the cluster is removed automatically if the job doesn't remove it. For workflows that run many times a day, choose distributions that start quickly, such as kind or k3s. See [`cluster prepare`](/reference/replicated-cli-cluster-prepare).
 
     :::note
     The `cluster prepare` command is Beta. For release workflows, use `cluster create` instead. See [Create a test environment, deploy, and test](#rel-deploy) in _Replicated Platform release workflow_ below.
@@ -147,7 +147,7 @@ Then:
 
 1. Run tests, such as integration, smoke, and canary tests. For more information about recommended types of tests to run, see [Best Practices and Recommendations](/vendor/ci-overview#best-practices-and-recommendations) in _About Integrating with CI/CD_.
 
-1. Remove the cluster or VM when the tests complete. See the [`cluster rm`](/reference/replicated-cli-cluster-rm) and [`vm rm`](/reference/replicated-cli-vm-rm) Replicated CLI commands. If the workflow created a channel and customer, archive them too. See [Clean up CI resources](#cleanup).
+1. Remove the cluster or VM when the tests complete. See the [`cluster rm`](/reference/replicated-cli-cluster-rm) and [`vm rm`](/reference/replicated-cli-vm-rm) Replicated CLI commands. Archive the customers and channels that the workflow created, including the customer that `cluster prepare` creates. See [Clean up CI resources](#cleanup).
 
 ## Replicated Platform release workflow
 
