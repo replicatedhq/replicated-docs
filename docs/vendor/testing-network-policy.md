@@ -70,7 +70,11 @@ To collect and view a network report from the CLI:
      e5f6g7h8    example_network_2      running         2025-01-28 12:10 PST       2025-01-28 20:11 PST       airgap        on
      ```
 
-1. (Optional) Change the network policy to `airgap` to block all network egress.
+1. (Optional) Change the network policy to `airgap` to block all network egress:
+
+     ```bash
+     replicated network update NETWORK_ID --policy airgap
+     ```
 
 
 ## View network reports
