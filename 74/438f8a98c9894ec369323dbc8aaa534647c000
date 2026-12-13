@@ -1,0 +1,19 @@
+docs/vendor/customer-adoption.md
+  s_7feee8fe092dbe::t_a05b8ad4093e98 26,32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "74438f8a98c9894ec369323dbc8aaa534647c000",
+  "prompts": {},
+  "sessions": {
+    "s_7feee8fe092dbe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_7feee8fe092dbe",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
