@@ -2,7 +2,7 @@ import AirGapLicenseDownload from "../partials/install/_airgap-license-download.
 
 # Download customer licenses
 
-This topic describes how to download a license file from the Replicated Vendor Portal.
+This topic describes how to download a license file from the Replicated Vendor Portal or with the Replicated CLI.
 
 For information about how to download customer licenses with the Vendor API v3, see [Download a customer license file as YAML](https://replicated-vendor-api.readme.io/reference/downloadlicense) in the Vendor API v3 documentation.
 
@@ -19,6 +19,14 @@ To download a license:
 
     [View a larger version of this image](/images/download-license-button.png)
 
+To download a license with the Replicated CLI, run:
+
+```bash
+replicated customer download-license --customer CUSTOMER_ID --output license.yaml
+```
+
+See [customer download-license](/reference/replicated-cli-customer-download-license).
+
 ## Enable and download air gap licenses {#air-gap-license}
 
 The **Airgap Download Enabled** license option allows KOTS to install an application without outbound internet access using the `.airgap` bundle.
@@ -26,3 +34,10 @@ The **Airgap Download Enabled** license option allows KOTS to install an applica
 To enable the air gap entitlement and download the license:
 
 <AirGapLicenseDownload/>
+
+To turn on the air gap option and download the license with the Replicated CLI, run:
+
+```bash
+replicated customer update --customer CUSTOMER_ID --airgap
+replicated customer download-license --customer CUSTOMER_ID --output license.yaml
+```

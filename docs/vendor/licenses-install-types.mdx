@@ -107,6 +107,22 @@ After enabling installation types in the **Available install types** field, you 
      </tr>
 </table>
 
+## Set install types with the Replicated CLI {#cli}
+
+You can set install types and install options when you create or update a customer with the Replicated CLI `replicated customer create` and `replicated customer update` commands. The following table shows the flag for each field:
+
+| Field | Flag |
+|---|---|
+| Existing Cluster (Helm CLI) | `--helm-install` |
+| Existing Cluster (KOTS install) | `--kots-install` |
+| kURL Embedded Cluster (first generation product) | `--kurl-install` |
+| Embedded Cluster (current generation product) | `--embedded-cluster-download` |
+| Air Gap Installation Option (Replicated Installers only) | `--airgap` |
+
+To turn off a field, set its flag to `false`. For example, `replicated customer update --customer CUSTOMER_ID --kots-install=false`. `replicated customer update` changes only the fields that you pass.
+
+The CLI doesn't have a flag for **Helm CLI Air Gap Instructions**. Set it in the Vendor Portal or with the `is_helm_airgap_enabled` field in the Vendor API.
+
 ## Troubleshoot "Helm CLI install unavailable" {#helm-cli-unavailable}
 
 On the customer page, the **Existing Cluster (Helm CLI)** install type can show a warning similar to the following:
