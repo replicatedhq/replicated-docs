@@ -1,0 +1,23 @@
+docs/vendor/customer-adoption.md
+  s_d580a7b59f8443::t_6375164281d6f4 26-33
+docs/vendor/event-notifications-create.mdx
+  s_d580a7b59f8443::t_4e31ad80e72ffe 133-140
+docs/vendor/event-notifications-manage.mdx
+  s_d580a7b59f8443::t_e41407d73ef553 81-102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9308f4bd8fd32afa88af0e5d4186c74deeeb6fd2",
+  "prompts": {},
+  "sessions": {
+    "s_d580a7b59f8443": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_d580a7b59f8443",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
