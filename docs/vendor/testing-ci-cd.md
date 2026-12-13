@@ -6,24 +6,34 @@ This topic describes how to integrate Replicated Compatibility Matrix (CMX) into
 
 ## About using CMX with CI/CD
 
-Replicated recommends that you integrate CMX into your existing CI/CD workflow to automate the process of creating clusters to install your application and run tests. For more information, including additional best practices and recommendations for CI/CD, see [About Integrating with CI/CD](/vendor/ci-overview).
+Replicated recommends that you integrate CMX into your CI/CD workflows to automate creating test environments, installing your application, and running tests.
 
-### Replicated GitHub actions
+If you distribute your application with the Replicated Platform, see [Recommended CI/CD workflows](/vendor/ci-workflows) for development and release workflows that create releases, channels, and customers and test installations with CMX. For more best practices, see [About integrating with CI/CD](/vendor/ci-overview).
 
-Replicated maintains a set of custom GitHub actions that are designed to replace repetitive tasks related to using CMX and distributing applications with Replicated.
+## CMX-only development workflow {#cmx-only-workflow}
 
-If you use GitHub Actions as your CI/CD platform, you can include these custom actions in your workflows rather than using Replicated CLI commands. Integrating the Replicated GitHub actions into your CI/CD pipeline helps you quickly build workflows with the required inputs and outputs, without needing to manually create the required CLI commands for each step.
+Use this workflow for an application that you test with CMX but don't distribute with the Replicated Platform. It runs on every commit to a branch other than `main`, and it doesn't create releases, channels, or customers in the Vendor Portal.
 
-To view all the available GitHub actions that Replicated maintains, see the [replicatedhq/replicated-actions](https://github.com/replicatedhq/replicated-actions/) repository in GitHub.
+Add a job with the following steps:
 
-For more information, see [Use Replicated GitHub Actions in CI/CD](/vendor/ci-workflows-github-actions).
+1. Build your application.
 
-### Recommended workflows
+1. Create a matrix of Kubernetes distributions and versions to test against. See the [`cluster create`](/reference/replicated-cli-cluster-create) Replicated CLI command. To list the distributions and versions that CMX currently offers, run [`cluster versions`](/reference/replicated-cli-cluster-versions).
 
-Replicated recommends that you maintain unique CI/CD workflows for development (continuous integration) and for releasing your software (continuous delivery). For example development and release workflows that integrate CMX for testing, see [Recommended CI/CD Workflows](/vendor/ci-workflows).
+    Set the `--ttl` flag so that each cluster is removed automatically if the job fails before it removes the cluster.
 
-### Test script recommendations
+1. For each cluster, get its kubeconfig and install your application. See the [`cluster kubeconfig`](/reference/replicated-cli-cluster-kubeconfig) Replicated CLI command.
+
+1. Run tests.
+
+1. Remove the clusters when the tests complete. See the [`cluster rm`](/reference/replicated-cli-cluster-rm) Replicated CLI command.
+
+### Replicated GitHub actions {#replicated-github-actions}
+
+If your workflows already use the GitHub actions in the [replicatedhq/replicated-actions](https://github.com/replicatedhq/replicated-actions) repository, such as `create-cluster` and `remove-cluster`, they remain available. For new workflows, Replicated recommends the Replicated CLI commands above, which work on any CI/CD platform. See [Use GitHub Actions with Replicated](/vendor/ci-workflows-github-actions).
+
+## Test script recommendations
 
 Incorporating code tests into your CI/CD workflows is important for ensuring that developers receive quick feedback and can make updates in small iterations. Replicated recommends that you create and run all of the following test types as part of your CI/CD workflows:
 
-<TestRecs/> 
+<TestRecs/>
