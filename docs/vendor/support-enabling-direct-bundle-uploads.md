@@ -21,7 +21,7 @@ Direct bundle uploads are disabled by default. To enable this feature for your c
    [View a larger version of this image](/images/configure-direct-support-bundle-upload.png)
 1. Click **Save**.
 
-To enable support bundle uploads with the Replicated CLI, run `replicated customer update --customer CUSTOMER_ID --support-bundle-upload`.
+To enable support bundle uploads with the Replicated CLI, run `replicated customer update --customer CUSTOMER_ID --support-bundle-upload`, where `CUSTOMER_ID` is the customer ID.
 
 ### Limitations
 

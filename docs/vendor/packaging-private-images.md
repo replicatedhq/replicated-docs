@@ -307,7 +307,7 @@ To scope a registry to specific applications:
 
 1. Click **Save**.  
 
-When you add a registry with the Replicated CLI, use the `--app-ids` flag with a comma-separated list of application IDs to scope it to specific applications. To get application IDs, run `replicated app ls`. See [registry add](/reference/replicated-cli-registry-add).
+When you add a registry with the Replicated CLI, use the `--app-ids` flag with a comma-separated list of application IDs to scope it to specific applications. To get application IDs, run `replicated app ls`. For more information, see [registry add](/reference/replicated-cli-registry-add).
 
 ## Duplicate a registry
 
