@@ -69,7 +69,7 @@ To re-invite or remove a prospective member, do one of the following on the **Te
 
 * Click **Remove** from the row with the user's email address, and then click **Delete Invitation** in the confirmation dialog.
 
-To re-invite a prospective member with the Vendor API, send the same `POST /v3/team/invite` request that you used to invite them. If the email address has a pending invitation, Replicated sends the invitation again and applies the policy in the request. See [Invite members](#invite-members).
+To re-invite a prospective member with the Vendor API, send the same `POST /v3/team/invite` request that you used to invite them. If the email address has a pending invitation, Replicated sends the invitation again and applies the policy in the request. You can send an invitation to the same email address once every 10 minutes. See [Invite members](#invite-members).
 
 ## Edit policy permissions
 
