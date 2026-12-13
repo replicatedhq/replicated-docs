@@ -20,9 +20,7 @@ Give each pipeline its own service account with a custom RBAC policy that allows
 
 To set up credentials for a pipeline:
 
-1. Create a custom RBAC policy for the pipeline. See [Configure RBAC policies](/vendor/team-management-rbac-configuring).
-
-    The following policy allows the steps in the workflows on this page: creating and promoting releases, creating and archiving channels and customers, and creating and removing CMX clusters and VMs.
+1. Create a custom RBAC policy for the pipeline. Save the following policy definition to a file, such as `ci-policy.json`. This policy allows the steps in the workflows on this page: creating and promoting releases, creating and archiving channels and customers, and creating and removing CMX clusters and VMs.
 
     ```json
     {
@@ -73,9 +71,27 @@ To set up credentials for a pipeline:
     * If the pipeline doesn't use CMX, remove the `kots/cluster`, `kots/vm`, and `kots/network` resources. To limit the policy to one application, replace the `*` after `kots/app/` with the application ID.
     * To keep the pipeline from releasing to customers, add the promote resource for each customer-facing channel to `denied`. For example, `kots/app/APP_ID/channel/CHANNEL_ID/promote`. A denied resource for a specific channel takes precedence over the wildcard in `allowed`.
 
+    Create the policy with the Replicated CLI. The command prints the ID of the new policy, which you need in the next step:
+
+    ```bash
+    replicated policy create --name "CI pipeline" --definition ci-policy.json
+    ```
+
+    You can also create the policy in the Vendor Portal. See [Configure RBAC policies](/vendor/team-management-rbac-configuring).
+
     Test the policy with a run of your pipeline before you rely on it. For the full list of resources, see [RBAC resource names](/vendor/team-management-rbac-resource-names).
 
-1. Create a service account that uses the policy. Don't select **Limit to read-only version of above policy**, because a read-only service account can't create releases, channels, customers, or CMX resources. See [Create a service account](/vendor/replicated-api-tokens#create-a-service-account).
+1. Create a read-write service account that uses the policy. A read-only service account can't create releases, channels, customers, or CMX resources.
+
+    To create the service account with the Vendor API, run the following command, replacing `POLICY_ID` with the ID of the policy:
+
+    ```bash
+    replicated api post /v3/team/serviceaccount --body '{"name": "ci-pipeline", "policy_id": "POLICY_ID"}'
+    ```
+
+    The response includes the service account token in `access_token`.
+
+    You can also create the service account in the Vendor Portal. Don't select **Limit to read-only version of above policy**. See [Create a service account](/vendor/replicated-api-tokens#create-a-service-account).
 
 1. Store the service account token as a secret in your CI platform. Pass the token and your application slug to the CLI in the `REPLICATED_API_TOKEN` and `REPLICATED_APP` environment variables. See [Set environment variables](/reference/replicated-cli-installing#env-var) in _Install the Replicated CLI_.
 
