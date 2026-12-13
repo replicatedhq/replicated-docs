@@ -14,10 +14,16 @@ The [Team](https://vendor.replicated.com/team/members) page provides a list of a
 
 All users, including read-only, can see the name of the RBAC role assigned to each team member. When the team enables SAML authentication, users with the built-in read-only policy cannot see the RBAC role assigned to team members.
 
-To list team members with the Vendor API, run the following command. To include pending invitations, add `?includeInvites=true` to the path:
+To list team members with the Vendor API, run the following command:
 
 ```bash
 replicated api get /v3/team/members
+```
+
+To include pending invitations, run:
+
+```bash
+replicated api get '/v3/team/members?includeInvites=true'
 ```
 
 ### SCIM
@@ -69,7 +75,7 @@ To re-invite or remove a prospective member, do one of the following on the **Te
 
 * Click **Remove** from the row with the user's email address, and then click **Delete Invitation** in the confirmation dialog.
 
-To re-invite a prospective member with the Vendor API, send the same `POST /v3/team/invite` request that you used to invite them. If the email address has a pending invitation, Replicated sends the invitation again and applies the policy in the request. You can send an invitation to the same email address once every 10 minutes. See [Invite members](#invite-members).
+To re-invite a prospective member with the Vendor API, send the same `POST /v3/team/invite` request that you used to invite them. If the email address has a pending invitation, Replicated sends the invitation again and applies the policy in the request. You can send an invitation to the same email address once every 10 minutes. If you send it sooner, the request fails with a 429 error and the invitation is not changed. See [Invite members](#invite-members).
 
 ## Edit policy permissions
 
