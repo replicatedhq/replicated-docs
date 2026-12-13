@@ -24,7 +24,7 @@ The following are Replicated's best practices and recommendations for CI/CD:
 
 * To help show you are conforming to a secure supply chain, sign all commits and container images. Additionally, provide a verification mechanism for container images.
 
-* Give each pipeline its own service account with a custom RBAC policy that allows only what the pipeline does, including archiving the channels and customers it creates. For example, you can deny promotion to your customer-facing channels so that the pipeline can test releases without releasing to customers. See [Set up credentials for CI/CD](/vendor/ci-workflows#credentials) in _Recommended CI/CD workflows_.
+* Give each pipeline its own service account with a custom RBAC policy that allows only what the pipeline does, including archiving the channels and customers it creates. If releases to customers go through a separate approval, you can deny promotion to your customer-facing channels so that the pipeline can test releases without releasing to customers. See [Set up credentials for CI/CD](/vendor/ci-workflows#credentials) in _Recommended CI/CD workflows_.
 
 * Incorporating code tests into your CI/CD workflows is important for ensuring that developers receive quick feedback and can make updates in small iterations. Replicated recommends that you create and run all of the following test types as part of your CI/CD workflows:
     <TestRecs/>

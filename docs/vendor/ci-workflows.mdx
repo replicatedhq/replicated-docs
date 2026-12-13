@@ -20,7 +20,9 @@ Give each pipeline its own service account with a custom RBAC policy that allows
 
 To set up credentials for a pipeline:
 
-1. Create a custom RBAC policy for the pipeline. Save the following policy definition to a file, such as `ci-policy.json`. This policy allows the steps in the workflows on this page: creating and promoting releases, creating and archiving channels and customers, and creating and removing CMX clusters and VMs.
+1. Create a custom RBAC policy for the pipeline. Custom RBAC policies require the Enterprise plan. Without it, assign the service account the built-in Admin policy, and give it a separate token from the ones your team members use so that you can revoke it on its own.
+
+    Save the following policy definition to a file, such as `ci-policy.json`. This policy allows the steps in the workflows on this page: creating and promoting releases, creating and archiving channels and customers, and creating and removing CMX clusters and VMs.
 
     ```json
     {
