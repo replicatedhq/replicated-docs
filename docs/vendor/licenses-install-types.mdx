@@ -119,7 +119,7 @@ You can set install types and install options when you create or update a custom
 | Embedded Cluster (current generation product) | `--embedded-cluster-download` |
 | Air Gap Installation Option (Replicated Installers only) | `--airgap` |
 
-To turn off a field, set its flag to `false`. For example, `replicated customer update --customer CUSTOMER_ID --kots-install=false`. `replicated customer update` changes only the fields that you pass.
+To turn off a field, set its flag to `false`. For example, `replicated customer update --customer CUSTOMER_ID --kots-install=false`. `replicated customer update` changes only the fields that you pass. `replicated customer create` turns on `--kots-install` by default. To create a customer without the KOTS install type, pass `--kots-install=false`.
 
 The CLI doesn't have a flag for **Helm CLI Air Gap Instructions**. Set it in the Vendor Portal or with the `is_helm_airgap_enabled` field in the Vendor API.
 
