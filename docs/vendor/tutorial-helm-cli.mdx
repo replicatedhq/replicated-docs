@@ -227,6 +227,13 @@ Create a test customer:
 
 1. Click **Save Changes**.
 
+To create the same customer with the Replicated CLI, run the following command. `customer create` turns on the KOTS install type by default, so `--kots-install=false` leaves only the Helm CLI install type on:
+
+```bash
+replicated customer create --name "Example Customer" --email example@example.com \
+  --channel Unstable --type dev --helm-install --kots-install=false
+```
+
 ### Access the customer's Enterprise Portal
 
 Log in to the Enterprise Portal as the customer to get the Helm CLI installation instructions:
@@ -335,7 +342,7 @@ Install SlackerNews in a cluster:
 
     [View a larger version of this image](/images/enterprise-portal-v2-helm-post-install.png)
 
-1. Return to the Vendor Portal, select the SlackerNews application, and go to **Customers**. Under the name of the customer, confirm that you can see an active instance.
+1. Return to the Vendor Portal, select the SlackerNews application, and go to **Customers**. Under the name of the customer, confirm that you can see an active instance. Or, run `replicated instance ls --customer "Example Customer"`.
 
 1. (Optional) Under Instance ID, click on the ID to view additional insights including the versions of Kubernetes and the Replicated SDK running in the cluster where you installed the application.
 
