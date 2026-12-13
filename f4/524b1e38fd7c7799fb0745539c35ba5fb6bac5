@@ -1,0 +1,19 @@
+docs/vendor/testing-how-to.md
+  s_6918ea178c7a6f::t_cbd4e39efdf3b4 472
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f4524b1e38fd7c7799fb0745539c35ba5fb6bac5",
+  "prompts": {},
+  "sessions": {
+    "s_6918ea178c7a6f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_6918ea178c7a6f",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
