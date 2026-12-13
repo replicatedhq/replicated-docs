@@ -32,6 +32,7 @@ To set up credentials for a pipeline:
           "allowed": [
             "kots/app/*/read",
             "kots/app/*/release/create",
+            "kots/app/*/release/*/read",
             "kots/app/*/channel/create",
             "kots/app/*/channel/*/read",
             "kots/app/*/channel/*/promote",
@@ -65,6 +66,7 @@ To set up credentials for a pipeline:
     Note the following about this policy:
 
     * The CLI looks up your application before every release, channel, and customer command, so the policy needs `kots/app/*/read`.
+    * `cluster prepare` reads back the release that it creates, so the policy needs `kots/app/*/release/*/read`.
     * The CLI finds a channel by name by listing the channels it can read. The policy needs read access to every channel that the pipeline promotes to or assigns customers to.
     * Archiving a customer checks both the `kots/license/*` and the `kots/app/*/license/*` resources, so the policy includes both. Without the archive resources, the cleanup steps fail while the rest of the workflow succeeds. See [Clean up CI resources](#cleanup).
     * `kots/cluster/*`, `kots/vm/*`, and `kots/network/*` let the CLI look up a cluster, VM, or network by ID. Each also matches other resources at the same level, such as `kots/cluster/increase-quota`, so the policy denies that one.
