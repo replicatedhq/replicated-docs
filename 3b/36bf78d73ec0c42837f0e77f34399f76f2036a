@@ -1,0 +1,27 @@
+docs/partials/proxy-service/_step-creds.mdx
+  s_f969c90d7fe5b2::t_6666c931ad527c 3
+docs/vendor/packaging-private-images.md
+  s_f969c90d7fe5b2::t_230bd187d29590 310
+docs/vendor/preflight-running.md
+  s_f969c90d7fe5b2::t_bd4adf8e480bee 61
+docs/vendor/support-enabling-direct-bundle-uploads.md
+  s_f969c90d7fe5b2::t_0aa2888fca6580 18
+docs/vendor/tutorial-ecr-private-images.md
+  s_f969c90d7fe5b2::t_0e3091fae37689 248
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3b36bf78d73ec0c42837f0e77f34399f76f2036a",
+  "prompts": {},
+  "sessions": {
+    "s_f969c90d7fe5b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_f969c90d7fe5b2",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
