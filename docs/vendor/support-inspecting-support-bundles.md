@@ -66,8 +66,10 @@ To upload a support bundle with the Vendor API:
 1. Upload the bundle file to the URL:
 
    ```bash
-   curl -X PUT --upload-file support-bundle.tar.gz "$(echo "$UPLOAD" | jq -r .url)"
+   curl --fail -X PUT --upload-file support-bundle.tar.gz "$(echo "$UPLOAD" | jq -r .url)"
    ```
+
+   The upload URL expires two minutes after you request it. If the upload fails, request a new URL and upload again before you continue.
 
 1. Link the uploaded bundle to your application, where `APP_ID` is the ID of the application. To get application IDs, run `replicated app ls`.
 
