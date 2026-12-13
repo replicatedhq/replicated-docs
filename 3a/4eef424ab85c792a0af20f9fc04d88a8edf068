@@ -1,0 +1,19 @@
+docs/vendor/ci-example-embedded-cluster.mdx
+  s_a1b5427b32f9fb::t_e6fba43f922d68 7,23,26-27,131,141,145
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3a4eef424ab85c792a0af20f9fc04d88a8edf068",
+  "prompts": {},
+  "sessions": {
+    "s_a1b5427b32f9fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_a1b5427b32f9fb",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

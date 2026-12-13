@@ -1,0 +1,33 @@
+docs/partials/getting-started/_customize-release-channels.mdx
+  s_e1521e42fb38ff::t_1df19c5abf2b44 1
+docs/vendor/concepts-report.mdx
+  s_e1521e42fb38ff::t_bd963a63405aee 42
+docs/vendor/quick-start.mdx
+  s_e1521e42fb38ff::t_5caff5a91f9687 394-395,468
+docs/vendor/team-management-github-username.mdx
+  s_e1521e42fb38ff::t_44d1a245dd72db 143
+docs/vendor/team-management-rbac-configuring.md
+  s_e1521e42fb38ff::t_1ace35a45335be 247-248,260
+docs/vendor/tutorial-helm-cli.mdx
+  s_e1521e42fb38ff::t_60722109312871 230-236,345
+docs/vendor/vendor-portal-application-settings.md
+  s_e1521e42fb38ff::t_4b29063bf9285e 16
+docs/vendor/vendor-portal-creating-account.md
+  s_e1521e42fb38ff::t_4d6d627f5e4118 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0a23c2ea64444867e2faf3e290b688b36d5e1307",
+  "prompts": {},
+  "sessions": {
+    "s_e1521e42fb38ff": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_e1521e42fb38ff",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

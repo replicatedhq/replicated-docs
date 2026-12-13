@@ -1,0 +1,19 @@
+docs/vendor/vendor-portal-creating-account.md
+  s_0d5c253fb0b215::t_27320eddfdfa5b 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1e34b1fdee6a9c28dc111f17f1f2b7d70439a27a",
+  "prompts": {},
+  "sessions": {
+    "s_0d5c253fb0b215": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_0d5c253fb0b215",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
