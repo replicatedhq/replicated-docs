@@ -325,7 +325,7 @@ Then, create the subscription:
 replicated notification subscription create --file expiring.json
 ```
 
-An email address must be verified before it can receive notifications. The first time a service account creates a subscription for an email address, the subscription is created disabled, even if `isEnabled` is `true`, and Replicated sends a verification email to that address. After the address is verified, enable the subscription in the Vendor Portal. Later subscriptions that the same service account creates for that address are enabled as requested. Webhook subscriptions don't need verification. For more information, see [Create event notification subscriptions](/vendor/event-notifications-create).
+An email address must be verified before it can receive notifications. The first time a service account creates a subscription for an email address, the subscription is created disabled, even if `isEnabled` is `true`, and Replicated sends a verification email to that address. After the address is verified, enable the subscription in the Vendor Portal, or update it with `{ "isEnabled": true }` using `replicated notification subscription update`. See [Update a notification](/vendor/event-notifications-manage#replicated-cli) in _Manage event notification subscriptions_. Later subscriptions that the same service account creates for that address are enabled as requested. Webhook subscriptions don't need verification. For more information, see [Create event notification subscriptions](/vendor/event-notifications-create).
 
 For more information, see:
 
