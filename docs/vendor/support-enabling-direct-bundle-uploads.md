@@ -21,6 +21,8 @@ Direct bundle uploads are disabled by default. To enable this feature for your c
    [View a larger version of this image](/images/configure-direct-support-bundle-upload.png)
 1. Click **Save**.
 
+To enable support bundle uploads with the Replicated CLI, run `replicated customer update --customer CUSTOMER_ID --support-bundle-upload`.
+
 ### Limitations
 
 - By default, you will not receive a notification when a customer sends a support bundle to the Vendor Portal. To get notified of uploads, configure a **Support Bundle Uploaded** notification event. See [Support Events](/reference/notifications-events-filters#support-events).

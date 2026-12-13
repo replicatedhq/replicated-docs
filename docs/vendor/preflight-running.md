@@ -58,7 +58,7 @@ To run preflights checks from a release before installation:
 
 1. In the [Vendor Portal](https://vendor.replicated.com/apps/gitea-boxer/customers), go to the **Customers** page. Click on the name of the target customer.
 
-1. On the landing page for the customer, click **Helm install instructions**.
+1. On the landing page for the customer, click **Helm install instructions**. Or, run `replicated customer inspect --customer CUSTOMER_ID` with the Replicated CLI to print the same commands.
 
     The **Helm install instructions** dialog opens:
 

@@ -245,6 +245,13 @@ Enter the AWS Access Key ID for the user created in the [Setting Up the Service 
 **Password:**
 Enter the AWS Secret Key for the user created in the [Setting Up the Service Account User](#setting-up-the-service-account-user) section.
 
+You can also add the registry with the Replicated CLI. The command reads the secret access key from stdin:
+
+```bash
+replicated registry add ecr --endpoint 4999999999999.dkr.ecr.us-east-2.amazonaws.com \
+  --accesskeyid ACCESS_KEY_ID --secretaccesskey-stdin
+```
+
 * * *
 
 ## 3. Update definition files
