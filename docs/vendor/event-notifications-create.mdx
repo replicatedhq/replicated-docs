@@ -130,6 +130,14 @@ To create an event notification subscription with the Replicated CLI:
     | `eventConfigs[].eventType` | Yes | The event type key. For the complete list of available event types, see [Event types and filters](/reference/notifications-events-filters). |
     | `eventConfigs[].filters` | Yes | Filter conditions for the event. For event types with no required filters, use `{}` to receive all events of that type |
 
+1. (Optional) For email delivery, send a test email before you create the subscription:
+
+   ```bash
+   replicated api post /v3/notification_email/test --body '{"emailAddress": "EMAIL_ADDRESS", "eventType": "release.promoted"}'
+   ```
+
+   If the address hasn't been verified, the response includes `"requiresVerification": true` and Replicated sends a verification email instead of the test email. Verify the address, then send the test again.
+
 1. (Optional) For webhook delivery, send a test webhook before you create the subscription. Create a JSON file with the webhook URL and an event type, and optionally the signing secret and custom headers:
 
    ```json

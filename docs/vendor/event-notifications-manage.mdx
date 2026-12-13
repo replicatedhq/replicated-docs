@@ -78,6 +78,28 @@ To unmute an instance:
 1. In the banner at the top of the page, click **Manage mutes**.
 1. For the target instance, click **Unmute**.
 
+### Manage mutes with the Vendor API {#mutes-api}
+
+To mute an instance with the Vendor API, run the following command, where `SUBSCRIPTION_ID` is the ID of the subscription and `INSTANCE_ID` is the ID of the instance. Set `durationDays` to `7` or `30`, or omit it to mute the instance indefinitely. To get subscription IDs, run `replicated notification subscription ls`. To get instance IDs, run `replicated instance ls --customer CUSTOMER`.
+
+```bash
+replicated api post /v3/notification_subscription/SUBSCRIPTION_ID/mutes --body '{"instanceId": "INSTANCE_ID", "durationDays": 7}'
+```
+
+To list the mutes for a subscription, including each mute's `id`, run:
+
+```bash
+replicated api get /v3/notification_subscription/SUBSCRIPTION_ID/mutes
+```
+
+To unmute an instance, delete the mute, where `MUTE_ID` is the `id` of the mute:
+
+```bash
+curl --request DELETE \
+  --url https://api.replicated.com/vendor/v3/notification_subscription/SUBSCRIPTION_ID/mutes/MUTE_ID \
+  --header "Authorization: $REPLICATED_API_TOKEN"
+```
+
 ## Update a notification
 
 You can edit any notifications that you created. Team Admins can also edit notifications created by other team members.
