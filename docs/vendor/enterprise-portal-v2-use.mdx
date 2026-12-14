@@ -57,9 +57,11 @@ Install pages show interactive, personalized instructions:
 1. The customer selects or starts a new installation from the pending installations list
 1. Configuration options (network availability, version, Kubernetes distribution) update the commands dynamically
 1. The customer copies and runs the commands in their environment
-1. After installation, they can name the instance for easy identification
+1. The customer names the installation on the install page. After the installation completes, it leaves the in-progress list and is updated from the **Instances & Updates** page
 
-The install commands are personalized to the selected installation and include the customer's specific credentials. If the customer switches installations or renames their instance, the commands update automatically.
+The install commands are personalized to the selected installation and include the customer's specific credentials. If the customer switches installations or renames the installation, the commands update automatically.
+
+An installation that is still listed but already has an instance, such as an air gap installation that hasn't been marked complete, keeps its network, registry, and version settings locked. Only its name can still change.
 
 For Helm installations of releases that contain more than one Helm chart, the charts are listed in the order determined by the `weight` property of the HelmChart custom resource. This applies to both the install and the upgrade instructions. For more information, see [Chart installation order](/vendor/install-with-helm#order) in _Install with Helm_.
 
