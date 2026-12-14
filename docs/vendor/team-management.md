@@ -14,6 +14,18 @@ The [Team](https://vendor.replicated.com/team/members) page provides a list of a
 
 All users, including read-only, can see the name of the RBAC role assigned to each team member. When the team enables SAML authentication, users with the built-in read-only policy cannot see the RBAC role assigned to team members.
 
+To list team members with the Vendor API, run the following command:
+
+```bash
+replicated api get /v3/team/members
+```
+
+To include pending invitations, run:
+
+```bash
+replicated api get '/v3/team/members?includeInvites=true'
+```
+
 ### SCIM
 
 You can enable System for Cross-domain Identity Management (SCIM) for automated provisioning and deprovisioning. SCIM requires that you configure SAML first. For more information, see [Manage SCIM Provisioning (Beta)](team-management-scim-provisioning).
@@ -45,6 +57,12 @@ To invite a new team member:
 
    People invited to join your team receive an email notification to accept the invitation. They must follow the link in the email to accept the invitation and join the team. If they do not have a Replicated account already, they can create one that complies with your password policies, 2FA, and Google authentication requirements. If an invited user's email address is already associated with a Replicated account on another team, they receive a different invitation email that names both teams. Accepting the invitation from the link in that email replaces their existing account with a new account on your team. The account is not merged, and the user is removed from their previous team. If the email address already belongs to a member of your team, the Vendor Portal does not send an invitation. If the user can't accept the invitation, open a support request.
 
+To invite a team member with the Vendor API, run the following command, where `POLICY_ID` is the ID of the RBAC policy to assign. To get policy IDs, run `replicated policy ls`.
+
+```bash
+replicated api post /v3/team/invite --body '{"email": "EMAIL", "policy_id": "POLICY_ID"}'
+```
+
 ## Managing invitations
 
 Invitations expire after 7 days. If a prospective member has not accepted their invitation in this time frame, you can re-invite them without having to reenter their details. You can also remove the prospective member from the list.
@@ -56,6 +74,8 @@ To re-invite or remove a prospective member, do one of the following on the **Te
 * Click **Reinvite** from the row with the user's email address, and then click **Reinvite** in the confirmation dialog.
 
 * Click **Remove** from the row with the user's email address, and then click **Delete Invitation** in the confirmation dialog.
+
+To re-invite a prospective member with the Vendor API, send the same `POST /v3/team/invite` request that you used to invite them. If the email address has a pending invitation, Replicated sends the invitation again and applies the policy in the request. You can send an invitation to the same email address once every 10 minutes. If you send it sooner, the request fails with a 429 error and the invitation is not changed. See [Invite members](#invite-members).
 
 ## Edit policy permissions
 
