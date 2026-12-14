@@ -12,6 +12,27 @@ Additionally, these release notes list the versions of Kubernetes that are avail
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
 
+## 3.25.1<span data-release-version="3.25.1" />
+
+Released on December 14, 2026
+
+<table>
+  <tr>
+    <th>Version</th>
+    <td id="center">3.25.1+k8s-1.37</td>
+    <td id="center">3.25.1+k8s-1.36</td>
+    <td id="center">3.25.1+k8s-1.35</td>
+  </tr>
+  <tr>
+    <th>Kubernetes Version</th>
+    <td id="center">1.37.1</td>
+    <td id="center">1.36.5</td>
+    <td id="center">1.35.8</td>
+  </tr>
+</table>
+### Improvements {#improvements-3-25-1}
+* Improves Admin Console speed and reduces load on primary nodes.
+
 ## 3.25.0<span data-release-version="3.25.0" />
 
 Released on December 12, 2026
