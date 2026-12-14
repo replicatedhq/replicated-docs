@@ -39,7 +39,7 @@ If you are authenticated with the CLI (`replicated login`, `REPLICATED_API_TOKEN
 
 **Editing content:** The preview reads from your local repo on every request. Edit any file (`theme.yaml`, a markdown page, `toc.yaml`, etc.), save, then refresh the browser. No restart needed.
 
-**Version / branch selector:** The preview lists your local git branches (minus `main`) in the version dropdown. Switching versions renders content from that branch. If your repo isn't a git checkout, you get a single synthetic "local" version that reads the working tree.
+**Version / branch selector:** With no customer selected, the preview lists your local git branches in the version dropdown (**Draft branches**). When you select a customer, it lists that customer's releases instead (**Customer releases**, Replicated CLI v0.130.0 or later), and you can switch back to **Draft branches**. Switching versions renders content from the matching branch. If your repo isn't a git checkout, you get a single synthetic "local" version that reads the working tree.
 
 ### Common options
 

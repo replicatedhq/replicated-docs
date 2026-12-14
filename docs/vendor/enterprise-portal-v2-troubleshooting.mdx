@@ -55,7 +55,7 @@ For more information, see [Manage content versions](/vendor/enterprise-portal-v2
 
 ## Local preview "Page not found"
 
-- The `main` branch is hidden from the version list when other branches exist. If you only have `main`, it shows as the sole version. If you have other branches, navigating to a URL with `/main/` in the path returns a 404.
+- In **Draft branches** mode, every local branch, including `main`, is listed. In **Customer releases** mode, only the selected customer's releases are listed, so a URL with `/main/` in the path returns a 404.
 - Uncommitted changes only appear on your currently checked-out branch. Other branches serve their last committed state.
 
 ## Local preview: "content path does not exist"
