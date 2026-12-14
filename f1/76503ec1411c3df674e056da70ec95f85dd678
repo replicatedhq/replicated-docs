@@ -1,0 +1,21 @@
+docs/vendor/licenses-adding-custom-fields.mdx
+  s_6e7847fdb1e163::t_aa98b9c18d7e25 55-68,116-122,134-140,168-175
+docs/vendor/releases-creating-customer.mdx
+  s_6e7847fdb1e163::t_d851c54750b489 137-138,199-204,219-225
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f176503ec1411c3df674e056da70ec95f85dd678",
+  "prompts": {},
+  "sessions": {
+    "s_6e7847fdb1e163": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_6e7847fdb1e163",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
