@@ -150,3 +150,51 @@ CVE details are available for all current and previously promoted application re
 You can view CVE details at the customer level for active instances running the Replicated SDK version 1.9.0 or later. This gives you visibility into all container images running alongside your application, helping you identify security risks and urgent upgrade needs across your customer base.
 
 To view CVE information for a specific customer instance, go to **Customers > [Customer] > [Instance] > Security**. The customer instance page provides the same image counts, source filters, incomplete-scan filter, and vulnerable-image filter as the Release Security dashboard.
+
+## Get Security Center data with the Vendor API {#vendor-api}
+
+You can get the data shown in the Security Center with the Vendor API. Because the Security Center is Beta, the API responses can change. The following commands use the Replicated CLI, which must be logged in. You can also call the same paths with a Vendor API token. For more information, see [Using Vendor API v3](/reference/vendor-api-using).
+
+### Release security
+
+To get the CVE scan results and SBOM for a release, see [Retrieve Security Center scan results with the Vendor API](security-center-retrieve-scan-results).
+
+### Customer impact
+
+To get the Customer Impact data by customer, run:
+
+```bash
+replicated api get /v3/app/APP_ID/security/customer-impact/customers
+```
+
+To get it by CVE, run:
+
+```bash
+replicated api get '/v3/app/APP_ID/security/customer-impact/cves?severity=critical'
+```
+
+To get the details for one CVE, including the affected releases and the number of customers running them, run:
+
+```bash
+replicated api get /v3/app/APP_ID/security/customer-impact/cves/CVE_ID
+```
+
+Like the dashboard, these endpoints count only CVEs with a known fix by default. To include CVEs without a known fix, add `includeUnfixable=true` to the query string.
+
+### Replicated component updates
+
+To check whether newer versions of Replicated components are available for a channel's release, run:
+
+```bash
+replicated api get '/v3/app/APP_ID/channel/CHANNEL_ID/securebuild/replicated-component-updates?channel_sequence=CHANNEL_SEQUENCE&architecture=amd64'
+```
+
+To find the channel sequence for a channel's current release, run `replicated channel inspect CHANNEL_ID`.
+
+### Customer instance
+
+To get the CVE information for a customer instance, run the following command. To get instance IDs, run `replicated instance ls --customer CUSTOMER`.
+
+```bash
+replicated api get /v3/app/APP_ID/customer/CUSTOMER_ID/instance/INSTANCE_ID/scan
+```

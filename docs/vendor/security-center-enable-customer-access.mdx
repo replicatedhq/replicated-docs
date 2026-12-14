@@ -87,3 +87,25 @@ These access settings do not add a Security page to the content repository. Cust
 ### Add a Security page to the content repository
 
 Add a page containing the Security Center components to each applicable version branch in your content repository. Include the page in `toc.yaml` so that customers can open it from the portal navigation. For more information, see [Table of contents](/vendor/enterprise-portal-v2-content#table-of-contents) in _Customize Enterprise Portal Content_.
+
+## Configure Security Center access with the Vendor API {#vendor-api}
+
+You can also configure Security Center access with the Vendor API. Because the Security Center is Beta, these settings can change. The following commands use the Replicated CLI, which must be logged in. You can also call the same paths with a Vendor API token. For more information, see [Using Vendor API v3](/reference/vendor-api-using).
+
+To enable Security Center for all current and future customers in both portal versions, run:
+
+```bash
+replicated api put /v3/app/APP_ID/security-center-settings --body '{"enabled": true}'
+```
+
+To enable Security Center for one customer, run the following command. This is the same setting as **Enable Security Center for this customer**, and it takes effect only when the app-level setting is disabled.
+
+```bash
+replicated api patch /v3/customer/CUSTOMER_ID --body '{"is_security_center_enabled": true}'
+```
+
+To configure the new Enterprise Portal display settings, run the following command. Both fields are required. `showUnfixableCVEs` set to `false` is the same as enabling **Display only fixable CVEs in Security Center report**. `allowRawScanDownload` is the same as **Enable raw CVE scan to be downloadable**. To see the current values, run `replicated api get` on the same path.
+
+```bash
+replicated api put /v3/app/APP_ID/enterprise-portal/security-settings --body '{"showUnfixableCVEs": false, "allowRawScanDownload": true}'
+```
