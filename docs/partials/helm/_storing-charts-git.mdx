@@ -1,7 +1,11 @@
-For Helm charts distributed with Replicated, teams should take caution when storing the chart's `values.yaml` file in Git. The Helm chart tarball Replicated pulls from the registry contains secrets and other customer-specific values. These include the `global.replicated.dockerconfigjson` registry authentication credentials and customer license data.
+For Helm charts distributed with Replicated, teams should take caution when storing the chart's `values.yaml` file in Git. The Helm chart tarball Replicated pulls from the registry contains secrets and other customer-specific values in the following locations in `values.yaml`:
+
+* `global.replicated`, which includes the `dockerconfigjson` registry authentication credentials and customer license data, such as the license ID and license field signatures.
+
+* If the chart includes the Replicated SDK as a subchart, the SDK's section of `values.yaml` (`replicated`, or the alias set for the SDK dependency in `Chart.yaml`). This section includes the customer's complete signed license in the `license` field, along with release details that the SDK requires.
 
 For teams using GitOps or other CI/CD workflows, Replicated recommends the following to avoid accidentally exposing secrets or sensitive data in Git:
 
 * Pull the Helm chart at deploy time only, rather than committing the chart in Git
 
-* Alternatively, remove the `global.replicated` values from the chart's `values.yaml` file before committing the chart. Then re-inject the `global.replicated` values at deploy time using a secret manager.
+* Alternatively, remove the injected values from both locations before committing the chart. Then re-inject the values at deploy time using a secret manager. Re-inject the complete SDK section, not only the `license` field, because the SDK requires the release details to run. These release details change with each release, so update the stored values each time you pull a new version.

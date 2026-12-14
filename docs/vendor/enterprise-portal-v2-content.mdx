@@ -453,7 +453,7 @@ Apply `visible_when` on any navigation item in `toc.yaml`:
       include: [Stable, Beta]
       exclude: [Internal]
     customer_type:
-      include: [prod]
+      include: [paid]
 ```
 
 The server evaluates all three filter types (`entitlements`, `channel`, and `customer_type`). It rejects unrecognized filter dimensions (fail closed).
@@ -506,7 +506,7 @@ For information about creating custom license fields, see [Manage custom license
 
 #### License type visibility
 
-Use `customer_type` to show content only to customers with specific license types. Valid values are `prod` (a paid license), `trial`, `dev` (a development license), and `community`. Write `prod` for paid customers. The value `paid` does not match any license.
+Use `customer_type` to show content only to customers with specific license types. Valid values are `paid`, `trial`, `dev` (a development license), `community`, and `single-tenant-vendor-managed`. `prod` also matches a paid license, so you can write either `paid` or `prod`.
 
 This is useful when you have different content needs for different tiers. For example, you might show upgrade prompts to trial users, or restrict advanced documentation to paid customers only.
 
@@ -516,7 +516,7 @@ This is useful when you have different content needs for different tiers. For ex
   page: pages/production-deploy.md
   visible_when:
     customer_type:
-      include: [prod]
+      include: [paid]
 
 # Show to trial and community customers
 - title: Upgrade to Paid

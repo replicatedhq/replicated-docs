@@ -9,6 +9,43 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.14-0<span data-release-version="v2026.12.14-0" />
+
+Released on December 14, 2026
+
+### Improvements {#improvements-v2026-12-14-0}
+* The Enterprise Portal docs version picker now groups releases that share the same documentation into one entry.
+## v2026.12.11-8<span data-release-version="v2026.12.11-8" />
+
+Released on December 11, 2026
+
+### Improvements {#improvements-v2026-12-11-8}
+* The Vendor Portal release editor warns when a release pins an older Replicated SDK, Embedded Cluster, or supported Kubernetes version. It reports an error when the pinned Kubernetes version is past its support date.
+* You can now sort the Vendor Portal Customers table by clicking the Name, Type, License Expiration Date, or Created Date header. The table highlights the active sort and keeps it in sync with the Sort by menu.
+## v2026.12.11-5<span data-release-version="v2026.12.11-5" />
+
+Released on December 11, 2026
+
+### Improvements {#improvements-v2026-12-11-5}
+* Enterprise Portal `customer_type` visibility filters and license type comparisons now accept `paid` as well as `prod`.
+## v2026.12.11-0<span data-release-version="v2026.12.11-0" />
+
+Released on December 11, 2026
+
+### Improvements {#improvements-v2026-12-11-0}
+* New apps on teams that have the new Enterprise Portal now use the new Enterprise Portal for all customers by default.
+## v2026.12.10-15<span data-release-version="v2026.12.10-15" />
+
+Released on December 10, 2026
+
+### Bug Fixes {#bug-fixes-v2026-12-10-15}
+* Enterprise Portal: completed installations no longer appear under "Installations in progress" on the install page. Update them from the Instances page.
+## v2026.12.10-10<span data-release-version="v2026.12.10-10" />
+
+Released on December 10, 2026
+
+### Improvements {#improvements-v2026-12-10-10}
+* Removed the `Access Denied - No Account email` template from Enterprise Portal customer emails because this email is no longer available.
 ## v2026.12.10-3<span data-release-version="v2026.12.10-3" />
 
 Released on December 10, 2026

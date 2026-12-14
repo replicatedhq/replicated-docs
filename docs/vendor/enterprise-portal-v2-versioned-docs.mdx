@@ -11,22 +11,30 @@ Each Git branch in your content repo holds one version of your content, with its
 ## Process
 
 - **Initial sync**: When you connect a repo, all branches are discovered and synced.
-- **Push sync**: When you push to any branch, a GitHub webhook triggers a sync for that branch only. Pushing a new branch for the first time syncs it automatically. It does not add an entry to the version dropdown. Releases that resolve to the new branch show its content.
+- **Push sync**: When you push to any branch, a GitHub webhook triggers a sync for that branch only. Pushing a new branch for the first time syncs it automatically. Releases that resolve to the new branch show its content, and the version dropdown regroups them. See [Version dropdown](#version-dropdown).
 - **`main` is never listed**: The `main` branch does not appear in the version dropdown. Customers see its content only when a release does not resolve to any other branch, so do not use `main` for drafts. Use a branch name that is not a version instead, such as `draft-2.1.0`. See [Naming your branches](#naming-your-branches).
 - **`main` as fallback**: The `main` branch serves as the last-resort fallback. If no branch matches the selected version and no lower semver branch exists, `main` content is shown. This ensures customers always see content. If your repo has no `main` branch, the branch whose name sorts highest alphabetically is the fallback instead, so keep a `main` branch in your repo.
 
 ## Version dropdown
 
-Customers viewing Enterprise Portal see a version dropdown in the header when there are two or more versions available on their channel.
+Customers viewing Enterprise Portal see a version dropdown in the header when the releases on their channel show two or more different sets of content. If every release shows the same content, the dropdown is hidden.
 
-The dropdown lists release version labels, not branch names. Each entry shows the content that its release resolves to, so several entries can show the same content. For example, releases `2.1.1` and `2.1.2` both show the `2.1.0` branch if neither has its own branch.
+The dropdown has one entry for each set of content, not one entry per release. Releases that resolve to the same branch are combined into one entry. A pin counts as the branch it points to, so pinning a release to the branch it already resolves to does not change the dropdown. Each entry is labeled with the releases it covers, never with a branch name:
 
-Releases are sorted newest first by semantic version. Labels that are not valid semantic versions are listed after them.
+- `2.1.x (3 releases)`: every release in the entry has the same major and minor version.
+- `2.1.0 to 2.2.1`: the releases span more than one minor version, for example when a release ships before its own branch exists. See [Naming your branches](#naming-your-branches).
+- `2.1.0`: the entry has a single release.
+
+To give a release its own entry, push a branch named for it or [pin](#pinning-releases-to-branches) it to a different branch.
+
+Entries are sorted newest first by the newest release in each entry. Labels that are not valid semantic versions are listed after them.
+
+The `<VersionSelector>` dropdown on installation pages is separate and still lists every release on the customer's channel.
 
 When a customer visits the portal:
 
-1. If they've previously selected a version (stored in a browser cookie) and it is still available, that version is used
-1. Otherwise, the **first version** in the list (the newest release) is the default
+1. If they've previously selected a version (stored in a browser cookie) and it is still available, that version is used. A saved selection for any release in an entry selects that entry.
+1. Otherwise, the **first entry** in the list (the one with the newest release) is the default
 
 ## Version resolution
 
@@ -41,7 +49,7 @@ This means you only need to create content branches when your documentation actu
 
 ## Require matching content for release versions
 
-By default, every installable release on the customer's channel appears in the Enterprise Portal version dropdown.
+By default, every installable release on the customer's channel is included in the Enterprise Portal version dropdown, combined with the releases that show the same content.
 If a release does not have a matching content branch, Enterprise Portal uses the normal version resolution flow.
 It first uses the nearest lower semver branch, then `main` as fallback.
 
@@ -51,7 +59,7 @@ If patch releases `2.0.1` and `2.0.2` use the same instructions as `2.0.0`, you 
 Enable **Require matching content for release versions** when customers should only see releases with explicit version-specific content.
 When enabled, the version dropdown includes only releases with a matching content branch, a normalized `v` prefix match, or a pinned version.
 
-If you share one branch across many releases, such as one branch per minor version, most of your releases have no exactly matching branch, and enabling this setting hides them from the dropdown.
+If you share one branch across many releases, such as one branch per minor version, most of your releases have no exactly matching branch, and enabling this setting hides them from the dropdown. You don't need this setting to shorten the dropdown, because releases that share a branch already appear as one entry.
 
 Use this setting when fallback content could be misleading, such as when every visible release must have release-specific install steps, upgrade notes, or compatibility guidance.
 
@@ -69,10 +77,11 @@ To remove a pin, click the delete icon next to the version in the Content Reposi
 
 ## Naming your branches {#naming-your-branches}
 
-Branch names decide which content each release shows. They do not control which versions customers see in the dropdown or the order of the dropdown. See [Version dropdown](#version-dropdown).
+Branch names decide which content each release shows, and so which releases share a dropdown entry. They do not control which releases customers can open or the order of the dropdown. See [Version dropdown](#version-dropdown).
 
 - **Give a release its own content**: Name the branch the same as the release `version_label` (e.g., branch `2.1.0` for release `2.1.0`). A `v` prefix mismatch is handled automatically (branch `v2.1.0` matches label `2.1.0` and vice versa).
 - **Share content across releases**: Create one branch for the first release that needs the content. Later releases without their own branch use the nearest lower branch. For example, branch `2.1.0` covers `2.1.1`, `2.1.2`, and later releases until a higher branch exists.
+- **A release that ships before its branch joins the lower entry**: Release `2.2.0` with only a `2.1.0` branch resolves to `2.1.0`, so its dropdown entry becomes a range such as `2.1.0 to 2.2.0`. Push a `2.2.0` branch and the release gets its own entry after the sync.
 - **Pre-release labels sort below their release**: A label such as `2.2.0-beta.1` or `2.2.0-g1a2b3c` comes before `2.2.0` in semantic version order, so a branch named `2.2.0` does not cover it. It resolves to the nearest lower branch, such as `2.1.0`. To cover every `2.2.0` pre-release and every later `2.2.x` release with one branch, name the branch `2.2.0-0`, which is the lowest possible `2.2.0` pre-release.
 - **Do not give working branches version names**: A branch such as `2.1.3-wip` is a valid pre-release version, so it becomes the nearest lower branch for `2.1.3` and every later release until a higher branch exists. Use a name that is not a version and has no `/`, such as `draft-2.1.3`.
 
@@ -101,7 +110,7 @@ In the second case, leave **Require matching content for release versions** off 
 
 ## Version gating by channel
 
-The version dropdown lists only releases promoted to the customer's assigned channel, however you name your branches. For example, a customer on the Stable channel with releases `1.0.0` and `2.0.0` sees those two versions, whether you have a branch for each release or one `1.0.0` branch that both releases resolve to. A customer cannot open a version that is not on their channel, including by entering its URL.
+The version dropdown lists only releases promoted to the customer's assigned channel, however you name your branches. For example, a customer on the Stable channel with releases `1.0.0` and `2.0.0` sees only those two releases. With a branch for each release, the dropdown has two entries. With one `1.0.0` branch that both releases resolve to, both show the same content, so the dropdown is hidden. A customer cannot open a version that is not on their channel, including by entering its URL.
 
 Local preview doesn't apply this filtering. Selecting a customer applies their entitlements, license fields, and channel to your content. The version dropdown still lists your local branches, not that customer's releases. To check which versions a specific customer sees, use **Login as customer** after you push. For more information, see [Test and preview the Enterprise Portal](/vendor/enterprise-portal-v2-access).
 
@@ -112,13 +121,15 @@ Versioned pages use the pattern `/{version}/path/to/page`:
 - `/2.0.0/installation/helm`
 - `/1.0.0/getting-started`
 
+A dropdown entry uses the label of its newest release in the URL. The URL for any other release in the same entry opens the same content.
+
 When a customer switches versions via the dropdown, the portal swaps the version segment in the URL and navigates to the same page path in the new version.
 
 ## Removing versions
 
 To remove a version's dedicated content branch, delete the branch from your git repo. The branch disappears from the Content tab after the next sync.
 
-If a release with that version label still exists on a customer's channel, it still appears in the version dropdown by default.
+If a release with that version label still exists on a customer's channel, it still appears in the version dropdown by default, combined with the releases that show the same content.
 The portal resolves it using the version resolution chain: nearest lower semver branch, then `main` as fallback.
 To hide releases without matching content branches, enable **Require matching content for release versions** in the Content Repository card.
 

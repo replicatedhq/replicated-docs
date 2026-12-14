@@ -12,6 +12,33 @@ Additionally, these release notes list the versions of Kubernetes that are avail
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
 
+## 3.25.0<span data-release-version="3.25.0" />
+
+Released on December 12, 2026
+
+<table>
+  <tr>
+    <th>Version</th>
+    <td id="center">3.25.0+k8s-1.37</td>
+    <td id="center">3.25.0+k8s-1.36</td>
+    <td id="center">3.25.0+k8s-1.35</td>
+  </tr>
+  <tr>
+    <th>Kubernetes Version</th>
+    <td id="center">1.37.1</td>
+    <td id="center">1.36.5</td>
+    <td id="center">1.35.8</td>
+  </tr>
+</table>
+### New Features {#new-features-3-25-0}
+* Adds ability to view Release notes for each version on the Versions page.
+* Adds ability to view and rerun Application Preflight checks for each version on the Versions page.
+* Adds ability to view Config options applied to each version on the Versions page.
+
+### Bug Fixes {#bug-fixes-3-25-0}
+* Fixes license type display in Admin Console.
+* Fixes a bug that prevented replacing Community licenses in headless mode.
+
 ## 3.24.0<span data-release-version="3.24.0" />
 
 Released on December 8, 2026

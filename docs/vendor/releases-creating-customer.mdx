@@ -70,7 +70,9 @@ For online environments, changing license entitlements can trigger changes to th
 
 You can make changes to a customer record in the Vendor Portal at any time. The license ID, which is the unique identifier for the customer, never changes.
 
-To edit license fields:
+You can also edit built-in license fields with the Replicated CLI `replicated customer update` command, and set custom license field values with the Vendor API. See [Automate customer management](/vendor/licenses-automate-customer-management).
+
+To edit license fields in the Vendor Portal:
 
 1. In the [Vendor Portal](https://vendor.replicated.com), click **Customers**.
 
@@ -111,6 +113,8 @@ To archive a customer:
 1. Click **Archive Customer**. In the confirmation dialog, click **Archive Customer** again.
 
 You can unarchive by clicking **Unarchive Customer** in the customer's **Manage customer** page.
+
+To archive or unarchive a customer with the Replicated CLI, run `replicated customer archive CUSTOMER_ID` or `replicated customer unarchive CUSTOMER_ID`. See [Archive and unarchive customers](/vendor/licenses-automate-customer-management#archive-and-unarchive-customers) in _Automate customer management_.
 
 You can't delete a customer in the Vendor Portal. To permanently delete a customer with the Vendor API, see [Delete a customer](/vendor/licenses-automate-customer-management#delete-a-customer) in _Automate customer management_.
 
@@ -206,6 +210,6 @@ For more information about the data fields in the CSV downloads, see [Data Dicti
 
 ## Replace a license in an existing installation
 
-To change a customer's license type or entitlements, edit the customer's license details in the Vendor Portal instead of issuing a new license. Installations pick up the change the next time they sync the license.
+To change a customer's license type or entitlements, edit the customer's license details in the Vendor Portal or with `replicated customer update` instead of issuing a new license. Installations pick up the change the next time they sync the license.
 
 To replace a license with a license for a different customer, you must reinstall the application. To upgrade a Community license user without a reinstall, see [Upgrade a community user to another license type](licenses-about-types#upgrade) in _About community licenses_.

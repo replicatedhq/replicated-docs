@@ -9,6 +9,18 @@ pagination_prev: null
 This topic contains release notes for the [Replicated kURL](/vendor/kurl-about) installer. The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.11-0<span data-release-version="v2026.12.11-0" />
+
+Released on December 11, 2026
+
+### Improvements {#improvements-v2026-12-11-0}
+* Removes the deprecated AWS and Nodeless add-ons. Installers that still set `spec.aws` now fail with a clear error.
+* Adds [Rook add-on](https://kurl.sh/docs/add-ons/rook) version 1.20.11.
+
+### Bug Fixes {#bug-fixes-v2026-12-11-0}
+* Installer error and warning messages no longer link to community.replicated.com, help.replicated.com or kurl.sh. They explain what to do directly, including the installer spec field to change where there is one.
+* Rook upgrades from 1.19 to 1.20 no longer stop on "mgr modules have recently crashed" after the Kubernetes API server restarts.
+* On single-node clusters, Rook upgrades stop the workloads that use Rook block volumes first, so the restarted Ceph OSD can start again. The installer asks you to stop your own workloads and to start them again after the upgrade.
 ## v2026.11.27-0<span data-release-version="v2026.11.27-0" />
 
 Released on November 27, 2026
