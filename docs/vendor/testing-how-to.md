@@ -466,6 +466,14 @@ To edit environments:
 
 1. Make changes to the environment as needed.   
 
+To edit environments with the Replicated CLI:
+
+* To extend the TTL, run `replicated cluster update ttl CLUSTER_ID_OR_NAME --ttl 24h` or `replicated vm update ttl VM_ID_OR_NAME --ttl 24h`.
+* To change the number of nodes in a cluster node group, run `replicated cluster update nodegroup CLUSTER_ID_OR_NAME --nodegroup-id NODEGROUP_ID --nodes 3`. To get the node group ID, run `replicated cluster nodegroup ls CLUSTER_ID_OR_NAME`.
+* To expose a port, run `replicated cluster port expose CLUSTER_ID_OR_NAME --port PORT` or `replicated vm port expose VM_ID_OR_NAME --port PORT`.
+
+For all options, see [cluster update](/reference/replicated-cli-cluster-update), [vm update](/reference/replicated-cli-vm-update), [cluster port expose](/reference/replicated-cli-cluster-port-expose), and [vm port expose](/reference/replicated-cli-vm-port-expose).
+
 ## Delete environments
 
 For information about deleting environments using the Replicated CLI, see [replicated cluster rm](/reference/replicated-cli-cluster-rm) and [replicated vm rm](/reference/replicated-cli-vm-rm)
