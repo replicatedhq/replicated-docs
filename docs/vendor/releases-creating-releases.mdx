@@ -105,6 +105,13 @@ To edit release properties:
     :::
 1. Click **Update Release**.
 
+To edit release properties with the Vendor API, run the following command, where `CHANNEL_SEQUENCE` is the release's sequence in the channel. The request replaces all three properties, so include the current values of any that you don't want to change. If you leave out `releaseNotes`, the release notes are cleared. To see the current values, run `replicated api get /v3/app/APP_ID/channel/CHANNEL_ID/releases`.
+
+```bash
+replicated api post /v3/app/APP_ID/channel/CHANNEL_ID/release/CHANNEL_SEQUENCE/update-properties \
+  --body '{"versionLabel": "1.2.0", "releaseNotes": "RELEASE_NOTES", "isRequired": false}'
+```
+
 ## Remove release requirement {#remove-req}
 
 You can disable the **Prevent this release from being skipped during upgrades** property for a release to remove the "required" label from the release in the Enterprise Portal.
@@ -121,6 +128,8 @@ To remove the requirement from a release:
 1. Disable the **Prevent this release from being skipped during upgrades** option.
 1. Click **Update Release**.
 
+To remove the requirement with the Vendor API, set `isRequired` to `false` with the command in [Edit release properties](#edit-release-properties).
+
 :::note
 To skip a previously-required release during upgrades, users must first update their installation to KOTS 1.126.0 or later (Embedded Cluster 2.10.0 or later).
 :::
@@ -135,6 +144,37 @@ To archive one or more releases:
 1. Select one or more releases.
 1. Click **Archive Releases**.
 1. Confirm the archive action when prompted.
+
+To archive releases with the Vendor API, run the following command with the sequence numbers of the releases. You can't archive a release that is currently active on a channel.
+
+```bash
+replicated api post /v3/app/APP_ID/releases/archive --body '{"sequences": [12, 13]}'
+```
+
+## Build and download air gap bundles with the Vendor API {#airgap-api}
+
+In the Vendor Portal, you build and download air gap bundles from the channel **Release History** page. To do the same with the Vendor API, such as in a CI pipeline:
+
+1. Start the build, where `CHANNEL_SEQUENCE` is the release's sequence in the channel. If the channel builds air gap bundles automatically, the build might already be running or finished, and you can skip this step.
+
+   ```bash
+   replicated api post /v3/app/APP_ID/channel/CHANNEL_ID/release/CHANNEL_SEQUENCE/airgap/build
+   ```
+
+1. Check the build status until `airgapBuildStatus` is `built`:
+
+   ```bash
+   replicated api get /v3/app/APP_ID/channel/CHANNEL_ID/release/CHANNEL_SEQUENCE/airgap/status
+   ```
+
+1. Get a download URL for the bundle and download it:
+
+   ```bash
+   URL=$(replicated api get "/v3/app/APP_ID/channel/CHANNEL_ID/airgap/download-url?channelSequence=CHANNEL_SEQUENCE" | jq -r .url)
+   curl --fail -o bundle.airgap "$URL"
+   ```
+
+   Without `channelSequence`, the URL is for the channel's current release.
 
 ## Demote a release
 
