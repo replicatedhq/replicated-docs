@@ -1,5 +1,5 @@
 # Manage event notification subscriptions
-This topic describes how to view, edit, mute, disable, and delete event notifications in the Replicated Vendor Portal. For more information about the Event Notifications feature, see [About event notifications](/vendor/event-notifications).
+This topic describes how to view, edit, mute, disable, and delete event notifications in the Replicated Vendor Portal and with the Replicated CLI. For more information about the Event Notifications feature, see [About event notifications](/vendor/event-notifications).
 
 ## View notification subscriptions
 
@@ -15,6 +15,8 @@ To view notification subscriptions:
 
     [View a larger version of this image](/images/notifications-overview.png)
 
+To view notification subscriptions with the Replicated CLI, run `replicated notification subscription ls`. Use `--search` to filter by text, or `--type personal` or `--type team` to filter by subscription type. To view the details of one subscription, run `replicated notification subscription get ID`.
+
 ## View notification history and status
 
 The **Notifications > History** page shows all triggered notification events for the selected time period. You can filter the history to show only your notifications or filter by a specific notification, including deleted subscriptions. You can also click on an event to view details, such as the timestamp, the associated customer instance, and any error messages when applicable.
@@ -28,6 +30,8 @@ To view notification history:
    <img alt="notifications history page" src="/images/notifications-history.png" width="700px"/>
    [View a larger version of this image](/images/notifications-history.png)
 
+To view notification history with the Replicated CLI, run `replicated notification event ls`. Use flags such as `--status`, `--subscription-id`, `--event-type`, `--start-time`, and `--end-time` to narrow the results. To view the events for one subscription, run `replicated notification subscription events ID`. See [notification event ls](/reference/replicated-cli-notification-event-ls).
+
 ## Resend a failed notification
 
 You can manually resend events with a **Failed** delivery status.
@@ -37,6 +41,8 @@ To resend a failed notification:
 1. Go to **Notifications** > **History**.
 1. Expand the failed event and click **Resend email** or **Resend webhook**.
 1. Confirm the resend.
+
+To resend a failed notification with the Replicated CLI, get the event ID with `replicated notification event ls --status failed`, then run `replicated notification event retry EVENT_ID`.
 
 ## Mute health alert notifications for specific instances
 
@@ -71,6 +77,28 @@ To unmute an instance:
 1. In the Vendor Portal, go to **Notifications > History**.
 1. In the banner at the top of the page, click **Manage mutes**.
 1. For the target instance, click **Unmute**.
+
+### Manage mutes with the Vendor API {#mutes-api}
+
+To mute an instance with the Vendor API, run the following command, where `SUBSCRIPTION_ID` is the ID of the subscription and `INSTANCE_ID` is the ID of the instance. Set `durationDays` to `7` or `30`, or omit it to mute the instance indefinitely. To get subscription IDs, run `replicated notification subscription ls`. To get instance IDs, run `replicated instance ls --customer CUSTOMER`.
+
+```bash
+replicated api post /v3/notification_subscription/SUBSCRIPTION_ID/mutes --body '{"instanceId": "INSTANCE_ID", "durationDays": 7}'
+```
+
+To list the mutes for a subscription, including each mute's `id`, run:
+
+```bash
+replicated api get /v3/notification_subscription/SUBSCRIPTION_ID/mutes
+```
+
+To unmute an instance, delete the mute, where `MUTE_ID` is the `id` of the mute:
+
+```bash
+curl --request DELETE \
+  --url https://api.replicated.com/vendor/v3/notification_subscription/SUBSCRIPTION_ID/mutes/MUTE_ID \
+  --header "Authorization: $REPLICATED_API_TOKEN"
+```
 
 ## Update a notification
 
@@ -153,6 +181,8 @@ To temporarily disable a notification without deleting its history or configurat
 
 1. Click **Save Changes**.
 
+To disable a notification with the Replicated CLI, update the subscription with `{ "isEnabled": false }`. To re-enable it, use `{ "isEnabled": true }`. See [Replicated CLI](#replicated-cli) in _Update a notification_.
+
 ## Delete a notification
 
 You can delete notifications that you created. Team Admins can also delete notifications created by other team members.
@@ -166,3 +196,5 @@ To permanently delete a notification:
 1. For the notification that you want to delete, click **Delete**.
 
 1. Confirm the deletion in the prompt.
+
+To delete a notification with the Replicated CLI, run `replicated notification subscription rm ID`.

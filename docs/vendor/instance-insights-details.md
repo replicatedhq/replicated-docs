@@ -143,6 +143,14 @@ In the **Instance Information** section:
 * To name the instance, click **+ Add name**, or the edit icon next to an existing name. Enter the name and click **Save**.
 * To tag the instance, click **+ Add tags**, or the edit icon next to existing tags. In the **Instance name & tags** dialog, click **Create new tag** to add each tag, then click **Save**.
 
+To name or tag an instance with the Replicated CLI, run `replicated instance tag`. For example:
+
+```bash
+replicated instance tag --customer CUSTOMER_ID --instance INSTANCE_ID --tag name=production --tag env=prod
+```
+
+Tags that you don't pass stay unchanged. To remove a tag, pass it with an empty value, such as `--tag env=`. See [instance tag](/reference/replicated-cli-instance-tag).
+
 The instance name is stored as a tag with the `name` key. Your application can also set the name and tags with the Replicated SDK API. See [POST /app/instance-tags](/reference/replicated-sdk-apis#post-appinstance-tags) in _Replicated SDK API_.
 
 In addition to the details listed above, the **Instance Information** section also displays the following for embedded clusters provisioned by Replicated kURL:

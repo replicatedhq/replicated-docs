@@ -34,7 +34,7 @@ The manage customer section displays the following information about the custome
   * Identity
   * Snapshots
   
-In this section, you can also view the Helm CLI installation instructions for the customer and download the customer license.
+In this section, you can also view the Helm CLI installation instructions for the customer and download the customer license. With the Replicated CLI, `replicated customer inspect --customer CUSTOMER_ID` shows the Helm CLI installation instructions, and `replicated customer download-license --customer CUSTOMER_ID` downloads the license.
 
 ### Time to install
 
@@ -95,9 +95,11 @@ For more information about the Enterprise Portal, see [About the Enterprise Port
 
 The **Instances** section displays details about the active application instances associated with the customer. You can also enable the **Show archived instances** and **Show inactive instances** checkboxes to view archived and inactive instances.
 
+To list a customer's instances with the Replicated CLI, run `replicated instance ls --customer CUSTOMER_ID`.
+
 From the **Instances** section, you can:
 * Click any of the instances to open its **Instance details** page. For more information, see [Instance Details](instance-insights-details).
-* Bulk archive instances. For more information, see [Bulk archive instances](/vendor/releases-creating-customers#bulk-archive-instances) in _Create and manage customers_.
+* Bulk archive instances. For more information, see [Bulk archive instances](/vendor/releases-creating-customer#bulk-archive-instances) in _Create and manage customers_.
 * View instances details, including:
   * The first seven characters of the instance ID
   * The instance's status. See [Enabling and Understanding Application Status](insights-app-status).

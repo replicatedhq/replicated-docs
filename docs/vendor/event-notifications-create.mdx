@@ -130,12 +130,40 @@ To create an event notification subscription with the Replicated CLI:
     | `eventConfigs[].eventType` | Yes | The event type key. For the complete list of available event types, see [Event types and filters](/reference/notifications-events-filters). |
     | `eventConfigs[].filters` | Yes | Filter conditions for the event. For event types with no required filters, use `{}` to receive all events of that type |
 
+1. (Optional) For email delivery, send a test email before you create the subscription:
+
+   ```bash
+   replicated api post /v3/notification_email/test --body '{"emailAddress": "EMAIL_ADDRESS", "eventType": "release.promoted"}'
+   ```
+
+   If the address hasn't been verified, the response includes `"requiresVerification": true` and Replicated sends a verification email instead of the test email. Verify the address, then send the test again.
+
+1. (Optional) For webhook delivery, send a test webhook before you create the subscription. Create a JSON file with the webhook URL and an event type, and optionally the signing secret and custom headers:
+
+   ```json
+   {
+     "webhookUrl": "https://yourcompany.com/webhook",
+     "eventType": "release.promoted",
+     "webhookSecret": "whsec_BhHPJ2iLSdFHZKkaJu5SM4EWJFX+0jcP"
+   }
+   ```
+
+   Then, send the test:
+
+   ```bash
+   replicated notification webhook test --file TEST_JSON_FILE
+   ```
+
+   The command shows whether delivery succeeded, the HTTP status code, and the response time.
+
 1. Run the following command:
 
    ```bash
    replicated notification subscription create --file JSON_FILE
    ```
    Where `JSON_FILE` is the path to the JSON file that you created.
+
+   If `emailAddress` isn't your Vendor Portal user account email and hasn't been verified, the subscription is created disabled and Replicated sends a verification email to the address. To send the email again, run `replicated notification email resend-verification --email EMAIL_ADDRESS`. After the address is verified, enable the subscription. See [Update a notification](/vendor/event-notifications-manage#replicated-cli) in _Manage event notification subscriptions_.
 
 ## Event notification examples
 

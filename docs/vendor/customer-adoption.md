@@ -23,6 +23,14 @@ You can filter the graph and metrics in the **Adoption** report by:
 * Time period (the previous month, three months, six months, or twelve months)
 * Release channel to which instance licenses are assigned, such as Stable or Beta
 
+To get the adoption data for a channel with the Vendor API, run the following command, where `APP_ID` and `CHANNEL_ID` are the IDs of the application and channel. To get these IDs, run `replicated app ls` and `replicated channel ls`. This requires the Replicated CLI to be logged in, or a Vendor API token. A read-only token works. For more information, see [Using Vendor API v3](/reference/vendor-api-using).
+
+```bash
+replicated api get '/v3/app/APP_ID/channel/CHANNEL_ID/adoption?startDate=2026-01-01&endDate=2026-03-31&licenseTypes=prod,trial&interval=1w'
+```
+
+The `startDate`, `endDate`, and `licenseTypes` parameters are required. Dates use the `YYYY-MM-DD` format. `licenseTypes` is a comma-separated list of `prod`, `dev`, `trial`, `community`, or `single-tenant-vendor-managed`. `interval` is `1d` (the default) or `1w`. The response has one entry per day, or per week when `interval` is `1w`, with the number of active instances on each version.
+
 ## Adoption graph {#graph}
 
 The **Adoption** report includes a graph that shows the percent of active instances that are running different versions of your application within the selected time period.
