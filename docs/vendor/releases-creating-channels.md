@@ -8,7 +8,9 @@ For information about creating and managing channels with the Vendor API v3, see
 
 ## Create a channel
 
-To create a channel:
+To create a channel with the Replicated CLI, run `replicated channel create --name NAME --description DESCRIPTION`. Then, enable semantic versioning as described in [Enable semantic versioning](#enable-semantic-versioning). The CLI can't turn on the new air gap bundle format. Turn it on in the Vendor Portal or with the Vendor API.
+
+To create a channel in the Vendor Portal:
 
 1. From the Replicated [Vendor Portal](https://vendor.replicated.com), select **Channels** from the left menu.
 1. Click **Create Channel**.
@@ -73,6 +75,8 @@ To enable semantic versioning on a channel:
 1. Enable the **Enable semantic versioning** toggle.
     
     The next time that you promote a release to the channel, assign the release a semantic version number.
+
+To enable or disable semantic versioning with the Replicated CLI, run `replicated channel enable-semantic-versioning CHANNEL_ID` or `replicated channel disable-semantic-versioning CHANNEL_ID`. To get the channel ID, run `replicated channel ls`.
 
 ## About customer channel assignment
 
