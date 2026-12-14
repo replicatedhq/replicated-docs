@@ -6,13 +6,9 @@ This topic provides Replicated's recommended development and release workflows f
 
 ## Overview
 
-Replicated recommends that you maintain unique CI/CD workflows for development (continuous integration) and for releasing your software (continuous delivery). The development and release workflows in this topic describe the recommended steps and jobs to include in your own workflows, including how to integrate Replicated Compatibility Matrix (CMX) into your workflows for testing. For more information about CMX, see [About CMX](testing-about).
+Replicated recommends that you maintain unique CI/CD workflows for development (continuous integration) and for releasing your software (continuous delivery). The development and release workflows in this topic describe the recommended steps and jobs to include in your own workflows, including how to test installations with Replicated Compatibility Matrix (CMX). CMX provides Kubernetes clusters for testing Helm installations and Linux VMs for testing Embedded Cluster installations. For more information about CMX, see [About CMX](testing-about).
 
-For each step, the corresponding Replicated CLI command is provided. Additionally, for users of the GitHub Actions platform, a corresponding custom GitHub action that is maintained by Replicated is also provided. For more information about using the Replicated CLI, see [Install the Replicated CLI](/reference/replicated-cli-installing). For more information about the Replicated GitHub actions, see [Use Replicated GitHub Actions in CI/CD](ci-workflows-github-actions).
-
-:::note
-How you implement CI/CD workflows varies depending on the platform, such as GitHub, GitLab, CircleCI, TravisCI, or Jenkins. Refer to the documentation for your CI/CD platform for additional guidance on how to create jobs and workflows.
-:::
+Each step uses Replicated CLI commands, so the same steps work on any CI/CD platform, such as GitHub Actions, GitLab, CircleCI, or Jenkins, and you can run them on your own machine before you add them to a pipeline. To install the CLI in a pipeline, see [Install the Replicated CLI](/reference/replicated-cli-installing). The examples of workflow triggers in this topic use GitHub Actions syntax. For how to define jobs and triggers on your platform, see its documentation.
 
 ## Set up credentials for CI/CD {#credentials}
 
@@ -105,16 +101,10 @@ The workflows in this topic create temporary customers for testing. To manage th
 
 In a development workflow (which runs multiple times per day and is triggered by a commit to the application code repository), the source code is built and the application is deployed to clusters for testing. Additionally, for applications managed in the Replicated vendor portal, a release is created and promoted to a channel in the Replicated Vendor Portal where it can be shared with internal teams.
 
-The following diagram shows the recommended development workflow, where a commit to the application code repository triggers the source code to be built and the application to be deployed to clusters for testing:
-
-![Development CI workflow](/images/ci-workflow-dev.png)
-
-[View a larger version of this image](/images/ci-workflow-dev.png)
-
-The following describes the recommended steps to include in release workflows, as shown in the diagram above:
+The following describes the recommended steps to include in development workflows:
 1. [Define workflow triggers](#dev-triggers)
 1. [Build source code](#dev-build)
-1. [Prepare clusters, deploy, and test](#dev-deploy)
+1. [Deploy and test](#dev-deploy)
 
 ### Define workflow triggers {#dev-triggers}
 
@@ -141,107 +131,34 @@ jobs:
 
 <Build/>
 
-### Prepare clusters, deploy, and test {#dev-deploy}
+### Deploy and test {#dev-deploy}
 
-Add a job with the following steps to prepare clusters with CMX, deploy the application, and run tests:
+Add a job that installs the application in a CMX environment and runs tests. How you install depends on how your customers install the application:
 
-1. Use CMX to prepare one or more clusters and deploy the application. Consider the following recommendations:
+* **Helm installations in existing clusters:** Use the `cluster prepare` command. In one step, it creates a cluster, creates a release from your Helm chart, creates a customer for the test, and installs the release in the cluster, without promoting the release to a channel. The customer has the same name as the cluster and isn't archived automatically, so archive it when the tests complete. Use the `--ttl` flag so that the cluster is removed automatically if the job doesn't remove it. For workflows that run many times a day, choose distributions that start quickly, such as kind or k3s. See [`cluster prepare`](/reference/replicated-cli-cluster-prepare).
 
-    * For development workflows, Replicated recommends that you use the `cluster prepare` command to provision one or more clusters with CMX. The `cluster prepare` command creates a cluster, creates a release, and installs the release in the cluster, without the need to promote the release to a channel or create a temporary customer. See the [`cluster prepare`](/reference/replicated-cli-cluster-prepare) Replicated CLI command. Or, for GitHub Actions workflows, see the [prepare-cluster](https://github.com/replicatedhq/replicated-actions/tree/main/prepare-cluster) GitHub action.
+    :::note
+    The `cluster prepare` command is Beta. For release workflows, use `cluster create` instead. See [Create a test environment, deploy, and test](#rel-deploy) in _Replicated Platform release workflow_ below.
+    :::
 
-     :::note
-     The `cluster prepare` command is Beta. It is recommended for development only and is not recommended for production releases. For production releases, Replicated recommends that you use the `cluster create` command instead. For more information, see [Create cluster matrix and deploy](#rel-deploy) in _Release Workflow_ below.
-     :::
+* **Embedded Cluster installations:** `cluster prepare` can't install with Embedded Cluster. Instead, follow the same steps as the release workflow: create a release on a channel for the branch, create a customer on that channel, create a CMX VM, and run a headless installation on the VM. See [Create a release and promote to a temporary channel](#rel-release) and [Create a test environment, deploy, and test](#rel-deploy) below.
 
-    * The type and number of clusters that you choose to provision as part of a development workflow depends on how frequently you intend the workflow to run. For example, for workflows that run multiple times a day, you might prefer to provision cluster distributions that can be created quickly, such as kind clusters. 
-
-1. Run tests, such as integration, smoke, and canary tests. For more information about recommended types of tests to run, see [Best Practices and Recommendations](/vendor/ci-overview#best-practices-and-recommendations) in _About Integrating with CI/CD_.
-
-1. After the tests complete, remove the cluster. Alternatively, if you used the `--ttl` flag with the `cluster prepare` command, the cluster is automatically removed when the time period provided is reached. See the [`cluster rm`](/reference/replicated-cli-cluster-rm) Replicated CLI command. Or, for GitHub Actions workflows, see the [remove-cluster](https://github.com/replicatedhq/replicated-actions/tree/main/remove-cluster) action.
-
-## CMX-only development workflow
-
-In a development workflow (which runs multiple times per day and is triggered by a commit to the application code repository), the source code is built and the application is deployed to clusters for testing. 
-
-This example development workflow does _not_ create releases or customers in the Replicated vendor platform. This workflow is useful for applications that are not distributed or managed in the Replicated platform.
-
-The following describes the recommended steps to include in a development workflow using CMX:
-
-1. [Define workflow triggers](#dev-triggers)
-1. [Build source code](#dev-build)
-1. [Create cluster matrix, deploy, and test](#dev-deploy)
-
-### Define workflow triggers {#dev-triggers}
-
-Run a development workflow on every commit to a branch in your code repository that is _not_ `main`.
-
-The following example shows defining a workflow trigger in GitHub Actions that runs the workflow when a commit is pushed to any branch other than `main`:
-
-```yaml
-name: development-workflow-example
-
-on:
-  push:
-    branches:
-      - '*'         # matches every branch that doesn't contain a '/'
-      - '*/*'       # matches every branch containing a single '/'
-      - '**'        # matches every branch
-      - '!main'     # excludes main
-
-jobs:
-  ...
-```
-
-### Build source code {#dev-build}
-
-<Build/>
-
-
-### Create cluster matrix, deploy, and test {#dev-deploy}
-
-Add a job with the following steps to provision clusters with CMX, deploy your application to the clusters, and run tests:
-
-1. Use CMX to create a matrix of different Kubernetes cluster distributions and versions to run tests against. See the [cluster create](/reference/replicated-cli-cluster-create) Replicated CLI command. Or, for GitHub Actions workflows, see the [create-cluster](https://github.com/replicatedhq/replicated-actions/tree/main/create-cluster) action.
-
-   The following example shows creating a matrix of clusters of different distributions and versions using GitHub Actions:
-
-    ```yaml
-    # github actions cluster matrix example
-
-    compatibility-matrix-example:
-      runs-on: ubuntu-22.04
-      strategy:
-        matrix:
-          cluster:
-            - {distribution: kind, version: "1.25"}
-            - {distribution: kind, version: "1.26"}
-            - {distribution: eks, version: "1.26"}
-            - {distribution: gke, version: "1.27"}
-            - {distribution: openshift, version: "4.13.0-okd"} 
-    ```
-
-1. For each cluster created, use the cluster's kubeconfig to update Kubernetes context and then install the target application in the cluster. For more information about accessing the kubeconfig for clusters created with CMX, see [cluster kubeconfig](/reference/replicated-cli-cluster-kubeconfig).
+Then:
 
 1. Run tests, such as integration, smoke, and canary tests. For more information about recommended types of tests to run, see [Best Practices and Recommendations](/vendor/ci-overview#best-practices-and-recommendations) in _About Integrating with CI/CD_.
 
-1. Delete the cluster when the tests complete. See the [cluster rm](/reference/replicated-cli-cluster-rm) Replicated CLI command. Or, for GitHub Actions workflows, see the [remove-cluster](https://github.com/replicatedhq/replicated-actions/tree/main/remove-cluster) action.
+1. Remove the cluster or VM when the tests complete. See the [`cluster rm`](/reference/replicated-cli-cluster-rm) and [`vm rm`](/reference/replicated-cli-vm-rm) Replicated CLI commands. Archive the customers and channels that the workflow created, including the customer that `cluster prepare` creates. See [Clean up CI resources](#cleanup).
 
 ## Replicated Platform release workflow
 
 In a release workflow (which is triggered by an action such as a commit to `main` or a tag being pushed to the repository), the source code is built, the application is deployed to clusters for testing, and then the application is made available to customers. In this example release workflow, a release is created and promoted to a channel in the Replicated vendor platform so that it can be installed by internal teams or by customers.
 
-The following diagram demonstrates a release workflow that promotes a release to the Beta channel when a tag with the format `"v*.*.*-beta.*"` is pushed:
-
-![Workflow that promotes to Beta channel](/images/ci-workflow-beta.png)
-
-[View a larger version of this image](/images/ci-workflow-beta.png)
-
-The following describes the recommended steps to include in release workflows, as shown in the diagram above:
+The following describes the recommended steps to include in release workflows:
 
 1. [Define workflow triggers](#rel-triggers)
 1. [Build source code](#rel-build)
 1. [Create a release and promote to a temporary channel](#rel-release)
-1. [Create cluster matrix, deploy, and test](#rel-deploy)
+1. [Create a test environment, deploy, and test](#rel-deploy)
 1. [Promote to a shared channel](#rel-promote)
 1. [Archive the temporary channel and customer](#rel-cleanup)
 
@@ -303,7 +220,7 @@ Create unique workflows for promoting releases to your team's internal-only, bet
 
 ### Create a release and promote to a temporary channel {#rel-release}
 
-Add a job that creates and promotes a release to a temporary channel. This allows the release to be installed for testing in the next step. See the [release create](/reference/replicated-cli-release-create) Replicated CLI command. Or, for GitHub Actions workflows, see [create-release](https://github.com/replicatedhq/replicated-actions/tree/main/create-release).
+Add a job that creates and promotes a release to a temporary channel. This allows the release to be installed for testing in the next step. See the [release create](/reference/replicated-cli-release-create) Replicated CLI command.
 
 Consider the following requirements and recommendations:
 
@@ -319,52 +236,32 @@ Consider the following requirements and recommendations:
 
 * For releases that will be promoted to a customer-facing channel such as Beta or Stable, Replicated recommends that the version label for the release matches the tag that triggered the release workflow. For example, if the tag `1.0.0-beta.1` was used to trigger the workflow, then the version label for the release is also `1.0.0-beta.1`.
 
-### Create cluster matrix, deploy, and test {#rel-deploy}
+### Create a test environment, deploy, and test {#rel-deploy}
 
-Add a job with the following steps to provision clusters with CMX, deploy the release to the clusters, and run tests:
+Add a job with the following steps to create test environments with CMX, install the release, and run tests:
 
-1. Create a temporary customer for installing the release. See the [customer create](/reference/replicated-cli-customer-create) Replicated CLI command. Or, for GitHub Actions workflows, see the [create-customer](https://github.com/replicatedhq/replicated-actions/tree/main/create-customer) action.
+1. Create a temporary customer that is assigned to the temporary channel. For Embedded Cluster installations, include the `--embedded-cluster-download` flag. See the [`customer create`](/reference/replicated-cli-customer-create) Replicated CLI command.
 
-1. Use CMX to create a matrix of different Kubernetes cluster distributions and versions to run tests against. See the [cluster create](/reference/replicated-cli-cluster-create) Replicated CLI command. Or, for GitHub Actions workflows, see the [create-cluster](https://github.com/replicatedhq/replicated-actions/tree/main/create-cluster) action.
+1. Create the test environments and install the release:
 
-   Consider the following recommendations:
+    * **Helm installations in existing clusters:** Create a matrix of Kubernetes distributions and versions with the [`cluster create`](/reference/replicated-cli-cluster-create) command. For each cluster, get its kubeconfig with [`cluster kubeconfig`](/reference/replicated-cli-cluster-kubeconfig), then install the release with the Helm CLI. See [Install with Helm](/vendor/install-with-helm).
 
-     * For release workflows, Replicated recommends that you run tests against multiple clusters of different Kubernetes distributions and versions. To help build the matrix, you can review the most common Kubernetes distributions and versions used by your customers on the **Customers > [Customer Name] > Reporting** page in the Replicated vendor portal. For more information, see [Customer Reporting](/vendor/customer-reporting).
+        To choose the distributions and versions for the matrix:
 
-     * When using the Replicated CLI, a list of representative customer instances can be obtained using the `api get` command. For example, `replicated api get /v3/app/[APP_ID]/cluster-usage | jq .` You can further filter these results by `channel_id`, `channel_sequence`, and `version_label`.
-     
-     * GitHub Actions users can also use the `get-customer-instances` action to automate the creation of a cluster matrix based on the distributions of clusters where instances of your application are installed and running. For more information, see the [example workflow](https://github.com/replicatedhq/replicated-actions/blob/main/example-workflows/development-dynamic.yaml) that makes use of [get-customer-instances](https://github.com/replicatedhq/replicated-actions/tree/main/get-customer-instances) in GitHub. 
+        * Run [`cluster versions`](/reference/replicated-cli-cluster-versions) to list the distributions and versions that CMX currently offers.
+        * Review the distributions and versions that your customers use on the **Customers > [Customer Name] > Reporting** page in the Vendor Portal. See [Customer Reporting](/vendor/customer-reporting). Or, get them from the Vendor API with `replicated api get /v3/app/APP_ID/cluster-usage`. You can filter the results by `channel_id`, `channel_sequence`, and `version_label`.
 
-   The following example shows creating a matrix of clusters of different distributions and versions using GitHub Actions:
+    * **Embedded Cluster installations:** Create a VM with the [`vm create`](/reference/replicated-cli-vm-create) command. On the VM, download the installation assets for the temporary customer and run a headless installation with the `--headless` and `--yes` flags. To test an upgrade, promote a second release to the channel and run a headless upgrade on the same VM. See [Install using the CLI (headless)](/embedded-cluster/v3/installing-embedded#install-using-the-cli-headless) and [Headless upgrade](/embedded-cluster/v3/updating-embedded#headless-upgrade). For a complete example, see [Install SlackerNews with Embedded Cluster from the command line](/vendor/tutorial-embedded-cluster-automation).
 
-    ```yaml
-    # github actions cluster matrix example
-
-    compatibility-matrix-example:
-      runs-on: ubuntu-22.04
-      strategy:
-        matrix:
-          cluster:
-            - {distribution: kind, version: "1.25.3"}
-            - {distribution: kind, version: "1.26.3"}
-            - {distribution: eks, version: "1.26"}
-            - {distribution: gke, version: "1.27"}
-            - {distribution: openshift, version: "4.13.0-okd"} 
-    ```
-
-1. For each cluster created, use the cluster's kubeconfig to update Kubernetes context and then install the target application in the cluster. For more information about accessing the kubeconfig for clusters created with CMX, see [cluster kubeconfig](/reference/replicated-cli-cluster-kubeconfig).
-
-  For more information about installing in an existing cluster, see:
-  * [Installing with Helm](/vendor/install-with-helm)
-  * [Online Installation in Existing Clusters with KOTS](/enterprise/installing-existing-cluster)
+        To run commands on the VM from the pipeline, generate an SSH key in the job and pass its public key to `vm create` with the `--ssh-public-key` flag. CMX creates a Linux user on the VM named after the part of the key's comment before the `@`. Pass that name to [`vm ssh-endpoint`](/reference/replicated-cli-vm-ssh-endpoint) with the `--username` flag to get the address to connect to.
 
 1. Run tests, such as integration, smoke, and canary tests. For more information about recommended types of tests to run, see [Best Practices and Recommendations](/vendor/ci-overview#best-practices-and-recommendations) in _About Integrating with CI/CD_.
 
-1. Delete the cluster when the tests complete. See the [cluster rm](/reference/replicated-cli-cluster-rm) Replicated CLI command. Or, for GitHub Actions workflows, see the [remove-cluster](https://github.com/replicatedhq/replicated-actions/tree/main/remove-cluster) action.
+1. Remove the clusters or VMs when the tests complete. See the [`cluster rm`](/reference/replicated-cli-cluster-rm) and [`vm rm`](/reference/replicated-cli-vm-rm) Replicated CLI commands.
 
 ### Promote to a shared channel {#rel-promote}
 
-Add a job that promotes the release to a shared internal-only or customer-facing channel, such as the default Unstable, Beta, or Stable channel. See the [release promote](/reference/replicated-cli-release-promote) Replicated CLI command. Or, for GitHub Actions workflows, see the [promote-release](https://github.com/replicatedhq/replicated-actions/tree/main/promote-release) action.
+Add a job that promotes the release to a shared internal-only or customer-facing channel, such as the default Unstable, Beta, or Stable channel. See the [release promote](/reference/replicated-cli-release-promote) Replicated CLI command.
 
 Consider the following requirements and recommendations:
 
@@ -380,7 +277,7 @@ Consider the following requirements and recommendations:
 
 Finally, add a job that archives the temporary customer and then the temporary channel that you created. This ensures that these artifacts are removed from your Replicated team and that they do not have to be manually archived after the release is promoted. Configure the job to run even when an earlier job fails or the workflow is canceled, so that failed runs don't leave a channel and customer behind.
 
-See the [customer archive](/reference/replicated-cli-customer-archive) and [channel rm](/reference/replicated-cli-channel-rm) Replicated CLI commands. Or, for GitHub Actions workflows, see the [archive-customer](https://github.com/replicatedhq/replicated-actions/tree/main/archive-customer) and [archive-channel](https://github.com/replicatedhq/replicated-actions/tree/main/archive-channel) actions.
+See the [customer archive](/reference/replicated-cli-customer-archive) and [channel rm](/reference/replicated-cli-channel-rm) Replicated CLI commands.
 
 For more information, see [Clean up CI resources](#cleanup).
 
