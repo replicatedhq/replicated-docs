@@ -50,6 +50,38 @@ To inspect a support bundle:
 
    [View larger version of this image](/images/support.png)
 
+## Upload a support bundle with the Vendor API {#upload-api}
+
+To upload a bundle from a script, such as a CI pipeline that collects bundles from test installations, use the Vendor API. Uploading requires a Vendor API token with the `team/support-issues/write` RBAC policy. For more information about API tokens, see [Using Vendor API v3](/reference/vendor-api-using).
+
+The following steps use the Replicated CLI and `jq`. To install the CLI and give it your token, see [Authenticate](/reference/replicated-cli-installing#auth) in _Install the Replicated CLI_.
+
+To upload a support bundle with the Vendor API:
+
+1. Get an upload URL and a bundle ID:
+
+   ```bash
+   UPLOAD=$(replicated api get /v3/supportbundle/upload-url)
+   BUNDLE_ID=$(echo "$UPLOAD" | jq -r .bundleId)
+   ```
+
+1. Upload the bundle file to the URL:
+
+   ```bash
+   curl --fail -X PUT --upload-file support-bundle.tar.gz "$(echo "$UPLOAD" | jq -r .url)"
+   ```
+
+   The upload URL expires about two minutes after you request it, so upload the file right away. If the upload fails, repeat the first step to get a new upload URL and bundle ID, then upload again before you continue.
+
+1. Link the uploaded bundle to your application. Set `APP_ID` to the ID of the application. To get application IDs, run `replicated app ls`.
+
+   ```bash
+   APP_ID=YOUR_APP_ID
+   replicated api post /v3/supportbundle/$BUNDLE_ID/uploaded --body "{\"app_id\": \"$APP_ID\"}"
+   ```
+
+   The bundle appears on the **Troubleshoot** page, and the Vendor Portal analyzes it.
+
 ## Inspect a support bundle locally with sbctl {#sbctl}
 
 If you are comfortable working in a Kubernetes cluster, sbctl can be a fast way to answer questions about a bundle using commands you already know. sbctl serves a support bundle through a local Kubernetes API server, so `kubectl` returns the state of the cluster at the moment the bundle was collected. It is also a good way to run the same checks across several bundles from a script.
@@ -117,3 +149,11 @@ Deleting a support bundle is permanent and cannot be undone. If the bundle was s
 ### Delete with the Vendor API
 
 To delete a bundle programmatically, such as for bulk cleanup or as part of an automated data-retention workflow, use the [deleteSupportBundle](https://replicated-vendor-api.readme.io/reference/deletesupportbundle) endpoint. This requires a Vendor API token with the `team/support-issues/write` RBAC policy and the ID of the bundle you want to delete. For more information about API tokens, see [Using Vendor API v3](/reference/vendor-api-using).
+
+To get bundle IDs, list the bundles for an application, customer, or instance. For example, to list the bundles for a customer:
+
+```bash
+replicated api get '/v3/supportbundles?selectorType=customer&selector=CUSTOMER_ID'
+```
+
+To list the bundles for an application or instance, set `selectorType` to `app` or `instance` and `selector` to its ID. The response lists the bundles in a `bundles` array. To print only the bundle IDs, add `| jq -r '.bundles[].id'` to the command.
