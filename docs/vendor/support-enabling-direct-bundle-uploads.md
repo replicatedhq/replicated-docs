@@ -15,11 +15,13 @@ For more information on how your customer can use this feature, see [Generate Su
 Direct bundle uploads are disabled by default. To enable this feature for your customer:
 
 1. Log in to the Vendor Portal and navigate to your customer's **Manage Customer** page.
-1. Under the **License options** section, check the **Support Bundle Upload Enabled** option. For KOTS installations, the customer must also have **KOTS Install Enabled** checked.
+1. Under the **License options** section, check the **Support Bundle Upload Enabled** option.
    <img alt="Customer license options: configure direct support bundle upload" src="/images/configure-direct-support-bundle-upload.png" width="400px"/>
 
    [View a larger version of this image](/images/configure-direct-support-bundle-upload.png)
 1. Click **Save**.
+
+To enable support bundle uploads with the Replicated CLI, run `replicated customer update --customer CUSTOMER_ID --support-bundle-upload`, where `CUSTOMER_ID` is the customer ID.
 
 ### Limitations
 
