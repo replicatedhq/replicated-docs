@@ -1,0 +1,27 @@
+docs/partials/getting-started/_enterprise-portal.mdx
+  s_c1f97a4d37838d::t_1e8c16af40933f 5,13
+docs/vendor/enterprise-portal-about.mdx
+  s_c1f97a4d37838d::t_43d3ea7fd21600 38-39
+docs/vendor/enterprise-portal-v2-access.mdx
+  s_c1f97a4d37838d::t_359d6b560e8bd7 69
+docs/vendor/enterprise-portal-v2-use.mdx
+  s_c1f97a4d37838d::t_e2745269c98ce4 15
+docs/vendor/enterprise-portal-v2-vendor-api-automation.mdx
+  s_c1f97a4d37838d::t_1fe7985042333b 252
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b74395a440ede3e6855bbb22e20749acf7e4eb2e",
+  "prompts": {},
+  "sessions": {
+    "s_c1f97a4d37838d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_c1f97a4d37838d",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
