@@ -96,7 +96,7 @@ additional information can be provided.
   * Hosted or SaaS editions of your application that run one installation per tenant. Create one customer for each tenant so that each installation has its own license, entitlements, and instance data. To create tenants from your own signup or billing flow, see [Automate customer management](/vendor/licenses-automate-customer-management).
   * Dedicated environments that you host and operate for a single enterprise customer.
 
-Except Community licenses, the license type is used solely for reporting purposes and a customer's access to your application is not affected by the type that you assign. You can change the type of a license at any time in the Vendor Portal. For example, if a customer upgraded from a trial to a paid account, then you could change their license type from Trial to Paid for reporting purposes.  
+Except Community licenses, the license type is used solely for reporting purposes and a customer's access to your application is not affected by the type that you assign. You can change the type of a license at any time in the Vendor Portal or with `replicated customer update --type`. For example, if a customer upgraded from a trial to a paid account, then you could change their license type from Trial to Paid for reporting purposes.  
 
 ### Built-in and custom license fields
 
@@ -140,7 +140,7 @@ For more information, see [Update Licenses in the Admin Console](/enterprise/upd
 
 ### Air gap installations with Replicated installers
 
-Air gap installations cannot reach the Vendor Portal, so license changes are not synced automatically. After you update the license fields in the Vendor Portal, send the customer the updated license file, or instruct them to download it from the Download Portal or the Enterprise Portal.
+Air gap installations cannot reach the Vendor Portal, so license changes are not synced automatically. After you update the license fields, send the customer the updated license file, or instruct them to download it from the Download Portal or the Enterprise Portal. To download the license file, see [Download customer licenses](/vendor/licenses-download).
 
 The customer then uploads the license file to the Admin Console and deploys the change. This redeploys the application version that is already installed, using the updated license. It does not upgrade the application to a newer release, and it does not require a new air gap bundle.
 

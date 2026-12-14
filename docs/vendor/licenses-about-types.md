@@ -10,7 +10,7 @@ Community licenses are supported for applications that are installed with Embedd
 
 ## Upgrade a community user to another license type {#upgrade}
 
-To move a community user to a paid or trial license, change the license type of their customer in the Vendor Portal. The installation keeps its license and doesn't need a reinstall. How the customer applies the new type depends on the installer:
+To move a community user to a paid or trial license, change the license type of their customer in the Vendor Portal or with `replicated customer update --type`. The installation keeps its license and doesn't need a reinstall. How the customer applies the new type depends on the installer:
 
 * **KOTS, kURL, and Embedded Cluster v2:** Sync the license, then deploy the new **License Change** version. See [Update licenses in the Admin Console](/enterprise/updating-licenses).
 * **Embedded Cluster v3:** Refresh the license. This redeploys the current application version with the saved configuration. See [Refresh the license](/embedded-cluster/v3/embedded-manage-nodes#refresh-license).
@@ -27,7 +27,7 @@ exceptions:
 
 * Community license users are not supported by the Replicated Support team.
 * Community licenses don't support air gap installations with Embedded Cluster, KOTS, or kURL. You can still enable the **Helm CLI Air Gap Instructions** install option for a community license. This option only shows customers instructions for relocating the application images to their own registry, instead of pulling them from the Replicated registry during the Helm installation. For more information, see [Manage install types for a license](licenses-install-types).
-* Community licenses can't include an expiration date. To stop a community license from being used to install, update, or pull images, change its license type to Trial or Paid and set an expiration date.
+* Community licenses can't include an expiration date. To stop a community license from being used to install, update, or pull images, change its license type to Trial or Paid and set an expiration date. With the Replicated CLI, use the `--type` and `--expires-at` flags of `replicated customer update`.
 
 ## Community license Admin Console branding
 

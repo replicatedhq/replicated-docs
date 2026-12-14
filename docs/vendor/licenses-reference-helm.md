@@ -46,7 +46,7 @@ To check entitlements before installation:
 
 1. Create or edit a customer to use for testing:
 
-   1. In the Vendor Portal, click **Customers**. Select a customer and click the **Manage customer** tab. Alternatively, click **+ Create customer** to create a new customer. For more information, see [Create and Manage Customers](/vendor/releases-creating-customer).
+   1. In the Vendor Portal, click **Customers**. Select a customer and click the **Manage customer** tab. Alternatively, click **+ Create customer** to create a new customer. You can also use the Replicated CLI `replicated customer create` and `replicated customer update` commands. For more information, see [Create and Manage Customers](/vendor/releases-creating-customer).
 
    1. Edit the built-in license fields or add custom fields for the customer. For example, you can set a license expiration date in the **Expiration policy** field. Or, you can create a custom field that limits the number of nodes a user is permitted in their cluster. For more information, see [Manage Customer License Fields](/vendor/licenses-adding-custom-fields).
 
@@ -58,7 +58,7 @@ To check entitlements before installation:
    
    1. Package your Helm chart and its dependencies into a `.tgz` chart archive. See [Package a Helm Chart for a Release](helm-install-release).
    
-   1. Add the `.tgz` archive to a release and promote to a development channel, such as Unstable. See [Manage Releases with the Vendor Portal](/vendor/releases-creating-releases).
+   1. Add the `.tgz` archive to a release and promote to a development channel, such as Unstable. See [Manage Releases with the Vendor Portal](/vendor/releases-creating-releases) or [Manage Releases with the CLI](/vendor/releases-creating-cli).
    
    1. Install in a development environment using the license ID for the test customer that you created. See [Install with Helm](install-with-helm).
 
@@ -89,4 +89,4 @@ If a workload references the Secret, make sure that its pods can start when the 
 Consider the following when you deliver sensitive values with license fields:
 
 * License field values are not encrypted. They are stored in cleartext in the license file, and they are stored unencrypted in the Helm release data in the cluster. The Password field type masks the value only in the UI, and the Hidden setting only hides the field from your customer in the UI. For more information about field types, see [Manage customer license fields](/vendor/licenses-adding-custom-fields).
-* The Secret is updated only when the customer deploys a new version. To rotate the value, update the license field in the Vendor Portal. The new value reaches the cluster the next time the customer pulls the chart and upgrades.
+* The Secret is updated only when the customer deploys a new version. To rotate the value, update the license field in the Vendor Portal or with the Vendor API. See [Update custom license field values](/vendor/licenses-automate-customer-management#update-custom-license-field-values) in _Automate customer management_. The new value reaches the cluster the next time the customer pulls the chart and upgrades.
