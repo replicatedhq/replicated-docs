@@ -311,6 +311,12 @@ To scope a registry to specific applications:
 
 When you add a registry with the Replicated CLI, use the `--app-ids` flag with a comma-separated list of application IDs to scope it to specific applications. To get application IDs, run `replicated app ls`. For more information, see [registry add](/reference/replicated-cli-registry-add).
 
+To change the scope of an existing registry with the Vendor API, run the following command, where `REGISTRY_SLUG` is the slug of the registry. To allow all applications, set `appIds` to `[]`. The registry's other settings and credentials don't change. To get registry slugs, run `replicated registry ls`.
+
+```bash
+replicated api put /v3/external_registry/REGISTRY_SLUG --body '{"appIds": ["APP_ID"]}'
+```
+
 ## Duplicate a registry
 
 You can duplicate an existing registry. This can be useful when you want to add an external registry with the same credentials, but change the proxy URI to use the `/name/` instead of the full upstream endpoint. 
@@ -328,6 +334,21 @@ To duplicate an existing external registry:
 1. For **App access**, specify the application or applications that have access to the images in this registry. 
 
 1. Click **Save**.
+
+To duplicate a registry with the Vendor API, create a registry with the same provider, endpoint, auth type, and username as the original, and a new `slug`. Set `originalSlug` to the slug of the original registry and `copyPassword` to `true` to reuse its password.
+
+```bash
+replicated api post /v3/external_registry --body '{
+  "provider": "dockerhub",
+  "endpoint": "index.docker.io",
+  "authType": "token",
+  "username": "USERNAME",
+  "slug": "NEW_REGISTRY_NAME",
+  "originalSlug": "index.docker.io",
+  "copyPassword": true,
+  "appIds": ["APP_ID"]
+}'
+```
 
 ## View pull activity
 
