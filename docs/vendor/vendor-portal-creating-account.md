@@ -1,6 +1,6 @@
 # Create a vendor account
 
-To get started with Replicated, you must create a Replicated vendor account. When you create your account, you are also prompted to create an application. To create additional applications in the future, log in to the Replicated Vendor Portal and select **Create new app** from the Applications drop-down list.
+To get started with Replicated, you must create a Replicated vendor account. When you create your account, you are also prompted to create an application. To create additional applications in the future, log in to the Replicated Vendor Portal and select **Create new app** from the Applications drop-down list, or, after you install and log in to the Replicated CLI, run `replicated app create NAME`. See [Install the Replicated CLI](/reference/replicated-cli-installing).
 
 To create a vendor account:
 

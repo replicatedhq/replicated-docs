@@ -244,6 +244,8 @@ When a policy document has conflicting rules, the behavior is predictable. For m
 
   - To get the channel ID, click **Channels** in the Vendor Portal. Then click the Release History link for the channel that you want to limit access to. The channel ID displays in your browser URL.
 
+  - With the Replicated CLI, run `replicated app ls` to get the application ID and `replicated channel ls` to get channel IDs.
+
 ## Rule order
 
 When a resource name appears in both the `allowed` and `denied` arrays of a policy, defined rules determine which rule applies.
@@ -255,7 +257,7 @@ The most specific rule definition is always applied, when compared with less spe
 
 ### Example: No access to stable channel
 
-In the following example, a policy grants access to promote releases to any channel except the Stable channel. It uses the rule pattern `kots/app/[:appId]/channel/[:channelId]/promote`. Note that you specify the channel ID, rather than the channel name. To find the channel ID, go to the Vendor Portal **Channels** page and click the **Settings** icon for the target channel.
+In the following example, a policy grants access to promote releases to any channel except the Stable channel. It uses the rule pattern `kots/app/[:appId]/channel/[:channelId]/promote`. Note that you specify the channel ID, rather than the channel name. To find the channel ID, go to the Vendor Portal **Channels** page and click the **Settings** icon for the target channel, or run `replicated channel ls`.
 
 ```json
 {
