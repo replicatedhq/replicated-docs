@@ -6,7 +6,9 @@ Replicated uses redundancy and a cloud-native architecture in support of availab
 
 To ensure availability and continuity of necessary vendor data, Replicated uses a cloud-native architecture. This cloud-native architecture includes clustering and network redundancies to eliminate single point of failure.
 
-Replicated stores vendor data in Amazon Web Services (AWS) S3 buckets and in databases managed by Replicated on Latitude.sh infrastructure. Data stored in the AWS S3 buckets includes registry images and air gap build data.
+Replicated stores vendor data in databases and in Amazon Web Services (AWS) S3 buckets. Replicated manages databases on Latitude.sh infrastructure and can also use managed databases from PlanetScale. For hosting locations, see [Infrastructure and hosting](/vendor/policies-infrastructure-and-subprocessors#replicated-infrastructure-providers).
+
+The S3 buckets store registry images and air gap build data.
 
 The following diagram shows the flow of air gap build data and registry images from vendors to enterprise customers.
 

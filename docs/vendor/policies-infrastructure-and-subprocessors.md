@@ -28,6 +28,7 @@ Replicated might use the entities in the following sections to deliver our produ
 | Oracle Cloud Infrastructure | Optional CMX clusters | United States | Hosts optional [OKE clusters](/vendor/testing-supported-clusters#oke-deprecated) that vendors create with Compatibility Matrix (CMX). |
 | Latitude.sh | Various IaaS | United States | Vendor Portal, registry, API, and supporting infrastructure services. |
 | Hetzner | Dedicated servers | Finland, United States | Dedicated servers used by Compatibility Matrix (CMX) and SecureBuild. |
+| PlanetScale | Managed database hosting | United States | |
 | Cloudflare | Network security, DDoS mitigation, DNS | United States | |
 | Datadog | Performance monitoring | United States | |
 
@@ -64,4 +65,4 @@ Replicated might use the entities in the following sections to deliver our produ
 | Google Workspace | Email, calendar, docs/drive | United States | |
 | Attio | Customer and sales relationship management | United States | |
 
-Last modified November 30, 2026
+Last modified December 12, 2026
