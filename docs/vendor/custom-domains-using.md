@@ -72,6 +72,8 @@ The new Enterprise Portal is the exception. It manages its own domains from **En
 
 You can configure Replicated Embedded Cluster to use your custom domains for the Replicated proxy registry and Replicated app service. For more information about Embedded Cluster, see [Embedded Cluster Overview](/embedded-cluster/v3/embedded-overview).
 
+Set your custom domains in the Embedded Cluster Config even if you set a default domain or assign domains to channels. The license included in the Embedded Cluster download uses the domains from the Embedded Cluster Config, or the default Replicated domains if the Config does not set them. In Embedded Cluster v2, Embedded Cluster and the Admin Console also use only the domains in the Embedded Cluster Config. For more information, see [domains](/embedded-cluster/v3/embedded-config#domains) in _Embedded Cluster Config_, or [domains](/embedded-cluster/v2/embedded-config#domains) for Embedded Cluster v2.
+
 To configure Embedded Cluster to use your custom domains for the proxy registry and app service:
 
 1. In the [Embedded Cluster Config](/embedded-cluster/v3/embedded-config) spec for your application, add `domains.proxyRegistryDomain` and `domains.replicatedAppDomain`. Set each field to your custom domain for the given service.
@@ -101,7 +103,7 @@ When you set a custom domain as the default, it is used by default for all new r
 Only releases that are promoted to a channel _after_ you set a default domain use the new default domain. Any existing releases that were promoted before you set the default continue to use the same domain that they used previously.
 
 :::note
-In Embedded Cluster installations, the KOTS Admin Console will use the domains specified in the `domains.proxyRegistryDomain` and `domains.replicatedAppDomain` fields of the Embedded Cluster Config when making requests to the proxy registry and app service, regardless of the default domain or the domain assigned to the given release channel. For more information about using custom domains in Embedded Cluster installations, see [Configure Embedded Cluster to Use Custom Domains](#ec) above.
+For Embedded Cluster installations, also set your custom domains in the Embedded Cluster Config. For more information about custom domains in Embedded Cluster, see [Configure Embedded Cluster to use custom domains](#ec) in this document.
 :::
 
 To set a custom domain as the default:
@@ -121,7 +123,7 @@ Assigning a domain to a release channel is useful when you need to override eith
 * You need to test a domain in a development environment before you set the domain as the default for all channels.
 
 :::note
-In Embedded Cluster installations, the KOTS Admin Console will use the domains specified in the `domains.proxyRegistryDomain` and `domains.replicatedAppDomain` fields of the Embedded Cluster Config when making requests to the proxy registry and app service, regardless of the default domain or the domain assigned to the given release channel. For more information about using custom domains in Embedded Cluster installations, see [Configure Embedded Cluster to Use Custom Domains](#ec) above.
+For Embedded Cluster installations, also set your custom domains in the Embedded Cluster Config. For more information about custom domains in Embedded Cluster, see [Configure Embedded Cluster to use custom domains](#ec) in this document.
 :::
 
 To assign a custom domain to a channel:

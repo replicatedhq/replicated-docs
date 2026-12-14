@@ -32,6 +32,8 @@ You can configure custom domains for the following services:
 
 - **Replicated registry:** Images and Helm charts can be pulled from the Replicated registry. By default, the Replicated registry uses the domain `registry.replicated.com`. Replicated recommends using a CNAME such as `registry.{your app name}.com`.
 
+For Embedded Cluster installations, also set your custom domains in the Embedded Cluster Config. For more information, see [Configure Embedded Cluster to use custom domains](custom-domains-using#ec) in _Use custom domains_.
+
 ## Limitations
 
 Using custom domains has the following limitations:
