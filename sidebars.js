@@ -75,6 +75,7 @@ const sidebars = {
       items: [
         "vendor/ci-overview",
         "vendor/ci-workflows",
+        "vendor/ci-example-embedded-cluster",
         "vendor/ci-workflows-github-actions",
       ],
     },

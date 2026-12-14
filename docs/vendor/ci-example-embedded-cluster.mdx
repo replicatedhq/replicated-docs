@@ -1,0 +1,149 @@
+# Example: Test Embedded Cluster installations in CI
+
+This topic provides an example CI workflow that tests a release with Replicated Embedded Cluster. The workflow installs the release on a Replicated Compatibility Matrix (CMX) VM, tests it, upgrades it to a second release, tests it again, and then removes everything that it created.
+
+## About this example
+
+The example is a GitHub Actions workflow, but every step runs Replicated CLI commands in a shell. To use it on another CI/CD platform, run the same commands in that platform's jobs. For more information about the workflows that this example implements, see the Embedded Cluster steps in [Recommended CI/CD workflows](ci-workflows).
+
+The workflow does the following:
+
+1. Installs the Replicated CLI.
+1. Creates a channel, a release, and a customer for the run. Each is named after the run, so that runs don't collide and you can find anything that a run leaves behind.
+1. Creates a CMX VM with an SSH key that the workflow generates.
+1. Downloads the installation assets for the customer onto the VM and runs a headless installation.
+1. Tests the installation.
+1. Promotes a second release to the channel, runs a headless upgrade, and tests again.
+1. Removes the VM and archives the customer and the channel, even when an earlier step fails.
+
+## Prerequisites
+
+To use this example, you need:
+
+* A Replicated CLI token for a service account whose RBAC policy allows the workflow's commands. For more information about setting up the service account, see [Set up credentials for CI/CD](ci-workflows#credentials) in _Recommended CI/CD workflows_. Store the token as a GitHub Actions secret named `REPLICATED_API_TOKEN`.
+* Your application slug, stored as a GitHub Actions variable named `REPLICATED_APP`.
+* A `manifests` directory in your repository that contains your release files, including an [Embedded Cluster Config](/embedded-cluster/v3/embedded-config).
+* A `configvalues.yaml` file in the root of your repository with the values for your application's configuration fields. For more information about the file format, see [ConfigValues](/reference/custom-resource-configvalues).
+* CMX credits. For more information about credits, see [Billing and credits](/vendor/testing-about#billing-and-credits) in _About CMX_.
+
+## Workflow
+
+```yaml
+name: embedded-cluster-test
+
+on:
+  workflow_dispatch:
+
+env:
+  REPLICATED_API_TOKEN: ${{ secrets.REPLICATED_API_TOKEN }}
+  REPLICATED_APP: ${{ vars.REPLICATED_APP }}
+  RUN_NAME: ci-${{ github.run_id }}
+
+jobs:
+  test-embedded-cluster:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the Replicated CLI
+        run: |
+          version=$(curl -s https://api.github.com/repos/replicatedhq/replicated/releases/latest \
+            | grep -m1 -Po '"tag_name":\s*"v\K[^"]+')
+          curl -Ls \
+            "https://github.com/replicatedhq/replicated/releases/download/v${version}/replicated_${version}_linux_amd64.tar.gz" \
+            -o replicated.tar.gz
+          tar xf replicated.tar.gz replicated && rm replicated.tar.gz
+          sudo mv replicated /usr/local/bin/replicated
+
+      - name: Create a channel, release, and customer for this run
+        run: |
+          replicated channel create --name "$RUN_NAME"
+          replicated release create --yaml-dir manifests --promote "$RUN_NAME" \
+            --version "1.0.${{ github.run_number }}"
+          replicated customer create --name "$RUN_NAME" --channel "$RUN_NAME" \
+            --type dev --embedded-cluster-download
+          license_id=$(replicated customer ls --output json \
+            | jq -r --arg name "$RUN_NAME" '.[] | select(.name==$name) | .installationId')
+          echo "::add-mask::$license_id"
+          echo "LICENSE_ID=$license_id" >> "$GITHUB_ENV"
+
+      - name: Create a VM
+        run: |
+          ssh-keygen -t ed25519 -C ci@runner -f ci_key -N ""
+          replicated vm create --name "$RUN_NAME" --distribution ubuntu --version 24.04 \
+            --instance-type r1.small --disk 50 --ttl 2h --wait 15m \
+            --ssh-public-key ci_key.pub
+          endpoint=$(replicated vm ssh-endpoint "$RUN_NAME" --username ci)
+          hostport=${endpoint#ssh://ci@}
+          echo "VM_HOST=${hostport%:*}" >> "$GITHUB_ENV"
+          echo "VM_PORT=${hostport##*:}" >> "$GITHUB_ENV"
+
+      - name: Install with Embedded Cluster
+        run: |
+          scp -i ci_key -P "$VM_PORT" -o StrictHostKeyChecking=no \
+            configvalues.yaml ci@"$VM_HOST":configvalues.yaml
+          ssh -i ci_key -p "$VM_PORT" -o StrictHostKeyChecking=no ci@"$VM_HOST" bash -s <<EOF
+          set -euo pipefail
+          mkdir install && cd install
+          curl -f "https://replicated.app/embedded/$REPLICATED_APP/$RUN_NAME" \
+            -H "Authorization: $LICENSE_ID" -o assets.tgz
+          tar -xzf assets.tgz
+          sudo ./$REPLICATED_APP install --license license.yaml --headless --yes \
+            --config-values ../configvalues.yaml --installer-password "$RUN_NAME"
+          EOF
+
+      - name: Test the installation
+        run: |
+          # Replace with your own tests. This checks that the application responds on port 80.
+          ssh -i ci_key -p "$VM_PORT" -o StrictHostKeyChecking=no ci@"$VM_HOST" \
+            'for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost/ && exit 0; sleep 10; done; exit 1'
+
+      - name: Promote a second release and upgrade
+        run: |
+          replicated release create --yaml-dir manifests --promote "$RUN_NAME" \
+            --version "1.0.${{ github.run_number }}-upgrade"
+          ssh -i ci_key -p "$VM_PORT" -o StrictHostKeyChecking=no ci@"$VM_HOST" bash -s <<EOF
+          set -euo pipefail
+          mkdir upgrade && cd upgrade
+          curl -f "https://replicated.app/embedded/$REPLICATED_APP/$RUN_NAME" \
+            -H "Authorization: $LICENSE_ID" -o assets.tgz
+          tar -xzf assets.tgz
+          sudo ./$REPLICATED_APP upgrade --license license.yaml --headless --yes
+          EOF
+
+      - name: Test the upgrade
+        run: |
+          ssh -i ci_key -p "$VM_PORT" -o StrictHostKeyChecking=no ci@"$VM_HOST" \
+            'for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost/ && exit 0; sleep 10; done; exit 1'
+
+      - name: Clean up
+        if: ${{ always() }}
+        run: |
+          replicated vm rm "$RUN_NAME" || echo "No VM to remove"
+          replicated customer archive "$RUN_NAME" || echo "No customer to archive"
+          replicated channel rm "$RUN_NAME" || echo "No channel to archive"
+```
+
+## How the workflow works
+
+Note the following about the steps in the workflow:
+
+* **Run names:** `RUN_NAME` includes the GitHub Actions run ID, so every run creates its own channel, customer, and VM. If a run leaves anything behind, you can find it by name. For more information about naming, see [Name CI resources consistently](ci-workflows#cleanup-naming) in _Recommended CI/CD workflows_.
+
+* **License ID:** The workflow reads the customer's license ID from `customer ls` and masks it in the logs, because the license ID authorizes downloads for the customer.
+
+* **SSH access:** The workflow generates an SSH key and passes the public key to `vm create`. CMX creates a Linux user on the VM named after the part of the key's comment before the `@`, which is `ci` in this example. The workflow passes that name to `vm ssh-endpoint` with the `--username` flag to get the address to connect to.
+
+* **Installation and upgrade:** The workflow downloads the installation assets for the customer's channel, which contain the latest release on the channel and the customer's license. The `install` and `upgrade` commands use the `--headless` and `--yes` flags so that they run without prompts. For more information, see [Install using the CLI (headless)](/embedded-cluster/v3/installing-embedded#install-using-the-cli-headless) and [Upgrade using the CLI (headless)](/embedded-cluster/v3/updating-embedded#upgrade-using-the-cli-headless).
+
+* **Tests:** The test steps only check that the application responds on port 80 of the VM. Replace them with your own tests.
+
+* **Cleanup:** The cleanup step runs even when an earlier step fails, so that failed runs don't leave a VM, customer, or channel behind. Each command reports when there's nothing to remove instead of failing the step, because an earlier failure might have stopped the workflow before it created that resource. The VM also has a two-hour TTL as a fallback. For more information about cleanup, see [Clean up CI resources](ci-workflows#cleanup) in _Recommended CI/CD workflows_.
+
+## Adapt the example
+
+* **Triggers:** The example runs only when you start it manually. To run it on commits or tags, change the `on` section. For more information about triggers, see [Define workflow triggers](ci-workflows#rel-triggers) in _Recommended CI/CD workflows_.
+
+* **Other CI/CD platforms:** Store the token and application slug in your platform's secrets and variables, and run the same commands in its jobs. Configure the cleanup job to run even when earlier jobs fail.
+
+* **Learning the steps by hand:** To run the same installation steps yourself, see [Install SlackerNews with Embedded Cluster from the command line](/vendor/tutorial-embedded-cluster-automation).
