@@ -19,6 +19,8 @@ The Replicated platform does not store long-lived AWS credentials. The proxy reg
 
 Create an OpenID Connect identity provider in AWS IAM that trusts the Replicated vendor API.
 
+The following steps use the issuer URL and thumbprint shown in the Vendor Portal. To get these values with the Vendor API instead, run `replicated api get /v3/external_registry/iam`. The response includes `issuer_url`, `audience`, and `thumbprint`.
+
 1. In the AWS Console, go to **IAM > Identity providers**.
 1. Click **Add provider**.
 1. Select **OpenID Connect**.

@@ -440,3 +440,19 @@ The **Daily egress** section charts the current application's egress for each UT
 :::note
 To get alerted when your monthly registry egress reaches a configured volume, use the **Egress Threshold Reached** notification event. For more information, see [Event types and filters](/reference/notifications-events-filters#egress-threshold-reached).
 :::
+
+### Get egress with the Vendor API
+
+To get the monthly egress summary with the Vendor API, run the following command. Without `app_id`, the totals are for your whole team. To get application IDs, run `replicated app ls`.
+
+```bash
+replicated api get '/v3/registry/egress/summary?app_id=APP_ID'
+```
+
+To get the egress by customer or by day for an application, replace `summary` with `customers` or `daily`. To get a customer's egress by image, run:
+
+```bash
+replicated api get '/v3/registry/egress/images?app_id=APP_ID&customer_id=CUSTOMER_ID'
+```
+
+By default, these endpoints return the current month. Sizes are in bytes.

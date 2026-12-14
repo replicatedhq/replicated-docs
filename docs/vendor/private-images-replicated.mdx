@@ -33,6 +33,12 @@ To limit access:
 
 The card displays the selected applications. To restore team-wide customer access, select **All apps** and save. Newly added applications have access only when **All apps** is selected or you explicitly add them to the list.
 
+To set App Access with the Vendor API, run the following command, where `APP_ID` is the application whose images you want to protect and `OTHER_APP_ID` is an application whose customers can also pull them. The current application is always included. To allow all applications, set `appIds` to `[]`. To see the current setting, run `replicated api get` on the same path. To get application IDs, run `replicated app ls`.
+
+```bash
+replicated api put /v3/app/APP_ID/registry_access --body '{"appIds": ["OTHER_APP_ID"]}'
+```
+
 The setting applies to customer image and Helm chart pulls authenticated using a license ID or an Enterprise Portal service account token. It covers both direct pulls from `registry.replicated.com` and pulls through `proxy.replicated.com/registry`. Vendor pushes and pulls are unchanged.
 
 Changes apply when a customer next authenticates to the registry. Customers who already have a registry token can continue to pull until that token expires.
