@@ -54,6 +54,8 @@ To inspect a support bundle:
 
 To upload a bundle from a script, such as a CI pipeline that collects bundles from test installations, use the Vendor API. Uploading requires a Vendor API token with the `team/support-issues/write` RBAC policy. For more information about API tokens, see [Using Vendor API v3](/reference/vendor-api-using).
 
+The following steps use the Replicated CLI and `jq`. To install the CLI and give it your token, see [Authenticate](/reference/replicated-cli-installing#auth) in _Install the Replicated CLI_.
+
 To upload a support bundle with the Vendor API:
 
 1. Get an upload URL and a bundle ID:
@@ -69,12 +71,13 @@ To upload a support bundle with the Vendor API:
    curl --fail -X PUT --upload-file support-bundle.tar.gz "$(echo "$UPLOAD" | jq -r .url)"
    ```
 
-   The upload URL expires shortly after you request it, so upload the file right away. If the upload fails, request a new URL and upload again before you continue.
+   The upload URL expires about two minutes after you request it, so upload the file right away. If the upload fails, repeat the first step to get a new upload URL and bundle ID, then upload again before you continue.
 
-1. Link the uploaded bundle to your application, where `APP_ID` is the ID of the application. To get application IDs, run `replicated app ls`.
+1. Link the uploaded bundle to your application. Set `APP_ID` to the ID of the application. To get application IDs, run `replicated app ls`.
 
    ```bash
-   replicated api post /v3/supportbundle/$BUNDLE_ID/uploaded --body '{"app_id": "APP_ID"}'
+   APP_ID=YOUR_APP_ID
+   replicated api post /v3/supportbundle/$BUNDLE_ID/uploaded --body "{\"app_id\": \"$APP_ID\"}"
    ```
 
    The bundle appears on the **Troubleshoot** page, and the Vendor Portal analyzes it.
@@ -153,4 +156,4 @@ To get bundle IDs, list the bundles for an application, customer, or instance. F
 replicated api get '/v3/supportbundles?selectorType=customer&selector=CUSTOMER_ID'
 ```
 
-To list the bundles for an application or instance, set `selectorType` to `app` or `instance` and `selector` to its ID. Each bundle in the response includes its `id`.
+To list the bundles for an application or instance, set `selectorType` to `app` or `instance` and `selector` to its ID. The response lists the bundles in a `bundles` array. To print only the bundle IDs, add `| jq -r '.bundles[].id'` to the command.
