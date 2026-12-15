@@ -21,9 +21,10 @@ Customers viewing Enterprise Portal see a version dropdown in the header when th
 
 The dropdown has one entry for each set of content, not one entry per release. Releases that resolve to the same branch are combined into one entry. A pin counts as the branch it points to, so pinning a release to the branch it already resolves to does not change the dropdown. Each entry is labeled with the releases it covers, never with a branch name:
 
-- `2.1.x (3 releases)`: every release in the entry has the same major and minor version.
-- `2.1.0 to 2.2.1`: the releases span more than one minor version, for example when a release ships before its own branch exists. See [Naming your branches](#naming-your-branches).
+- `2.1.x (3 releases)`: every release in the entry has the same major and minor version, and no other entry has a release in that minor version.
+- `2.1.0 to 2.2.1`: the releases span more than one minor version, for example when a release ships before its own branch exists, or another entry also has releases in the same minor version. See [Naming your branches](#naming-your-branches).
 - `2.1.0`: the entry has a single release.
+- `2024-Q2 (+2 releases)`: the entry includes a release label that is not a valid semantic version. The label names the newest release and counts the others.
 
 To give a release its own entry, push a branch named for it or [pin](#pinning-releases-to-branches) it to a different branch.
 
@@ -112,7 +113,7 @@ In the second case, leave **Require matching content for release versions** off 
 
 The version dropdown lists only releases promoted to the customer's assigned channel, however you name your branches. For example, a customer on the Stable channel with releases `1.0.0` and `2.0.0` sees only those two releases. With a branch for each release, the dropdown has two entries. With one `1.0.0` branch that both releases resolve to, both show the same content, so the dropdown is hidden. A customer cannot open a version that is not on their channel, including by entering its URL.
 
-Local preview doesn't apply this filtering. Selecting a customer applies their entitlements, license fields, and channel to your content. The version dropdown still lists your local branches, not that customer's releases. To check which versions a specific customer sees, use **Login as customer** after you push. For more information, see [Test and preview the Enterprise Portal](/vendor/enterprise-portal-v2-access).
+In local preview, selecting a customer applies their entitlements, license fields, and channel to your content, and the version dropdown lists that customer's releases (**Customer releases**), resolved against your local branches. Switch to **Draft branches** to browse every local branch instead. Restart the preview after you change releases, channel assignments, pins, or the **Require matching content for release versions** setting. Customer releases require Replicated CLI v0.130.0 or later. To confirm what a specific customer sees in production, use **Login as customer** after you push. For more information, see [Test and preview the Enterprise Portal](/vendor/enterprise-portal-v2-access).
 
 ## Version URL
 

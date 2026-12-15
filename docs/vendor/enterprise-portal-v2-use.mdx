@@ -12,7 +12,7 @@ Customers can access the Enterprise Portal through several methods:
 
 **Invitation email:** When a vendor invites a customer user, they receive an email with an activation link. Clicking the link opens the portal and activates their account.
 
-**Magic link:** On the login page, customers enter their work email and click "Continue with email." A one-time sign-in link is sent to their inbox. No password is needed.
+**Magic link:** On the login page, customers enter their work email and click "Continue with email." A one-time sign-in link is sent to their inbox. No password is needed. If the email address has no account and no pending invitation, no email is sent, and the login page tells the person to ask a team admin for an invitation or contact their account manager.
 
 **Pending invite detection:** If a customer visits the login page and has a pending team invite they haven't accepted yet, the portal informs them about the invite and gives them the option to enter their invite code directly, rather than only showing the magic link flow.
 
@@ -57,9 +57,11 @@ Install pages show interactive, personalized instructions:
 1. The customer selects or starts a new installation from the pending installations list
 1. Configuration options (network availability, version, Kubernetes distribution) update the commands dynamically
 1. The customer copies and runs the commands in their environment
-1. After installation, they can name the instance for easy identification
+1. The customer names the installation on the install page. After the installation completes, it leaves the in-progress list and is updated from the **Instances & Updates** page
 
-The install commands are personalized to the selected installation and include the customer's specific credentials. If the customer switches installations or renames their instance, the commands update automatically.
+The install commands are personalized to the selected installation and include the customer's specific credentials. If the customer switches installations or renames the installation, the commands update automatically.
+
+An installation that is still listed but already has an instance, such as an air gap installation that hasn't been marked complete, keeps its network, registry, and version settings locked. Only its name can still change.
 
 For Helm installations of releases that contain more than one Helm chart, the charts are listed in the order determined by the `weight` property of the HelmChart custom resource. This applies to both the install and the upgrade instructions. For more information, see [Chart installation order](/vendor/install-with-helm#order) in _Install with Helm_.
 
