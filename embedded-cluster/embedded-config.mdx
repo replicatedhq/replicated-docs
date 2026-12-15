@@ -83,7 +83,19 @@ Replicated recommends that you update the version frequently to ensure that you 
 
 Kubernetes supports upgrading only one minor version at a time, and Embedded Cluster blocks any upgrade that would skip a Kubernetes minor version. When you promote a release that increases the Kubernetes minor version, Replicated recommends that you mark the release as required.
 
-Marking these releases as required leads customers through the Kubernetes minor versions in order. Customers can then upgrade to your latest release without having to plan the upgrade path themselves or run into a blocked upgrade.
+Embedded Cluster checks the Kubernetes version before an upgrade starts. If an update would skip a Kubernetes minor version, the customer can't deploy it. The Admin Console shows the update as blocked, and a command-line upgrade stops with an error. Nothing changes on the cluster, and the application keeps running on the current version. In Embedded Cluster 2.19.16 and later and 3.20.0 and later, the customer sees a message like the following:
+
+```
+This application version cannot be installed on this cluster yet.
+
+The cluster is running Kubernetes 1.36, and this version includes Kubernetes 1.38. Kubernetes can only be upgraded one minor version at a time, so this cluster needs at least 2 updates to reach this version.
+
+Contact your software vendor for the earlier application versions to install first.
+```
+
+Earlier versions show: "Before you can update to this version, you need to update to an earlier version that includes the required infrastructure update."
+
+Marking these releases as required leads customers through the Kubernetes minor versions in order, so they can upgrade to your latest release without working out the upgrade path themselves. Without required releases, customers must find and install the intermediate versions on their own, and air gap customers find out only after they move and upload a bundle they can't use.
 
 For more information about required releases, see [Required releases](/vendor/releases-about#required-releases).
 
