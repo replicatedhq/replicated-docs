@@ -9,6 +9,13 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.15-7<span data-release-version="v2026.12.15-7" />
+
+Released on December 15, 2026
+
+### Bug Fixes {#bug-fixes-v2026-12-15-7}
+* Corrects installation type labels for Embedded Cluster installs labeled in Enterprise Portal as Helm due to missing SDK information.
+
 ## v2026.12.15-0<span data-release-version="v2026.12.15-0" />
 
 Released on December 15, 2026
