@@ -319,6 +319,113 @@ To reclaim the disk space on an existing cluster:
 
 Registry images and application data are not affected by these commands. The purge removes only internal change log entries, which nothing in Embedded Cluster reads, and `s3.clean.uploads` removes only incomplete uploads that never became part of an image.
 
+### Security scanners report vulnerabilities in images from earlier versions {#old-images}
+
+#### Symptom
+
+A host security scanner reports vulnerabilities in files under a path similar to the following:
+
+```
+/var/lib/embedded-cluster/k0s/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/NUMBER/fs/...
+```
+
+The files belong to images from earlier application versions that no running pod uses. If you installed with `--data-dir`, the path starts with that directory instead of `/var/lib/embedded-cluster`.
+
+#### Cause
+
+When you upgrade, the images from the earlier version stay in containerd on each node. The kubelet removes unused images only when the disk that holds them is more than 85% full, and Embedded Cluster doesn't configure the kubelet to remove images based on age. On a node with free disk space, old images can stay for a long time. For more information, see [Garbage Collection of Unused Containers and Images](https://kubernetes.io/docs/concepts/architecture/garbage-collection/#containers-images) in the Kubernetes documentation.
+
+In air gap installations, Embedded Cluster loads its own images from the air gap bundle and pins them, so the kubelet never removes them. Application images aren't pinned.
+
+#### Solution
+
+You can remove specific old images, or turn on age-based cleanup once to remove every unused image. Removing an image that the application needs later is safe. The node pulls it again when a pod needs it, from the Replicated proxy registry for online installations or from the built-in registry for air gap installations.
+
+:::important
+On an air gap installation, `k0s ctr images prune --all` deletes Embedded Cluster images that aren't running at that moment, even though they're pinned. If you run it, restart k0s on the same node afterward. See [Restore Embedded Cluster images after a prune](#restore-images).
+
+Don't delete snapshot directories by hand. containerd tracks them, and deleting them directly can leave its metadata out of sync.
+:::
+
+Run the commands in this section as root on the node that the scanner reports.
+
+##### Remove specific old images
+
+1. List the images on the node:
+
+    ```bash
+    sudo k0s ctr -n k8s.io images ls -q | grep -v '^sha256:'
+    ```
+
+    Compare the list with the image versions that the current release uses.
+
+1. (Optional) Confirm that a scanner path belongs to an old image. The following command lists the snapshot directory numbers for one image:
+
+    ```bash
+    for key in $(sudo k0s ctr -n k8s.io images usage --snapshotter overlayfs IMAGE | awk 'NR>1{print $1}'); do
+      sudo k0s ctr -n k8s.io snapshots view --target /mnt tmpview "$key" | grep -oE 'snapshots/[0-9]+/fs' | head -1
+      sudo k0s ctr -n k8s.io snapshots rm tmpview 2>/dev/null
+    done
+    ```
+
+    Replace `IMAGE` with an image from the previous step. If the `NUMBER` in the scanner path is in the output, the path belongs to that image. The `--target` flag only prints the mount command. It doesn't mount anything.
+
+1. Remove the image. containerd keeps more than one reference to each image, and the snapshot directories stay until all of them are removed. The following commands remove every reference that points to the same image:
+
+    ```bash
+    DIGEST=$(sudo k0s ctr -n k8s.io images ls | awk -v r="IMAGE" '$1==r{print $3}')
+    sudo k0s ctr -n k8s.io images rm --sync $(sudo k0s ctr -n k8s.io images ls | awk -v d="$DIGEST" '$3==d{print $1}')
+    ```
+
+    Replace `IMAGE` with the image to remove.
+
+##### Remove all unused images
+
+This one-time cleanup removes every image that no pod is using, including images that only run in Jobs. Images that pods are using and the pinned Embedded Cluster images stay on the node.
+
+1. On a controller node, view the current worker profiles:
+
+    ```bash
+    sudo k0s kubectl -n kube-system get clusterconfig k0s -o jsonpath='{.spec.workerProfiles}'
+    ```
+
+1. Add `imageMaximumGCAge` to the `default` worker profile. The patch replaces the whole list, so include every existing value from the previous step. For example, on an installation that uses the default data directory (if you installed with `--data-dir`, the `podLogsDir` value from the previous step starts with that directory):
+
+    ```bash
+    sudo k0s kubectl -n kube-system patch clusterconfig k0s --type=merge \
+      -p '{"spec":{"workerProfiles":[{"name":"default","values":{"podLogsDir":"/var/lib/embedded-cluster/k0s/pod-logs","imageMaximumGCAge":"10m"}}]}}'
+    ```
+
+1. Restart k0s on every node. Use `k0scontroller` on controller nodes and `k0sworker` on worker nodes:
+
+    ```bash
+    sudo systemctl restart k0scontroller
+    ```
+
+1. Wait about 15 minutes, and then list the images that the kubelet removed. On worker nodes, use `k0sworker`:
+
+    ```bash
+    sudo journalctl -u k0scontroller --since "20 min ago" | grep "Removing image"
+    ```
+
+1. Run the patch again without `imageMaximumGCAge`, and then restart k0s on every node.
+
+##### Restore Embedded Cluster images after a prune {#restore-images}
+
+If `k0s ctr images prune --all` ran on an air gap installation, restart k0s on that node. k0s loads the images from the air gap bundle again and pins them:
+
+```bash
+sudo systemctl restart k0scontroller
+```
+
+On worker nodes, restart `k0sworker` instead. Rebooting the node also restores the images. To confirm, list the pinned images:
+
+```bash
+sudo k0s ctr -n k8s.io images ls -q 'labels."io.cri-containerd.pinned"==pinned'
+```
+
+Don't use `k0s ctr images import` to restore the images. It loads them without pinning them, so the kubelet can remove them again. If it already ran, restart k0s to pin them.
+
 ### Node is `NotReady` after its kubelet client certificate expires {#kubelet-client-cert-expired}
 
 <TroubleshootKubeletCertCause/>
