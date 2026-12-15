@@ -333,7 +333,7 @@ The files belong to images from earlier application versions that no running pod
 
 #### Cause
 
-When you upgrade, the images from the earlier version stay in containerd on each node. Like any Kubernetes cluster, a node keeps images after the pods that used them are gone, so that pods can start again without pulling the image. The kubelet removes unused images on its own when the disk that holds them is more than 85% full, so on a node with free disk space, old images stay until you remove them. For more information, see [Garbage Collection of Unused Containers and Images](https://kubernetes.io/docs/concepts/architecture/garbage-collection/#containers-images) in the Kubernetes documentation.
+When you upgrade, the images from the earlier version stay in containerd on each node. Like any Kubernetes cluster, a node keeps images after the pods that used them are gone, so that pods can start again without pulling the image. The kubelet removes unused images on its own when the disk that holds them is more than 85% full, so on a node with free disk space, old images stay until you remove them. For more information about image garbage collection, see [Garbage Collection of Unused Containers and Images](https://kubernetes.io/docs/concepts/architecture/garbage-collection/#containers-images) in the Kubernetes documentation.
 
 In air gap installations, Embedded Cluster loads its own images from the air gap bundle and pins them, so the kubelet never removes them. Application images aren't pinned.
 
@@ -344,7 +344,7 @@ Cleaning up images isn't routine maintenance. Do it when a scanner reports old i
 You can remove specific old images, or turn on age-based cleanup once to remove every unused image. Removing an image that the application needs later is safe. The node pulls it again when a pod needs it, from the Replicated proxy registry for online installations or from the built-in registry for air gap installations.
 
 :::important
-On an air gap installation, `k0s ctr images prune --all` deletes Embedded Cluster images that aren't running at that moment, even though they're pinned. If you run it, restart k0s on the same node afterward. See [Restore Embedded Cluster images after a prune](#restore-images).
+On an air gap installation, `k0s ctr images prune --all` deletes Embedded Cluster images that aren't running at that moment, even though they're pinned. If you run it, restart k0s on the same node afterward. For more information about restoring the images, see [Restore Embedded Cluster images after a prune](#restore-images) in this document.
 
 Don't delete snapshot directories by hand. containerd tracks them, and deleting them directly can leave its metadata out of sync.
 :::
