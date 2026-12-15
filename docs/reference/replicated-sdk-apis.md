@@ -172,6 +172,8 @@ The `force` parameter defaults to `false`. If `force` is `false`, conflicting pr
 
 To delete a particular tag, set the key's value to an empty string `""`. 
 
+In Replicated SDK 1.21.0 and later, the request returns `400` Bad Request if the serialized `force` and `tags` JSON is larger than 64 KiB. The SDK includes stored instance tags in its requests to Replicated, such as license sync and instance reporting. If stored tags are larger than 64 KiB, or would make a request too large to send, the SDK sends that request without them.
+
 ```bash
 POST http://replicated:3000/api/v1/app/instance-tags
 ```
