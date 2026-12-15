@@ -19,15 +19,15 @@ The Replicated platform does not store long-lived AWS credentials. The proxy reg
 
 Create an OpenID Connect identity provider in AWS IAM that trusts the Replicated vendor API.
 
-The following steps use the issuer URL and thumbprint shown in the Vendor Portal. To get these values with the Vendor API instead, run `replicated api get /v3/external_registry/iam`. The response includes `issuer_url`, `audience`, and `thumbprint`.
+The following steps use the provider URL and thumbprint shown in the Vendor Portal. To get these values with the Vendor API instead, run `replicated api get /v3/external_registry/iam`. The response includes the provider URL in `issuer_url`, plus `audience` and `thumbprint`. To install and log in to the CLI, see [Authenticate](/reference/replicated-cli-installing#auth).
 
 1. In the AWS Console, go to **IAM > Identity providers**.
 1. Click **Add provider**.
 1. Select **OpenID Connect**.
-1. For **Provider URL**, enter the **Issuer URL** shown in the Vendor Portal, which is `https://api.replicated.com/vendor`. Do not include a trailing slash.
+1. For **Provider URL**, enter the **Provider URL** shown in the Vendor Portal, which is `https://api.replicated.com/vendor`. Do not include a trailing slash.
 1. For **Audience**, enter `sts.amazonaws.com`.
 1. AWS automatically fetches the thumbprint from the TLS certificate. If it does not, click **Get thumbprint**.
-1. Verify that the thumbprint matches the value shown in the Vendor Portal. If it differs, paste the Vendor Portal thumbprint into the **Thumbprint** field.
+1. Verify that the thumbprint matches the value shown in the Vendor Portal or returned by the API. If it differs, paste that thumbprint into the **Thumbprint** field.
 1. Click **Add provider**.
 
 AWS verifies that the discovery document and JSON Web Key Set (JWKS) are reachable at the provider URL.
@@ -95,7 +95,7 @@ After you create the AWS role and grant it ECR permissions, add the external reg
 1. For **Hostname**, enter the ECR endpoint (for example, `123456789012.dkr.ecr.us-east-1.amazonaws.com`).
 1. For **Auth Type**, select **IAM Authentication**.
 1. The **AWS OIDC Configuration** panel appears, showing the following read-only values:
-   * **Issuer URL**: `https://api.replicated.com`
+   * **Provider URL**: `https://api.replicated.com/vendor`
    * **Audience**: `sts.amazonaws.com`
    * **Thumbprint**: `<dynamically computed value>`
    * **Subject Type**: `team`

@@ -344,7 +344,7 @@ replicated api post /v3/external_registry --body '{
   "authType": "token",
   "username": "USERNAME",
   "slug": "NEW_REGISTRY_NAME",
-  "originalSlug": "index.docker.io",
+  "originalSlug": "ORIGINAL_REGISTRY_SLUG",
   "copyPassword": true,
   "appIds": ["APP_ID"]
 }'
@@ -476,4 +476,4 @@ To get the egress by customer or by day for an application, replace `summary` wi
 replicated api get '/v3/registry/egress/images?app_id=APP_ID&customer_id=CUSTOMER_ID'
 ```
 
-By default, these endpoints return the current month. Sizes are in bytes.
+By default, these endpoints return the current month. Sizes are in bytes. Getting egress by customer or by image requires access to all customers of the application. Otherwise, the request returns a 403 error.
