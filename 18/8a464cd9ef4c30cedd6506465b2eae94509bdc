@@ -1,0 +1,19 @@
+embedded-cluster/embedded-config.mdx
+  s_069edefc5a4535::t_1fc7628946976a 86-98
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "188a464cd9ef4c30cedd6506465b2eae94509bdc",
+  "prompts": {},
+  "sessions": {
+    "s_069edefc5a4535": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_069edefc5a4535",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
