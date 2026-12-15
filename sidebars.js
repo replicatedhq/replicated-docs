@@ -481,9 +481,9 @@ const sidebars = {
         "vendor/packaging-using-tls-certs",
         "enterprise/updating-tls-cert",
         "enterprise/image-registry-kurl",
-        "enterprise/kurl-clean-up-node-images",
         "enterprise/monitoring-external-prometheus",
         "vendor/kurl-reset",
+        "enterprise/kurl-clean-up-node-images",
       ],
     },
     {

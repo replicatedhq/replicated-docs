@@ -6,11 +6,16 @@ import KurlAvailability from "../partials/kurl/_kurl-availability.mdx"
 
 This topic describes how to remove container images from earlier application versions that stay on kURL cluster nodes after an upgrade.
 
-## Overview
+## When to clean up images
 
-When you upgrade an application on a kURL cluster, the images from the earlier version stay in containerd on each node. Each old image keeps its layers on disk under `/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/`. Host security scanners often report vulnerabilities in these paths, even though no running pod uses the images.
+Cleaning up images isn't routine maintenance. Like any Kubernetes cluster, a kURL node keeps images after the pods that used them are gone, so that pods can start again without pulling the image. The kubelet removes unused images on its own when the disk that holds them is more than 85% full. For more information, see [Garbage Collection of Unused Containers and Images](https://kubernetes.io/docs/concepts/architecture/garbage-collection/#containers-images) in the Kubernetes documentation.
 
-The kubelet removes unused images only when the disk that holds them is more than 85% full. kURL doesn't configure the kubelet to remove images based on age, so on a node with free disk space, old images can stay for a long time. For more information, see [Garbage Collection of Unused Containers and Images](https://kubernetes.io/docs/concepts/architecture/garbage-collection/#containers-images) in the Kubernetes documentation.
+Consider cleaning up images when:
+
+* A host security scanner reports vulnerabilities in images from application versions that no longer run. Each image keeps its files on disk under `/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/`, and scanners that read the disk report those files even though no pod uses them. Removing the old images clears these findings.
+* Your security policy requires removing software that isn't in use from hosts.
+
+On a node with free disk space, the kubelet doesn't remove the old images, because kURL doesn't configure it to remove images based on age. The steps in this topic remove them.
 
 This is separate from the kURL registry. In air gap installations, KOTS deletes unused application images from the kURL registry after each upgrade, but that doesn't remove the copies cached in containerd on each node. For more information, see [Work with the kURL Image Registry](/enterprise/image-registry-kurl).
 
