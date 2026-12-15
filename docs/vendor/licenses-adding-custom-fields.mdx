@@ -52,6 +52,20 @@ To set initial values for built-in license fields:
 
 1. Click **Update** to save your changes.
 
+To set an initial value for a built-in license field with the Vendor API, run the following command, where `FIELD_NAME` is the name of the built-in field. Set `is_locked` to `true` to also lock the field. To list the built-in fields with their current values, run `replicated api get /v3/app/APP_ID/builtin-license-fields`.
+
+```bash
+replicated api post /v3/app/APP_ID/builtin-license-field/FIELD_NAME --body '{"value": "TRUE", "is_locked": true}'
+```
+
+This example sets and locks `is_support_bundle_upload_enabled`. To reset a field to its default, send a `DELETE` request to the same path:
+
+```bash
+curl --request DELETE \
+  --url https://api.replicated.com/vendor/v3/app/APP_ID/builtin-license-field/FIELD_NAME \
+  --header "Authorization: $REPLICATED_API_TOKEN"
+```
+
 ### Lock built-in license fields
 
 When a license field is locked, a lock icon is displayed on both the **Create a new customer** and **Manage customer** pages. To edit a locked field, click the lock icon to temporarily unlock it. Locking a license field makes it more difficult to accidentally change the field's value.
@@ -99,6 +113,13 @@ To create a custom license field:
    | Required | If checked, this prevents the creation of customers unless this field is explicitly defined with a value. |
    | Hidden | If checked, the field is not visible to your customer in the Replicated Admin Console or in their Enterprise Portal. The field is still visible to you in the Vendor Portal. **Note**: The Hidden field is displayed only for vendors with access to the Replicated installers (KOTS, kURL, Embedded Cluster). |
 
+To create a custom license field with the Vendor API, run the following command. All fields in the request body are required. `type` is the field type, such as `Integer` or `String`. See [Custom license field types](#custom-license-field-types).
+
+```bash
+replicated api post /v3/app/APP_ID/license-field \
+  --body '{"name": "seats", "type": "Integer", "title": "Seats", "default": "10", "required": false, "hidden": false}'
+```
+
 ### Update custom license fields
 
 To update a custom license field:
@@ -109,6 +130,13 @@ To update a custom license field:
    :::important
    Enabling **Is this field is required?** updates the license field to be required on all new and existing customers. If you enable **Is this field is required?**, you must either set a default value for the field or manually update each existing customer to provide a value for the field.
    :::
+
+To update a custom license field with the Vendor API, run the following command, where `FIELD_NAME` is the name of the field. The request sets the title, default value, and hidden setting, so include all three.
+
+```bash
+replicated api put /v3/app/APP_ID/license-field/FIELD_NAME \
+  --body '{"title": "Seats", "default": "25", "hidden": false}'
+```
 
 ### Delete custom license fields
 
@@ -136,6 +164,14 @@ To delete a custom license field:
    :::
 
 1. Follow the instructions in the dialog and click **Delete**.
+
+To delete a custom license field with the Vendor API, send a `DELETE` request. Unlike the Vendor Portal, the Vendor API preserves the field's customer values by default. To delete the values too, add `?preserveFields=false` to the URL.
+
+```bash
+curl --request DELETE \
+  --url https://api.replicated.com/vendor/v3/app/APP_ID/license-field/FIELD_NAME \
+  --header "Authorization: $REPLICATED_API_TOKEN"
+```
 
 ### Custom license field types
 

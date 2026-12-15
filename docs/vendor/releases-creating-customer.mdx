@@ -134,6 +134,8 @@ To archive or unarchive an instance:
 
 1. In the confirmation dialog, click **Archive** or **Unarchive**.
 
+To archive or unarchive an instance with the Vendor API, see [Archive instances](/vendor/licenses-automate-customer-management#archive-instances) in _Automate customer management_.
+
 ### Bulk archive instances
 
 You can archive up to 100 instances in a single bulk operation.
@@ -194,6 +196,12 @@ To filter and search your list of customers:
 
    [View a larger version of this image](/images/customers-filter.png)
 
+To search customers with the Vendor API, run the following command. A plain search term matches customer names. To search by custom ID or email, use the same `customId:` and `email:` prefixes as in the Vendor Portal. Set the `include_*` filters to the license types and statuses to include.
+
+```bash
+replicated api post /v3/customers/search --body '{"app_id": "APP_ID", "query": "SEARCH_TERM", "include_paid": true, "include_trial": true, "include_dev": true, "include_active": true, "include_inactive": true}'
+```
+
 ## View archived and inactive instances
 
 By default, the Vendor Portal hides archived and inactive instances from each customer's **Instances** list.
@@ -207,6 +215,13 @@ To view archived and inactive instances:
 <Download/>
 
 For more information about the data fields in the CSV downloads, see [Data Dictionary](/vendor/instance-data-export#data-dictionary) in _Export customer and instance data_.
+
+To download the CSV files with the Vendor API, run the following commands:
+
+```bash
+replicated api get /v3/app/APP_ID/customers_csv > customers.csv
+replicated api get /v3/app/APP_ID/customer_instances_csv > instances.csv
+```
 
 ## Replace a license in an existing installation
 
