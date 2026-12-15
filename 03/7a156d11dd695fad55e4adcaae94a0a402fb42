@@ -1,0 +1,19 @@
+docs/vendor/releases-creating-channels.md
+  s_ba5581bab14663::t_20121803b20b56 11,55-61,64,67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "037a156d11dd695fad55e4adcaae94a0a402fb42",
+  "prompts": {},
+  "sessions": {
+    "s_ba5581bab14663": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_ba5581bab14663",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
