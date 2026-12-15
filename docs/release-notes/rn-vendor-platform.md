@@ -14,7 +14,8 @@ This topic contains release notes for the Replicated Vendor Platform, which incl
 Released on December 15, 2026
 
 ### Bug Fixes {#bug-fixes-v2026-12-15-7}
-* Improved installation labels and update instructions for Embedded Cluster installations created through the Enterprise Portal.
+* Corrects installation type labels for Embedded Cluster installs labeled in Enterprise Portal as Helm due to missing SDK information.
+
 ## v2026.12.15-0<span data-release-version="v2026.12.15-0" />
 
 Released on December 15, 2026
