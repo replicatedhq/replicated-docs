@@ -9,6 +9,16 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.15-0<span data-release-version="v2026.12.15-0" />
+
+Released on December 15, 2026
+
+### Improvements {#improvements-v2026-12-15-0}
+* Enterprise Portal pages now show newly promoted, demoted or edited releases without a page reload.
+* The Vendor Portal Release security Overview loads the SBOM card and Customer impact more efficiently. The full SBOM downloads on request.
+
+### Bug Fixes {#bug-fixes-v2026-12-15-0}
+* Fixed an issue where the Preflight Status column in the Vendor Portal Instances view displayed true or false instead of the actual preflight result.
 ## v2026.12.14-2<span data-release-version="v2026.12.14-2" />
 
 Released on December 14, 2026
