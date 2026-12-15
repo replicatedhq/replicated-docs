@@ -8,7 +8,7 @@ This topic describes how to remove container images from earlier application ver
 
 ## When to clean up images
 
-Cleaning up images isn't routine maintenance. Like any Kubernetes cluster, a kURL node keeps images after the pods that used them are gone, so that pods can start again without pulling the image. The kubelet removes unused images on its own when the disk that holds them is more than 85% full. For more information, see [Garbage Collection of Unused Containers and Images](https://kubernetes.io/docs/concepts/architecture/garbage-collection/#containers-images) in the Kubernetes documentation.
+Cleaning up images isn't routine maintenance. Like any Kubernetes cluster, a kURL node keeps images after the pods that used them are gone, so that pods can start again without pulling the image. The kubelet removes unused images on its own when the disk that holds them is more than 85% full. For more information about image garbage collection, see [Garbage Collection of Unused Containers and Images](https://kubernetes.io/docs/concepts/architecture/garbage-collection/#containers-images) in the Kubernetes documentation.
 
 Consider cleaning up images when:
 
@@ -17,7 +17,7 @@ Consider cleaning up images when:
 
 On a node with free disk space, the kubelet doesn't remove the old images, because kURL doesn't configure it to remove images based on age. The steps in this topic remove them.
 
-This is separate from the kURL registry. In air gap installations, KOTS deletes unused application images from the kURL registry after each upgrade, but that doesn't remove the copies cached in containerd on each node. For more information, see [Work with the kURL Image Registry](/enterprise/image-registry-kurl).
+This is separate from the kURL registry. In air gap installations, KOTS deletes unused application images from the kURL registry after each upgrade, but that doesn't remove the copies cached in containerd on each node. For more information about image garbage collection in the kURL registry, see [Work with the kURL Image Registry](/enterprise/image-registry-kurl).
 
 ## Don't run a full image prune on air gap clusters
 
@@ -27,7 +27,7 @@ A full prune deletes kURL images that only run occasionally, such as the OpenEBS
 
 `ctr images prune --all` also deletes the pause image that containerd uses to start every pod, even while pods are running. The node keeps working until the next reboot. After the reboot, no pod can start, including etcd and the Kubernetes API server, and the kubelet logs show an error similar to `failed to get sandbox image "registry.k8s.io/pause:3.10.1"`.
 
-If a full prune already ran, see [Restore kURL images from the air gap bundle](#restore-kurl-images-from-the-air-gap-bundle). You can run those steps even if the Kubernetes API server is down.
+If a full prune already ran, load the kURL images again. You can do this even if the Kubernetes API server is down. For more information about loading the images, see [Restore kURL images from the air gap bundle](#restore-kurl-images-from-the-air-gap-bundle) in this document.
 
 ## Check that the pause image is pinned
 
@@ -95,7 +95,7 @@ To remove only the images that a scanner reports, run the following commands as 
    This removes the image and its snapshot directories.
 
 :::important
-`crictl rmi` doesn't check whether a pod uses the image. Remove only images that no pod uses. In air gap installations, a kURL image that you remove comes back only when you load the kURL images again. See [Restore kURL images from the air gap bundle](#restore-kurl-images-from-the-air-gap-bundle).
+`crictl rmi` doesn't check whether a pod uses the image. Remove only images that no pod uses. In air gap installations, a kURL image that you remove comes back only when you load the kURL images again. For more information about loading the images, see [Restore kURL images from the air gap bundle](#restore-kurl-images-from-the-air-gap-bundle) in this document.
 :::
 
 ## Remove all unused images
@@ -108,7 +108,7 @@ This is a one-time cleanup, not a supported kURL configuration. It also deletes 
 * You run the cleanup during a maintenance window, because some downtime is possible.
 * For air gap installations, you have the kURL air gap bundle from the most recent kURL install or upgrade of this cluster. Without it, you can't load the kURL images again and the cluster might be left unhealthy.
 * The cluster runs Kubernetes 1.30 or later. On earlier versions, the kubelet doesn't start with `imageMaximumGCAge` set.
-* On clusters that use containerd 1.x, the pause image is pinned. See [Check that the pause image is pinned](#check-that-the-pause-image-is-pinned). Loading the kURL images again doesn't pin it.
+* On clusters that use containerd 1.x, the pause image is pinned. Loading the kURL images again doesn't pin it. For more information about checking the pin, see [Check that the pause image is pinned](#check-that-the-pause-image-is-pinned) in this document.
 :::
 
 Run the following steps on each node, as root:
@@ -153,7 +153,7 @@ Run the following steps on each node, as root:
 
    Do this before the next step. If `imageMaximumGCAge` is still set, the kubelet deletes the images again after you load them.
 
-1. For air gap installations, load the kURL images again. See [Restore kURL images from the air gap bundle](#restore-kurl-images-from-the-air-gap-bundle).
+1. For air gap installations, load the kURL images again. For more information about loading the images, see [Restore kURL images from the air gap bundle](#restore-kurl-images-from-the-air-gap-bundle) in this document.
 
    For online installations, skip this step. The node pulls images again when a pod needs them.
 
@@ -165,7 +165,7 @@ Run the following steps on each node, as root:
 
 ## Restore kURL images from the air gap bundle
 
-Use the following steps after the cleanup in [Remove all unused images](#remove-all-unused-images), or to recover a node where a full image prune already ran.
+Use the following steps after you remove all unused images, or to recover a node where a full image prune already ran. For more information about removing all unused images, see [Remove all unused images](#remove-all-unused-images) in this document.
 
 Use the kURL air gap bundle from the most recent kURL install or upgrade of this cluster, so that the image versions match what the cluster expects.
 
@@ -185,6 +185,6 @@ Run the following on each node, including worker nodes. Running it on one node d
    sudo ctr -n k8s.io images ls -q 'labels."io.cri-containerd.pinned"==pinned' | grep pause
    ```
 
-   On containerd 1.x, if the pause image that containerd uses isn't in the output, pin it as described in [Check that the pause image is pinned](#check-that-the-pause-image-is-pinned).
+   On containerd 1.x, if the pause image that containerd uses isn't in the output, pin it. For more information about pinning the pause image, see [Check that the pause image is pinned](#check-that-the-pause-image-is-pinned) in this document.
 
 For more information about extracting the kURL air gap bundle, see [Upgrading](https://kurl.sh/docs/install-with-kurl/upgrading#airgap) in the kURL documentation.
