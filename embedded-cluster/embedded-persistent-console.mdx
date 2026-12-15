@@ -11,6 +11,7 @@ The admin console is a dashboard that the Embedded Cluster daemon serves at `htt
 - See available updates, view release notes, and trigger an upgrade with a single click
 - Upload air gap release archives directly through the browser (no SSH required)
 - Edit configuration values and deploy them
+- Review past deployments, including the configuration, release notes, and preflight check results for each, and rerun preflight checks
 - Generate a support bundle and download it for sharing with the vendor's support team
 - View node status, generate commands to add nodes, and remove nodes from the cluster
 
@@ -36,6 +37,7 @@ The admin console is the dashboard that stays available. From it, an end user ca
 * View node roles and readiness, generate commands to add nodes, and remove nodes
 * Start an upgrade
 * Edit configuration values on the **Config** page, then apply them to the current version with **Deploy** or **Redeploy**
+* Review past deployments on the **Versions** page and rerun a deployment's application preflight checks without redeploying
 
 Upgrades started from the console hand off to the same wizard, so the console does not duplicate it. The practical difference is that nobody has to be at a terminal to begin. Configuration changes at the current version are not an upgrade and do not use the upgrade wizard. They are saved on the **Config** page and deployed from the console, which runs the application preflight checks and shows deployment progress.
 
@@ -74,6 +76,24 @@ Upgrading from Embedded Cluster v2 preserves the existing Application manifest. 
 ## Application status
 
 The dashboard shows the application status that the Replicated SDK reports, along with the components that are not ready. The status displays only when the release includes the SDK. For how the status is calculated and how to control which resources are reported, see [Enable and understand application status](/vendor/insights-app-status).
+
+## Version history {#version-history}
+
+The **Versions** page lists each deployment of the application. Each entry shows the application version, the revision, when it was deployed, and what caused the deployment: **Initial install**, **New version**, **Config change**, **License change**, or **Redeploy**. The current deployment is marked **Currently deployed version**.
+
+From an entry, end users can:
+
+* Select **View configuration** to see the configuration values that the deployment used, or **Compare configuration** to see what changed from the previous deployment.
+* Select **Release notes** to read the release notes for that version.
+* Select **Preflight checks** to see the application preflight check results from that deployment.
+
+### Rerun application preflight checks {#rerun-preflights}
+
+To rerun a deployment's application preflight checks, select **Preflight checks** for the deployment, then select **Rerun Preflight Checks**. The checks run against the cluster as it is now, using the preflight spec saved with that deployment, and the dialog shows the new results. Rerunning the checks does not redeploy the application or change the configuration.
+
+This lets end users confirm that they fixed a problem that a check reported, for example after continuing past a failed check during an install or upgrade.
+
+Release notes, preflight check results, **Compare configuration**, and rerunning preflight checks require Embedded Cluster 3.25.0 or later. Release notes and preflight check results are saved only for deployments made on 3.25.0 or later, so earlier deployments don't show **Release notes** or **Preflight checks**.
 
 ## Support bundles
 
