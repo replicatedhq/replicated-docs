@@ -89,6 +89,16 @@ End users can upgrade from the browser without SSH access using the [admin conso
 
 1. On the **Finish** page, confirm completion. This redirects back to the dashboard page.
 
+### If application preflight checks fail {#app-preflight-failures}
+
+Application preflight checks run late in an upgrade. They run after the host preflight checks, the Kubernetes and Embedded Cluster upgrade, and the built-in addons and extensions, so that the checks evaluate the upgraded cluster. See [Deployment pipeline](embedded-overview#deployment-pipeline) in _Embedded Cluster overview_.
+
+If a check fails because of a configuration value, click **Back** on the **Upgrade** page, correct the value on the **Configure** page, and continue. In Embedded Cluster 3.14.0-beta.1 and later, the upgrade resumes at the application preflight checks and does not repeat the stages that already completed.
+
+For failures that are not strict, users can also click **Continue Anyway**. See [Whether users can bypass a failed check](embedded-using#preflight-bypass) in _Configure Embedded Cluster_.
+
+To catch invalid configuration values before the upgrade starts, add `required` and regex `validation` to your Config items. Embedded Cluster checks these when the user continues from the **Configure** page, before any upgrade stage runs, and shows your message next to the field. Use application preflight checks for conditions that depend on the cluster or its environment. See [`required`](/reference/custom-resource-config#required) and [`validation`](/reference/custom-resource-config#validation) in _Config_.
+
 ## Upgrade using the CLI (headless)
 
 To perform a headless upgrade from the CLI:
@@ -223,6 +233,8 @@ Most upgrade failures can be resolved by fixing the underlying issue and re-runn
 ### Retrying a failed upgrade
 
 Re-run the `upgrade` command with the same binary after resolving the issue. Each stage is idempotent and safe to re-run. For upgrades initiated from the admin console, use the console's upgrade flow to retry.
+
+A failed application preflight check doesn't need a full retry. In the UI, go back and correct the configuration, and the upgrade resumes at the application preflight checks. See [If application preflight checks fail](#app-preflight-failures).
 
 ### Helm chart rollback
 
