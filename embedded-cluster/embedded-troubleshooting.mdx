@@ -331,11 +331,13 @@ The files belong to images from earlier application versions that no running pod
 
 #### Cause
 
-When you upgrade, the images from the earlier version stay in containerd on each node. The kubelet removes unused images only when the disk that holds them is more than 85% full, and Embedded Cluster doesn't configure the kubelet to remove images based on age. On a node with free disk space, old images can stay for a long time. For more information, see [Garbage Collection of Unused Containers and Images](https://kubernetes.io/docs/concepts/architecture/garbage-collection/#containers-images) in the Kubernetes documentation.
+When you upgrade, the images from the earlier version stay in containerd on each node. Like any Kubernetes cluster, a node keeps images after the pods that used them are gone, so that pods can start again without pulling the image. The kubelet removes unused images on its own when the disk that holds them is more than 85% full, so on a node with free disk space, old images stay until you remove them. For more information, see [Garbage Collection of Unused Containers and Images](https://kubernetes.io/docs/concepts/architecture/garbage-collection/#containers-images) in the Kubernetes documentation.
 
 In air gap installations, Embedded Cluster loads its own images from the air gap bundle and pins them, so the kubelet never removes them. Application images aren't pinned.
 
 #### Solution
+
+Cleaning up images isn't routine maintenance. Do it when a scanner reports old images, or when your security policy requires removing software that isn't in use from hosts.
 
 You can remove specific old images, or turn on age-based cleanup once to remove every unused image. Removing an image that the application needs later is safe. The node pulls it again when a pod needs it, from the Replicated proxy registry for online installations or from the built-in registry for air gap installations.
 
