@@ -8,7 +8,7 @@ For information about creating and managing channels with the Vendor API v3, see
 
 ## Create a channel
 
-To create a channel with the Replicated CLI, run `replicated channel create --name NAME --description DESCRIPTION`. Then, enable semantic versioning as described in [Enable semantic versioning](#enable-semantic-versioning). The CLI can't turn on the new air gap bundle format. Turn it on in the Vendor Portal or with the Vendor API. See [Edit channel settings](#edit-channel-settings).
+To create a channel with the Replicated CLI, run `replicated channel create --name NAME --description DESCRIPTION`. Then, enable semantic versioning as described in [Enable semantic versioning](#enable-semantic-versioning). The CLI can't turn on the new air gap bundle format. Turn it on in the Vendor Portal or with the Vendor API. See [Edit channel settings](#edit-channel-settings) and [Change air gap settings with the Vendor API](#airgap-api).
 
 To create a channel in the Vendor Portal:
 
@@ -52,13 +52,19 @@ To edit the settings of an existing channel:
 
    For more information about channel settings, see [Channel Settings](releases-about#channel-settings) in _About Channels and Releases_.
 
-To change the air gap settings of a channel with the Vendor API, run the following command. `airgapDockerRegistryFormatEnabled` turns on the new air gap bundle format, and `buildAirgapAutomatically` builds an air gap bundle each time a release is promoted to the channel. Include only the settings that you want to change. To get application and channel IDs, run `replicated app ls` and `replicated channel ls`.
+1. If you renamed the channel, send customers on the channel their updated install and upgrade commands. To get a customer's updated commands, open the customer's install instructions in the Vendor Portal or run `replicated customer inspect`. To see the channel's new slug, run `replicated channel ls --output json`.
+
+### Change air gap settings with the Vendor API {#airgap-api}
+
+You can also change a channel's air gap settings with the Vendor API. This requires a Vendor API token with the `kots/app/[:appid]/channel/[:channelid]/update` RBAC policy. To install the Replicated CLI and give it your token, see [Authenticate](/reference/replicated-cli-installing#auth) in _Install the Replicated CLI_. To get application and channel IDs, run `replicated app ls` and `replicated channel ls`.
+
+For example, to turn on the new air gap bundle format, which supports image digests and deduplication of image layers and is required for air gap installations with Embedded Cluster:
 
 ```bash
-replicated api patch /v3/app/APP_ID/channel/CHANNEL_ID --body '{"airgapDockerRegistryFormatEnabled": true, "buildAirgapAutomatically": true}'
+replicated api patch /v3/app/APP_ID/channel/CHANNEL_ID --body '{"airgapDockerRegistryFormatEnabled": true}'
 ```
 
-1. If you renamed the channel, send customers on the channel their updated install and upgrade commands. To get a customer's updated commands, open the customer's install instructions in the Vendor Portal or run `replicated customer inspect`. To see the channel's new slug, run `replicated channel ls --output json`.
+To build an air gap bundle each time a release is promoted to the channel, set `buildAirgapAutomatically` to `true`. Include only the settings that you want to change. For more information about the air gap bundle format, see [Use Image Tags and Digests](private-images-tags-digests).
 
 ## Enable semantic versioning
 
