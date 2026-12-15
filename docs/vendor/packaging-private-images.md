@@ -335,14 +335,13 @@ To duplicate an existing external registry:
 
 1. Click **Save**.
 
-To duplicate a registry with the Vendor API, create a registry with the same provider, endpoint, auth type, and username as the original, and a new `slug`. Set `originalSlug` to the slug of the original registry and `copyPassword` to `true` to reuse its password.
+To duplicate a registry with the Vendor API, create a registry with a new `slug`. Set `originalSlug` to the slug of the original registry and `copyPassword` to `true`, and the new registry reuses the original's username and password. Set `provider`, `endpoint`, and `authType` to the original registry's values, which `replicated registry ls` shows. The request fails if `authType` differs from the original. You can't duplicate a registry that uses Workload Identity authentication this way.
 
 ```bash
 replicated api post /v3/external_registry --body '{
-  "provider": "dockerhub",
-  "endpoint": "index.docker.io",
-  "authType": "token",
-  "username": "USERNAME",
+  "provider": "ORIGINAL_PROVIDER",
+  "endpoint": "ORIGINAL_ENDPOINT",
+  "authType": "ORIGINAL_AUTH_TYPE",
   "slug": "NEW_REGISTRY_NAME",
   "originalSlug": "ORIGINAL_REGISTRY_SLUG",
   "copyPassword": true,
