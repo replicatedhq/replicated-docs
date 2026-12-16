@@ -341,11 +341,9 @@ In air gap installations, Embedded Cluster loads its own images from the air gap
 
 Cleaning up images isn't routine maintenance. Do it when a scanner reports old images, or when your security policy requires removing software that isn't in use from hosts.
 
-You can remove specific old images, or turn on age-based cleanup once to remove every unused image. Removing an application image that the application needs later is safe. The node pulls it again when a pod needs it, from the Replicated proxy registry for online installations or from the built-in registry for air gap installations. Embedded Cluster images in air gap installations aren't in the built-in registry. If you remove one, restart k0s on that node to load it again. For more information about restoring the images, see [Restore Embedded Cluster images after a prune](#restore-images) in this document.
+You can remove specific old images, or remove every unused image at once. Removing an application image that the application needs later is safe. The node pulls it again when a pod needs it, from the Replicated proxy registry for online installations or from the built-in registry for air gap installations. Embedded Cluster images in air gap installations aren't in the built-in registry. If you remove one, restart k0s on that node to load it again. For more information about restoring the images, see [Restore Embedded Cluster images after a prune](#restore-images) in this document.
 
 :::important
-On an air gap installation, `k0s ctr images prune --all` deletes Embedded Cluster images that aren't running at that moment, even though they're pinned. If you run it, restart k0s on the same node afterward. For more information about restoring the images, see [Restore Embedded Cluster images after a prune](#restore-images) in this document.
-
 Don't delete snapshot directories by hand. containerd tracks them, and deleting them directly can leave its metadata out of sync.
 :::
 
@@ -389,40 +387,57 @@ Run the commands in this section as root on the node that the scanner reports.
 
 ##### Remove all unused images
 
-This one-time cleanup removes every image that no pod is using, including images that only run in Jobs. Images that pods are using and the pinned Embedded Cluster images stay on the node.
+This cleanup removes every image that no container on the node is using. This includes images from earlier application and Embedded Cluster versions, and images that only run in Jobs. Images that running pods use stay on the node.
 
-This method requires Kubernetes 1.30 or later. On earlier versions, the kubelet doesn't start with `imageMaximumGCAge` set.
+In air gap installations, the prune also removes the pinned Embedded Cluster images that aren't running at that moment. Restarting k0s right after the prune loads them again from the air gap bundle and pins them. On worker nodes the prune removes more of them, because many run only on controller nodes.
 
-1. On a controller node, view the current worker profiles:
+Run the following steps on each node, one node at a time:
 
-    ```bash
-    sudo k0s kubectl -n kube-system get clusterconfig k0s -o jsonpath='{.spec.workerProfiles}'
-    ```
-
-1. Add `imageMaximumGCAge` to the worker profile that the nodes use. If the previous step printed one or more profiles, the nodes use the first one. Add the setting to its values, and keep every profile and value from the previous step, because the patch replaces the whole list. In particular, keep `podLogsDir` if the output includes it. Without it, the kubelet writes pod logs to a different directory. If the previous step printed nothing, use the name `default`. For example, on an installation where the previous step printed nothing:
+1. For air gap installations, save the list of pinned images, so that you can compare it after the cleanup:
 
     ```bash
-    sudo k0s kubectl -n kube-system patch clusterconfig k0s --type=merge \
-      -p '{"spec":{"workerProfiles":[{"name":"default","values":{"imageMaximumGCAge":"10m"}}]}}'
+    sudo k0s ctr -n k8s.io images ls -q 'labels."io.cri-containerd.pinned"==pinned' | grep -v '^sha256:' > /root/pinned-before.txt
     ```
 
-1. Restart k0s on each node, one node at a time. On controller nodes, this restarts etcd and the Kubernetes API server. Wait until the node is `Ready` before you restart the next one. Use `k0scontroller` on controller nodes and `k0sworker` on worker nodes:
+1. Remove the unused images:
+
+    ```bash
+    sudo k0s ctr -n k8s.io images prune --all
+    ```
+
+1. For air gap installations, restart k0s right away. On controller nodes, this restarts etcd and the Kubernetes API server, so wait until the node is `Ready` before you continue with the next node.
+
+    On a controller node:
 
     ```bash
     sudo systemctl restart k0scontroller
     ```
 
-1. Wait about 15 minutes, and then list the images that the kubelet removed. On worker nodes, use `k0sworker`:
+    On a worker node:
 
     ```bash
-    sudo journalctl -u k0scontroller --since "20 min ago" | grep "Removing image"
+    sudo systemctl restart k0sworker
     ```
 
-1. Patch `workerProfiles` back to what the first step printed, and then restart k0s on each node, one node at a time. If the first step printed nothing, remove the field with `-p '{"spec":{"workerProfiles":null}}'`.
+    For online installations, skip this step. The node pulls images again from the Replicated proxy registry when a pod needs them.
+
+1. For air gap installations, confirm that the pinned images are back:
+
+    ```bash
+    sudo k0s ctr -n k8s.io images ls -q 'labels."io.cri-containerd.pinned"==pinned' | grep -v '^sha256:' | diff /root/pinned-before.txt -
+    ```
+
+    The command prints nothing when every image in the saved list is pinned again. Images from an earlier Embedded Cluster version can appear in the output, because the current air gap bundle doesn't include them. Any other image in the output means that k0s didn't load it again. For more information about restoring the images, see [Restore Embedded Cluster images after a prune](#restore-images) in this document.
+
+1. On a controller node, check that all pods are running:
+
+    ```bash
+    sudo k0s kubectl get pods -A
+    ```
 
 ##### Restore Embedded Cluster images after a prune {#restore-images}
 
-If `k0s ctr images prune --all` ran on an air gap installation, restart k0s on that node. k0s loads the images from the air gap bundle again and pins them:
+If `k0s ctr images prune --all` ran on an air gap installation without a k0s restart afterward, or you removed a pinned Embedded Cluster image, restart k0s on that node. k0s loads the images from the air gap bundle again and pins them:
 
 ```bash
 sudo systemctl restart k0scontroller
