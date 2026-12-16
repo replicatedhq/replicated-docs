@@ -449,8 +449,6 @@ On worker nodes, restart `k0sworker` instead. Rebooting the node also restores t
 sudo k0s ctr -n k8s.io images ls -q 'labels."io.cri-containerd.pinned"==pinned'
 ```
 
-Don't use `k0s ctr images import` to restore the images. It loads them without pinning them, so the kubelet can remove them again. If it already ran, restart k0s to pin them.
-
 ### Node is `NotReady` after its kubelet client certificate expires {#kubelet-client-cert-expired}
 
 <TroubleshootKubeletCertCause/>
