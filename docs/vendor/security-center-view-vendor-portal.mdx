@@ -191,6 +191,8 @@ replicated api get '/v3/app/APP_ID/channel/CHANNEL_ID/securebuild/replicated-com
 
 To find the channel sequence for a channel's current release, run `replicated channel inspect CHANNEL_ID`.
 
+By default, the response covers only the Replicated SDK. For a release that includes Embedded Cluster, add `is_embedded_cluster=true` to the query string to also check for a newer Embedded Cluster version.
+
 ### Customer instance
 
 To get the CVE information for a customer instance, run the following command. To get instance IDs, run `replicated instance ls --customer CUSTOMER`.
