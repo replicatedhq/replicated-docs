@@ -9,7 +9,7 @@ If you don't configure a policy, nothing changes. Customers can pull the same im
 Consider image access policies if:
 
 * You build custom images for specific customers and ship them alongside images that every customer uses.
-* Some images are only for customers who purchased an add-on or a particular edition.
+* Some images are only for customers who purchased an add-on or a particular edition, and it matters that other customers can't download them. See [How policies relate to license fields](#how-policies-relate-to-license-fields).
 * You publish pre-release images that only customers on a beta or early access channel should pull. Policies are set per customer, not per channel, so put the pre-release images in their own repository, deny that repository in the application default, and allow it for each customer you assign to the beta channel. When you move a customer to a different channel, update their policy too.
 
 You probably don't need image access policies if:
@@ -40,6 +40,17 @@ Policies don't apply to:
 * Requests that use your vendor credentials, so your own pulls, air gap bundle builds, and Security Center scans keep working.
 
 When a policy blocks a pull, the registry returns an HTTP 403 error with the message `denied by vendor image access policy`. How much of that message the customer sees depends on the client they use. For example, some clients report only a failed token request.
+
+### How policies relate to license fields
+
+Many vendors use custom license fields to decide which parts of their application a customer installs, for example by checking an entitlement in a Helm chart before deploying an add-on. License fields and image access policies handle different parts of that:
+
+* A license field controls what your application deploys. If the entitlement is off, the chart doesn't render the add-on, so its image isn't pulled during installation. The image is still part of the application the customer has access to, though, so they can pull it directly from the registry with their license.
+* An image access policy controls what the registry lets the customer pull. It blocks the image even when someone requests it directly.
+
+Policies aren't connected to license fields. Changing a customer's license field doesn't change their policy, and changing their policy doesn't change their license fields. If you use both for the same add-on, update both when a customer's entitlement changes, for example in the same automation that sets the license field.
+
+If you only need to keep an add-on from being installed, a license field is usually enough. Add a policy when it also matters that customers without the entitlement can't download the image. For more information about license fields, see [Manage customer license fields](/vendor/licenses-adding-custom-fields) and [Check entitlements in Helm charts before deployment](/vendor/licenses-reference-helm).
 
 ### Air gap installations
 
