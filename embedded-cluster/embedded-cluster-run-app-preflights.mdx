@@ -1,8 +1,6 @@
 # run-app-preflights
 
-This topic describes the options available with the Embedded Cluster `run-app-preflights` command. The command reruns the application preflight checks for the running deployment, the same as rerunning them from the **Versions** page. For more information about rerunning checks from the **Versions** page, see [Rerun application preflight checks](embedded-persistent-console#rerun-preflights) in _Admin console_.
-
-The command prints the name of each check as it runs, then prints the results. It exits with a non-zero status if any check fails.
+The Embedded Cluster `run-app-preflights` command reruns the application preflight checks for the currently deployed version against the cluster as it is now, without redeploying. Use it to confirm that a problem a check reported is fixed, or to check the application's requirements from automation. It works like rerunning checks from the **Versions** page, except that it reruns only the currently deployed version. For more information about rerunning checks from the console, see [Rerun application preflight checks](embedded-persistent-console#rerun-preflights) in _Admin console_.
 
 The `run-app-preflights` command requires Embedded Cluster X.Y.Z or later.
 
@@ -31,3 +29,23 @@ sudo ./<app-slug> run-app-preflights [flags]
     <td>Help for `run-app-preflights`.</td>
   </tr>
 </table>
+
+## Output
+
+While the checks run, the command prints the check that is running. When they finish, it prints the results.
+
+With `--format text`, the default, the command writes the progress and the results to stderr. Each result is one line, prefixed with `Info`, `Warning`, or `Failed`, followed by the check's title and message.
+
+With `--format json`, the command writes the results to stdout as a JSON object, and progress still goes to stderr. You can redirect or pipe stdout without the progress lines mixed in.
+
+## Exit status
+
+The command exits with status `0` when no check fails. Warnings do not cause a non-zero exit.
+
+The command exits with a non-zero status when:
+
+* One or more checks fail.
+* The checks can't run or report an error. For details, see the Embedded Cluster daemon logs.
+* No deployed version is found, for example because a deployment is in progress. Wait for the deployment to finish, then run the command again.
+* Another rerun replaces this one, for example when a user starts a rerun from the **Versions** page.
+* The command times out waiting for version history to load or for the checks to finish.
