@@ -427,7 +427,7 @@ Run the following steps on each node, one node at a time:
     sudo k0s ctr -n k8s.io images ls -q 'labels."io.cri-containerd.pinned"==pinned' | grep -v '^sha256:' | diff /root/pinned-before.txt -
     ```
 
-    The command prints nothing when every image in the saved list is pinned again. Images from an earlier Embedded Cluster version can appear in the output, because the current air gap bundle doesn't include them. Any other image in the output means that k0s didn't load it again. For more information about restoring the images, see [Restore Embedded Cluster images after a prune](#restore-images) in this document.
+    The command prints nothing when every image in the saved list is pinned again. An image in the output means that k0s didn't load it again. For more information about restoring the images, see [Restore Embedded Cluster images after a prune](#restore-images) in this document.
 
 1. On a controller node, check that all pods are running:
 
