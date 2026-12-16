@@ -317,6 +317,150 @@ Correct the problem reported in the error, and then run the `upgrade` command ag
 
 If the error reports a cgroup v2 requirement failure, switch the affected host to cgroup v2 and reboot. In Embedded Cluster 3.21.0 and later, this check can't be bypassed, including with `--ignore-host-preflights`, and the upgrade stops before the `Continue anyway?` prompt. Other host preflight failures can still be bypassed at that prompt, or with `--ignore-host-preflights` in a headless upgrade. In earlier v3 releases, the user can bypass the cgroup v2 failure with **Continue Anyway** in the upgrade wizard, but Kubernetes 1.35 and later still won't run on cgroup v1. Check every node with [`install run-preflights`](embedded-host-preflights#check-v2-node) before starting the upgrade. See [cgroup v2](installing-embedded-requirements#cgroup-v2) in _Embedded Cluster installation requirements_.
 
+### Security scanners report vulnerabilities in images from earlier versions {#old-images}
+
+#### Symptom
+
+A host security scanner reports vulnerabilities in files under a path similar to the following:
+
+```
+DATA_DIR/k0s/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/NUMBER/fs/...
+```
+
+The files belong to images from earlier application versions that no running pod uses.
+
+In the path and in the commands in this section, `DATA_DIR` is the Embedded Cluster data directory. The default is `/var/lib/APP_SLUG`, where `APP_SLUG` is the unique slug for the application. If you installed with the `--data-dir` flag, `DATA_DIR` is that directory followed by `/APP_SLUG`. If you upgraded from Embedded Cluster v2, `DATA_DIR` is the v2 data directory: `/var/lib/embedded-cluster`, or the directory that you passed to `--data-dir` when you installed v2.
+
+#### Cause
+
+When you upgrade, the images from the earlier version stay in containerd on each node. Like any Kubernetes cluster, a node keeps images after the pods that used them are gone, so that pods can start again without pulling the image. The kubelet removes unused images on its own when the disk that holds them is more than 85% full, so on a node with free disk space, old images stay until you remove them. For more information about image garbage collection, see [Garbage Collection of Unused Containers and Images](https://kubernetes.io/docs/concepts/architecture/garbage-collection/#containers-images) in the Kubernetes documentation.
+
+In air gap installations, Embedded Cluster loads its own images from the air gap bundle and pins them, and the kubelet doesn't remove pinned images. Application images aren't pinned.
+
+#### Solution
+
+Cleaning up images isn't routine maintenance. Do it when a scanner reports old images, or when your security policy requires removing software that isn't in use from hosts.
+
+You can remove specific old images, or remove every unused image at once. Removing an application image that the application needs later is safe. The node pulls it again when a pod needs it, from the Replicated proxy registry for online installations or from the built-in registry for air gap installations. In air gap installations, the pinned Embedded Cluster images aren't in the built-in registry. If one is removed, restart k0s on that node to load it again from the air gap bundle. For more information about restoring the images, see [Restore Embedded Cluster images after a prune](#restore-images) in this document.
+
+:::important
+Don't delete snapshot directories by hand. containerd tracks them, and deleting them directly can leave its metadata out of sync.
+:::
+
+Run the commands in this section as root on the node that the scanner reports. On worker nodes, the k0s service is `k0sworker` instead of `k0scontroller`.
+
+##### Remove specific old images
+
+1. List the images on the node:
+
+    ```bash
+    sudo DATA_DIR/bin/k0s ctr -n k8s.io images ls -q | grep -v '^sha256:'
+    ```
+
+1. On a controller node, list the images that pods in the cluster use:
+
+    ```bash
+    sudo ./APP_SLUG shell -c "kubectl get pods -A -o jsonpath='{..image}'" | tr ' ' '\n' | sort -u
+    ```
+
+    Images in the first list that aren't in this list are candidates to remove. In air gap installations, leave out the pinned Embedded Cluster images, which aren't in the built-in registry. Images that only run in Jobs aren't in this list after the Job's pods are deleted. For more information about listing the images that pods use, see [List All Container Images Running in a Cluster](https://kubernetes.io/docs/tasks/access-application-cluster/list-all-running-container-images/) in the Kubernetes documentation.
+
+1. (Optional) Confirm that a scanner path belongs to an old image. The following command lists the snapshot directory numbers for one image:
+
+    ```bash
+    K0S=DATA_DIR/bin/k0s
+    for key in $(sudo $K0S ctr -n k8s.io images usage --snapshotter overlayfs IMAGE | awk 'NR>1{print $1}'); do
+      sudo $K0S ctr -n k8s.io snapshots view --target /mnt tmpview "$key" | grep -oE 'snapshots/[0-9]+/fs' | head -1
+      sudo $K0S ctr -n k8s.io snapshots rm tmpview 2>/dev/null
+    done
+    ```
+
+    Replace `IMAGE` with an image from the first step. If the `NUMBER` in the scanner path is in the output, the path belongs to that image. The `--target` flag only prints the mount command. It doesn't mount anything.
+
+1. Remove the image. containerd keeps more than one reference to each image, and the snapshot directories stay until all of them are removed. Snapshots also stay while a container uses them, including the exited containers of completed pods. If a completed pod or Job uses the image, delete it first. The following commands remove every reference that points to the same image:
+
+    ```bash
+    K0S=DATA_DIR/bin/k0s
+    DIGEST=$(sudo $K0S ctr -n k8s.io images ls | awk -v r="IMAGE" '$1==r{print $3}')
+    sudo $K0S ctr -n k8s.io images rm $(sudo $K0S ctr -n k8s.io images ls | awk -v d="$DIGEST" '$3==d{print $1}')
+    ```
+
+    Replace `IMAGE` with the image to remove. The commands remove every reference with the same digest, which can include a tag that the current release uses. Before you run them, check that none of the references with that digest is in the list of images that pods use.
+
+##### Remove all unused images
+
+This cleanup removes every image that no container on the node is using. This includes images from earlier application and Embedded Cluster versions, and images that only run in Jobs. Images that running pods use stay on the node.
+
+In air gap installations, the prune also removes the pinned Embedded Cluster images that aren't running at that moment. Restarting k0s right after the prune loads them again from the air gap bundle and pins them. On worker nodes the prune removes more of them, because many run only on controller nodes.
+
+Run the following steps on each node, one node at a time:
+
+1. For air gap installations, save the list of pinned images, so that you can compare it after the cleanup:
+
+    ```bash
+    sudo DATA_DIR/bin/k0s ctr -n k8s.io images ls -q 'labels."io.cri-containerd.pinned"==pinned' | grep -v '^sha256:' > /root/pinned-before.txt
+    ```
+
+1. Remove the unused images:
+
+    ```bash
+    sudo DATA_DIR/bin/k0s ctr -n k8s.io images prune --all
+    ```
+
+1. For air gap installations, restart k0s right away. On controller nodes, this restarts etcd and the Kubernetes API server, so wait until the node is `Ready` before you continue with the next node.
+
+    On a controller node:
+
+    ```bash
+    sudo systemctl restart k0scontroller
+    ```
+
+    On a worker node:
+
+    ```bash
+    sudo systemctl restart k0sworker
+    ```
+
+    For online installations, skip this step. The node pulls images again from the Replicated proxy registry when a pod needs them.
+
+1. For air gap installations, confirm that the pinned images are back:
+
+    ```bash
+    sudo DATA_DIR/bin/k0s ctr -n k8s.io images ls -q 'labels."io.cri-containerd.pinned"==pinned' | grep -v '^sha256:' | diff /root/pinned-before.txt -
+    ```
+
+    The command prints nothing when every image in the saved list is pinned again. Images from an earlier Embedded Cluster version can appear in the output, because the current air gap bundle doesn't include them. Any other image in the output means that k0s didn't load it again. For more information about restoring the images, see [Restore Embedded Cluster images after a prune](#restore-images) in this document.
+
+1. On a controller node, check that all pods are running:
+
+    ```bash
+    sudo ./APP_SLUG shell -c "kubectl get pods -A"
+    ```
+
+##### Restore Embedded Cluster images after a prune {#restore-images}
+
+If `k0s ctr images prune --all` ran on an air gap installation without a k0s restart afterward, or you removed a pinned Embedded Cluster image, restart k0s on that node. k0s loads the images from the air gap bundle again and pins them.
+
+On a controller node:
+
+```bash
+sudo systemctl restart k0scontroller
+```
+
+On a worker node:
+
+```bash
+sudo systemctl restart k0sworker
+```
+
+Rebooting the node also restores them. To confirm, list the pinned images and compare the names with the list from before the prune:
+
+```bash
+sudo DATA_DIR/bin/k0s ctr -n k8s.io images ls -q 'labels."io.cri-containerd.pinned"==pinned' | grep -v '^sha256:'
+```
+
+Don't use `k0s ctr images import` to restore the images. It loads them without pinning them, so the kubelet can remove them again. If it already ran, restart k0s to pin them.
+
 ### Node is `NotReady` after its kubelet client certificate expires {#kubelet-client-cert-expired}
 
 <TroubleshootKubeletCertCause/>
