@@ -1,0 +1,21 @@
+docs/vendor/packaging-private-images-ecr-iam.md
+  s_3ea4351039af6c::t_6fb4ad20ae59f8 22,27,30,98
+docs/vendor/packaging-private-images.md
+  s_3ea4351039af6c::t_5e116fd546e058 347,479
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "17c8fa6d43356091b90cca93da2f69059492e44b",
+  "prompts": {},
+  "sessions": {
+    "s_3ea4351039af6c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_3ea4351039af6c",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

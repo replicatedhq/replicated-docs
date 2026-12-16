@@ -1,0 +1,19 @@
+docs/vendor/security-center-view-vendor-portal.mdx
+  s_01f4f169ddd5bb::t_9f280759b56c13 194-195
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9a5356377b21bc479edfbd0a0a9384cfe1f12082",
+  "prompts": {},
+  "sessions": {
+    "s_01f4f169ddd5bb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_01f4f169ddd5bb",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

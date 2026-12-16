@@ -1,0 +1,25 @@
+docs/vendor/ci-overview.md
+  s_551e867bbc85a0::t_ab5f28a111949c 5,9,19,21
+docs/vendor/ci-workflows-github-actions.md
+  s_551e867bbc85a0::t_01739e64ade8d6 1,3,5,7,9,11,13,15,17,19
+docs/vendor/ci-workflows.mdx
+  s_551e867bbc85a0::t_efb4549bf8195a 9,11,104,107,134,136,138,140-142,144,146,150,156,161,223,239,241,243,245,247,249,251-252,254,256,260,264,280
+docs/vendor/testing-ci-cd.md
+  s_551e867bbc85a0::t_01728cd14cc488 9,11,13,15,17,19,21,23,25-35,39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3d45b7159e42b94e341c3ca864c729235680b9fb",
+  "prompts": {},
+  "sessions": {
+    "s_551e867bbc85a0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_551e867bbc85a0",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

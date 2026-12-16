@@ -1,0 +1,19 @@
+docs/enterprise/kurl-clean-up-node-images.mdx
+  s_27fc1d713b0baa::t_3855757dcd3bfb 11,20,30,98,111,156,168,188
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "00ab96c4245aa3a19d1eaac1500711b88e1186b8",
+  "prompts": {},
+  "sessions": {
+    "s_27fc1d713b0baa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_27fc1d713b0baa",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+sidebarEmbeddedCluster.js
+  s_d1b9db488b300e::t_eef41a012dedd4 43
+embedded-cluster/embedded-cluster-run-app-preflights.mdx
+  s_d1b9db488b300e::t_fdf44443d92a54 1-2,4,6-23,25-31
+  s_d1b9db488b300e::t_63f1a005d7829c 3,5,24
+embedded-cluster/embedded-persistent-console.mdx
+  s_d1b9db488b300e::t_8d30ce799cb0ba 94
+  s_d1b9db488b300e::t_ca4a775562f9fd 82,92-93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "354e78c9943e17b4ef71d1840bc487a61a0e9868",
+  "prompts": {},
+  "sessions": {
+    "s_d1b9db488b300e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fb2e35ae-386d-441c-83f1-59d2d3af439e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Noah Campbell <noah.edward.campbell@gmail.com>"
+    }
+  }
+}

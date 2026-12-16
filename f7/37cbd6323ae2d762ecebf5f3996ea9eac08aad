@@ -1,0 +1,19 @@
+docs/vendor/custom-domains-using.md
+  s_40f966e4c2de12::t_5e4d0c4834ab54 3,65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f737cbd6323ae2d762ecebf5f3996ea9eac08aad",
+  "prompts": {},
+  "sessions": {
+    "s_40f966e4c2de12": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_40f966e4c2de12",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

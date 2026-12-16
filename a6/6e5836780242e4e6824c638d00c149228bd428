@@ -1,0 +1,19 @@
+docs/vendor/support-inspecting-support-bundles.md
+  s_afc94d0d186e83::t_365d57110f8e1c 57-58,74,76,79-80,159
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a66e5836780242e4e6824c638d00c149228bd428",
+  "prompts": {},
+  "sessions": {
+    "s_afc94d0d186e83": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_afc94d0d186e83",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+docs/vendor/replicated-api-tokens.md
+  s_49371edb919010::t_f10642c56ecf24 78,84,147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "091bb801db942908cdb09025d467d5fcf7d8db3e",
+  "prompts": {},
+  "sessions": {
+    "s_49371edb919010": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_49371edb919010",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
