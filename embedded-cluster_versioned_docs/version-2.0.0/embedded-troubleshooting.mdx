@@ -335,7 +335,7 @@ The files belong to images from earlier application versions that no running pod
 
 When you upgrade, the images from the earlier version stay in containerd on each node. Like any Kubernetes cluster, a node keeps images after the pods that used them are gone, so that pods can start again without pulling the image. The kubelet removes unused images on its own when the disk that holds them is more than 85% full, so on a node with free disk space, old images stay until you remove them. For more information about image garbage collection, see [Garbage Collection of Unused Containers and Images](https://kubernetes.io/docs/concepts/architecture/garbage-collection/#containers-images) in the Kubernetes documentation.
 
-In air gap installations, Embedded Cluster loads its own images from the air gap bundle and pins them, so the kubelet never removes them. Application images aren't pinned.
+In air gap installations, Embedded Cluster loads its own images from the air gap bundle and pins them, so the kubelet doesn't remove them. After an upgrade, Embedded Cluster images from the earlier version that aren't in the new bundle are no longer pinned, so the cleanup in this section removes them like any other unused image. Application images aren't pinned.
 
 #### Solution
 
