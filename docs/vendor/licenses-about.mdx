@@ -96,7 +96,9 @@ additional information can be provided.
   * Hosted or SaaS editions of your application that run one installation per tenant. Create one customer for each tenant so that each installation has its own license, entitlements, and instance data. To create tenants from your own signup or billing flow, see [Automate customer management](/vendor/licenses-automate-customer-management).
   * Dedicated environments that you host and operate for a single enterprise customer.
 
-Except Community licenses, the license type is used solely for reporting purposes and a customer's access to your application is not affected by the type that you assign. You can change the type of a license at any time in the Vendor Portal or with `replicated customer update --type`. For example, if a customer upgraded from a trial to a paid account, then you could change their license type from Trial to Paid for reporting purposes.  
+Replicated uses the license type for reporting, and the type can also affect billing. For more information, see [How billing works](how-billing-works). Except for Community licenses, the customer's access to your application is not affected by the type you assign.
+
+You can change the type of a license in the Vendor Portal or with `replicated customer update --type`. For example, if a customer upgrades from a trial to a paid account, you can change their license type from Trial to Paid.
 
 ### Built-in and custom license fields
 

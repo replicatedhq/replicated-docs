@@ -144,6 +144,7 @@ const sidebars = {
             "vendor/licenses-about",
             "vendor/licenses-customer-credentials",
             "vendor/releases-creating-customer",
+            "vendor/how-billing-works",
             "vendor/licenses-automate-customer-management",
             "vendor/licenses-adding-custom-fields",
             "vendor/licenses-install-types",

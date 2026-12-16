@@ -1,0 +1,36 @@
+# How billing works
+
+The billing summary on the **Customers** page shows which licenses are billable today for the selected application. Your invoice can differ from this summary.
+
+## Billable licenses
+
+Replicated counts Paid licenses and Trial licenses past your team's trial billing period. Replicated excludes expired licenses, licenses for archived customers, and Development, Community, and Single Tenant Vendor Managed licenses.
+
+### Trial billing period
+
+To find your team's trial billing period, check **Trials** in the billing summary. The default period is 90 days. Your contract can specify a different period.
+
+Replicated measures the period from the date you created the license. If you change an existing license to Trial after that period has passed, it becomes billable as soon as you change its type, provided the license is unexpired and the customer is unarchived.
+
+## Billing tiers
+
+Replicated bills each eligible license at the highest-priced tier supported by the install options enabled on the license. This applies regardless of which install method the customer uses or how many instances they run.
+
+| Billing tier | Install options enabled on the license |
+| --- | --- |
+| Replicated Installer Airgap | Embedded Cluster, KOTS, or kURL with **Air Gap Installation Option (Replicated Installers only)** enabled. |
+| Replicated Installer | Embedded Cluster, KOTS, or kURL with the Replicated installer air gap option disabled. |
+| Helm | **Existing Cluster (Helm CLI)** is the only install type enabled, with or without **Helm CLI Air Gap Instructions (Helm CLI only)**. |
+
+For example, a license with Helm CLI and Embedded Cluster enabled is in the Replicated Installer tier when the Replicated installer air gap option is disabled, even if the customer uses only Helm CLI.
+
+## View billing details
+
+1. In the Vendor Portal, select your application and click **Customers**.
+1. Click a count in the billing summary or use the **Billing** filter to find matching licenses. Check the **Billing status** and **Billing tier** columns for each license.
+
+## Change billing for a license
+
+To lower the billing tier, edit the install options in **Manage customer**. For more information, see [Manage install types for a license](licenses-install-types).
+
+To remove a license from the billable count, change **Customer type** to a type that is excluded from billing, set a date for the license to expire, or archive the customer. If you want the license to expire, set its **Expiration policy** before you archive the customer. For more information, see [Create and manage customers](releases-creating-customer).
