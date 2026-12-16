@@ -75,13 +75,13 @@ replicated api post /v3/team/serviceaccount --body '{"name": "NAME", "policy_id"
 
 The response includes the service account token in `access_token`. Save it in a secure location. The token will not be available to view again.
 
-You can add the following optional fields to the request body:
+You can add the following optional fields to the request body. The API returns a 400 error for an `expires_in_days` or `inactivity_timeout_days` value that isn't listed, or for an inactivity period longer than the expiration.
 
 | Field | Description |
 |---|---|
 | `permissions` | Set to `read-only` to limit the service account to the read-only version of the policy. |
 | `expires_in_days` | The number of days until the service account expires: `1`, `3`, `7`, `30`, `90`, `180`, or `365`. |
-| `inactivity_timeout_days` | The number of days of inactivity after which the service account is disabled: `1`, `3`, `7`, `30`, or `90`. If you also set `expires_in_days`, this value must be equal to or less than it. |
+| `inactivity_timeout_days` | The number of days of inactivity after which the service account is disabled: `1`, `3`, `7`, `30`, or `90`. If you also set `expires_in_days`, this value can't be greater than it. |
 
 ## List and revoke service accounts
 
@@ -144,7 +144,7 @@ User API token requests act on the tokens of the user whose token makes the requ
 
 * To list your user API tokens, run `replicated api get /v3/user/tokens`. The list doesn't include token values.
 
-* To revoke a user API token, call the Vendor API with the name of the token:
+* To revoke a user API token, call the Vendor API with the name of the token. If you revoke the token that makes the request, it stops working immediately, so use a different token for any later requests. If no token of yours has that name, the API returns a 400 error.
 
     ```bash
     curl --request DELETE \
