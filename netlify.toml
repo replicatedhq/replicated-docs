@@ -564,6 +564,10 @@
   from="/vendor/helm-optional-value-keys"
   to="/reference/custom-resource-helmchart-v2"       
 
+[[redirects]]
+  from="/reference/replicated-cli-image-access-policy"
+  to="/reference/replicated-cli-app-image-access-policy"
+
 ###################################################
 # Redirects To the Release Notes Section
 ###################################################
