@@ -9,6 +9,12 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.16-3<span data-release-version="v2026.12.16-3" />
+
+Released on December 16, 2026
+
+### Improvements {#improvements-v2026-12-16-3}
+* The Release Security Container images tab loads faster and fetches vulnerability details when you open an image.
 ## v2026.12.16-2<span data-release-version="v2026.12.16-2" />
 
 Released on December 16, 2026
