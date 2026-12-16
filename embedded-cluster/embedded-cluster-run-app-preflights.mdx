@@ -1,0 +1,33 @@
+# run-app-preflights
+
+This topic describes the options available with the Embedded Cluster `run-app-preflights` command. The command reruns the application preflight checks for the running deployment, the same as rerunning them from the **Versions** page. For more information about rerunning checks from the **Versions** page, see [Rerun application preflight checks](embedded-persistent-console#rerun-preflights) in _Admin console_.
+
+The command prints the name of each check as it runs, then prints the results. It exits with a non-zero status if any check fails.
+
+The `run-app-preflights` command requires Embedded Cluster X.Y.Z or later.
+
+## Usage
+
+```bash
+sudo ./<app-slug> run-app-preflights [flags]
+```
+
+## Flags
+
+<table>
+  <tr>
+    <th width="30%">Flag</th>
+    <th width="20%">Type</th>
+    <th width="50%">Description</th>
+  </tr>
+  <tr>
+    <td>`--format`</td>
+    <td>string</td>
+    <td>Output format: `text` or `json`. The `text` format writes the results to stderr, and the `json` format writes them to stdout. **Default:** `text`</td>
+  </tr>
+  <tr>
+    <td>`-h`, `--help`</td>
+    <td></td>
+    <td>Help for `run-app-preflights`.</td>
+  </tr>
+</table>

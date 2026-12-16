@@ -40,6 +40,7 @@ module.exports = {
         "embedded-cluster-node-upgrade",
         "embedded-cluster-remove-node",
         "embedded-cluster-reset",
+        "embedded-cluster-run-app-preflights",
         "embedded-cluster-shell",
         "embedded-cluster-status",
         "embedded-cluster-support-bundle",
