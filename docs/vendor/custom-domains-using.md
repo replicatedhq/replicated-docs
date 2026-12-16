@@ -84,7 +84,7 @@ After you add one or more custom domains, you can configure your application to 
 
 ### Configure Enterprise Portal domains {#enterprise-portal}
 
-The Classic Enterprise Portal and the Download Portal share a domain that you add and manage on the **Custom Domains** page, using the steps in [Add a custom domain in the Vendor Portal](#add-domain).
+The Classic Enterprise Portal and the Download Portal share a domain that you add and manage on the **Custom Domains** page, using the steps in [Add a custom domain in the Vendor Portal](#add-domain) or [Add a custom domain with the Vendor API](#add-domain-api).
 
 The new Enterprise Portal is the exception. It manages its own domains from **Enterprise Portal > Domains** instead of the **Custom Domains** page. For the steps, see [Configure a custom domain](/vendor/enterprise-portal-v2-domains). Teams that use only the new Enterprise Portal do not see Download Portal domains on the **Custom Domains** page.
 
