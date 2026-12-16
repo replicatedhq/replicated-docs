@@ -1,0 +1,19 @@
+docs/vendor/image-access-policies.md
+  s_6ef5c338ccc486::t_1dca4175c64ec4 12,44-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7872fb084da720ec7c58910ebf1ca4b852a7c850",
+  "prompts": {},
+  "sessions": {
+    "s_6ef5c338ccc486": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_6ef5c338ccc486",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
