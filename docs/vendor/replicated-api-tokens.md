@@ -10,7 +10,7 @@ The Replicated CLI also supports creating multiple authentication profiles for m
 
 The Vendor API v3 is the API that manages applications in the Replicated Vendor Portal. The Replicated CLI is an implementation of the Vendor API v3.
 
-Using the Replicated CLI and Vendor API V3 requires an API token for authorization. Tokens are primarily used for automated customer, channel, and release management. You create tokens in the Vendor Portal.
+Using the Replicated CLI and Vendor API V3 requires an API token for authorization. Tokens are primarily used for automated customer, channel, and release management. You create your first token in the Vendor Portal. After that, you can also create, list, and revoke tokens with the Vendor API.
 
 The following types of tokens are available:
 
@@ -65,6 +65,42 @@ To create a service account:
 
 1. (Recommended) Add the token to a Replicated authentication profile. See [Authenticate](/reference/replicated-cli-installing#auth) in _Installing the Replicated CLI_.
 
+### Create a service account with the Vendor API
+
+To create a service account with the Vendor API, run the following command, where `POLICY_ID` is the ID of the RBAC policy to assign. To get policy IDs, run `replicated policy ls`.
+
+```bash
+replicated api post /v3/team/serviceaccount --body '{"name": "NAME", "policy_id": "POLICY_ID"}'
+```
+
+The response includes the service account token in `access_token`. Save it in a secure location. The token will not be available to view again.
+
+You can add the following optional fields to the request body. The API returns a 400 error for an `expires_in_days` or `inactivity_timeout_days` value that isn't listed.
+
+| Field | Description |
+|---|---|
+| `permissions` | Set to `read-only` to limit the service account to the read-only version of the policy. |
+| `expires_in_days` | The number of days until the service account expires: `1`, `3`, `7`, `30`, `90`, `180`, or `365`. |
+| `inactivity_timeout_days` | The number of days of inactivity after which the service account is disabled: `1`, `3`, `7`, `30`, or `90`. If you also set `expires_in_days`, this value can't be greater than it, or the API returns a 400 error. |
+
+## List and revoke service accounts
+
+To list service accounts with the Vendor API, run:
+
+```bash
+replicated api get /v3/team/serviceaccounts
+```
+
+The Replicated CLI doesn't have a delete command. To revoke a service account, call the Vendor API with the name of the service account. Revoking a service account invalidates its token.
+
+```bash
+curl --request DELETE \
+  --url https://api.replicated.com/vendor/v3/team/serviceaccount \
+  --header "Authorization: $REPLICATED_API_TOKEN" \
+  --header "Content-Type: application/json" \
+  --data '{"name": "NAME"}'
+```
+
 ## Generate a user API token
 
 To generate a user API token:
@@ -95,3 +131,25 @@ To generate a user API token:
 :::note
 To revoke a token, select **Revoke token** for the token that you want to delete.
 :::
+
+### Manage user API tokens with the Vendor API
+
+User API token requests act on the tokens of the user whose token makes the request.
+
+* To create a user API token, run the following command. To create a read-only token, add `"read_only": true` to the request body. The response includes the token in `access_token`. Save it in a secure location. The token will not be available to view again.
+
+    ```bash
+    replicated api post /v3/user/token --body '{"name": "NAME"}'
+    ```
+
+* To list your user API tokens, run `replicated api get /v3/user/tokens`. The list doesn't include token values.
+
+* To revoke a user API token, call the Vendor API with the name of the token. If you revoke the token that makes the request, it stops working immediately, so use a different token for any later requests. If no token of yours has that name, the API returns a 400 error.
+
+    ```bash
+    curl --request DELETE \
+      --url https://api.replicated.com/vendor/v3/user/token \
+      --header "Authorization: $REPLICATED_API_TOKEN" \
+      --header "Content-Type: application/json" \
+      --data '{"name": "NAME"}'
+    ```
