@@ -1,0 +1,19 @@
+docs/vendor/packaging-private-images.md
+  s_08216af2aaca8f::t_0865ab9533ba0c 476
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d0c1454901edc75d3622c06fae9c18c959f0930a",
+  "prompts": {},
+  "sessions": {
+    "s_08216af2aaca8f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_08216af2aaca8f",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
