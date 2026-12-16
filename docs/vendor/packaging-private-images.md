@@ -297,6 +297,8 @@ This section covers external registries. For images hosted in the Replicated reg
 
 When the registry is scoped to specific applications, only customers with a valid license for the specified applications have pull-through access to the images in the registry. Additionally, when you add new applications to your team, those applications do not automatically get access to the registry.
 
+To limit which repositories individual customers can pull from a linked registry, configure [image access policies](/vendor/image-access-policies).
+
 To scope a registry to specific applications:
 
 1. In the **Vendor Portal**, go to **Image Registries** and click **Edit** next to the target registry.
