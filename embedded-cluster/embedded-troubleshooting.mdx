@@ -459,8 +459,6 @@ Rebooting the node also restores them. To confirm, list the pinned images and co
 sudo DATA_DIR/bin/k0s ctr -n k8s.io images ls -q 'labels."io.cri-containerd.pinned"==pinned' | grep -v '^sha256:'
 ```
 
-Don't use `k0s ctr images import` to restore the images. It loads them without pinning them, so the kubelet can remove them again. If it already ran, restart k0s to pin them.
-
 ### Node is `NotReady` after its kubelet client certificate expires {#kubelet-client-cert-expired}
 
 <TroubleshootKubeletCertCause/>
