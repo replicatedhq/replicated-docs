@@ -341,7 +341,7 @@ In air gap installations, Embedded Cluster loads its own images from the air gap
 
 Cleaning up images isn't routine maintenance. Do it when a scanner reports old images, or when your security policy requires removing software that isn't in use from hosts.
 
-You can remove specific old images, or turn on age-based cleanup once to remove every unused image. Removing an image that the application needs later is safe. The node pulls it again when a pod needs it, from the Replicated proxy registry for online installations or from the built-in registry for air gap installations.
+You can remove specific old images, or turn on age-based cleanup once to remove every unused image. Removing an application image that the application needs later is safe. The node pulls it again when a pod needs it, from the Replicated proxy registry for online installations or from the built-in registry for air gap installations. Embedded Cluster images in air gap installations aren't in the built-in registry. If you remove one, restart k0s on that node to load it again. For more information, see [Restore Embedded Cluster images after a prune](#restore-images) in this document.
 
 :::important
 On an air gap installation, `k0s ctr images prune --all` deletes Embedded Cluster images that aren't running at that moment, even though they're pinned. If you run it, restart k0s on the same node afterward. For more information about restoring the images, see [Restore Embedded Cluster images after a prune](#restore-images) in this document.
@@ -359,7 +359,13 @@ Run the commands in this section as root on the node that the scanner reports.
     sudo k0s ctr -n k8s.io images ls -q | grep -v '^sha256:'
     ```
 
-    Compare the list with the image versions that the current release uses.
+1. On a controller node, list the images that pods in the cluster use:
+
+    ```bash
+    sudo k0s kubectl get pods -A -o jsonpath='{..image}' | tr ' ' '\n' | sort -u
+    ```
+
+    Images in the first list that aren't in this list are candidates to remove. In air gap installations, leave out the pinned Embedded Cluster images, which aren't in the built-in registry. Images that only run in Jobs aren't in this list after the Job's pods are deleted. For more information about listing the images that pods use, see [List All Container Images Running in a Cluster](https://kubernetes.io/docs/tasks/access-application-cluster/list-all-running-container-images/) in the Kubernetes documentation.
 
 1. (Optional) Confirm that a scanner path belongs to an old image. The following command lists the snapshot directory numbers for one image:
 
@@ -370,20 +376,22 @@ Run the commands in this section as root on the node that the scanner reports.
     done
     ```
 
-    Replace `IMAGE` with an image from the previous step. If the `NUMBER` in the scanner path is in the output, the path belongs to that image. The `--target` flag only prints the mount command. It doesn't mount anything.
+    Replace `IMAGE` with an image from the first step. If the `NUMBER` in the scanner path is in the output, the path belongs to that image. The `--target` flag only prints the mount command. It doesn't mount anything.
 
-1. Remove the image. containerd keeps more than one reference to each image, and the snapshot directories stay until all of them are removed. The following commands remove every reference that points to the same image:
+1. Remove the image. containerd keeps more than one reference to each image, and the snapshot directories stay until all of them are removed. Snapshots also stay while a container uses them, including the exited containers of completed pods. If a completed pod or Job uses the image, delete it first. The following commands remove every reference that points to the same image:
 
     ```bash
     DIGEST=$(sudo k0s ctr -n k8s.io images ls | awk -v r="IMAGE" '$1==r{print $3}')
     sudo k0s ctr -n k8s.io images rm --sync $(sudo k0s ctr -n k8s.io images ls | awk -v d="$DIGEST" '$3==d{print $1}')
     ```
 
-    Replace `IMAGE` with the image to remove.
+    Replace `IMAGE` with the image to remove. The commands remove every reference with the same digest, which can include a tag that the current release uses. Before you run them, check that none of the references with that digest is in the list of images that pods use.
 
 ##### Remove all unused images
 
 This one-time cleanup removes every image that no pod is using, including images that only run in Jobs. Images that pods are using and the pinned Embedded Cluster images stay on the node.
+
+This method requires Kubernetes 1.30 or later. On earlier versions, the kubelet doesn't start with `imageMaximumGCAge` set.
 
 1. On a controller node, view the current worker profiles:
 
@@ -391,14 +399,14 @@ This one-time cleanup removes every image that no pod is using, including images
     sudo k0s kubectl -n kube-system get clusterconfig k0s -o jsonpath='{.spec.workerProfiles}'
     ```
 
-1. Add `imageMaximumGCAge` to the `default` worker profile. The patch replaces the whole list, so include every existing value from the previous step. For example, on an installation that uses the default data directory (if you installed with `--data-dir`, the `podLogsDir` value from the previous step starts with that directory):
+1. Add `imageMaximumGCAge` to the worker profile that the nodes use. If the previous step printed one or more profiles, the nodes use the first one. Add the setting to its values, and keep every profile and value from the previous step, because the patch replaces the whole list. If the previous step printed nothing, use the name `default`. For example, on an installation where the previous step printed nothing:
 
     ```bash
     sudo k0s kubectl -n kube-system patch clusterconfig k0s --type=merge \
-      -p '{"spec":{"workerProfiles":[{"name":"default","values":{"podLogsDir":"/var/lib/embedded-cluster/k0s/pod-logs","imageMaximumGCAge":"10m"}}]}}'
+      -p '{"spec":{"workerProfiles":[{"name":"default","values":{"imageMaximumGCAge":"10m"}}]}}'
     ```
 
-1. Restart k0s on every node. Use `k0scontroller` on controller nodes and `k0sworker` on worker nodes:
+1. Restart k0s on each node, one node at a time. On controller nodes, this restarts etcd and the Kubernetes API server. Wait until the node is `Ready` before you restart the next one. Use `k0scontroller` on controller nodes and `k0sworker` on worker nodes:
 
     ```bash
     sudo systemctl restart k0scontroller
@@ -410,7 +418,7 @@ This one-time cleanup removes every image that no pod is using, including images
     sudo journalctl -u k0scontroller --since "20 min ago" | grep "Removing image"
     ```
 
-1. Run the patch again without `imageMaximumGCAge`, and then restart k0s on every node.
+1. Patch `workerProfiles` back to what the first step printed, and then restart k0s on each node, one node at a time. If the first step printed nothing, remove the field with `-p '{"spec":{"workerProfiles":null}}'`.
 
 ##### Restore Embedded Cluster images after a prune {#restore-images}
 
