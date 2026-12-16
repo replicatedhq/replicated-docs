@@ -439,7 +439,7 @@ Run the following steps on each node, one node at a time:
 
 ##### Restore Embedded Cluster images after a prune {#restore-images}
 
-If `k0s ctr images prune --all` ran on an air gap installation without a k0s restart afterward, or you removed a pinned Embedded Cluster image, restart k0s on that node. k0s loads the images from the air gap bundle again and pins them.
+If `k0s ctr images prune --all` ran on an air gap installation without a k0s restart afterward, or you removed a pinned Embedded Cluster image, restart k0s on that node. k0s loads the images from the air gap bundle again and pins them. The restart also pins bundle images that were loaded another way, such as with `k0s ctr images import`.
 
 On a controller node:
 
