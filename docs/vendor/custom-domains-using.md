@@ -1,8 +1,8 @@
 # Use custom domains
 
-This topic describes how to use the Replicated Vendor Portal to add and manage custom domains to alias Replicated endpoints, including the Replicated registry, the Replicated proxy registry, the Replicated app service, the Replicated Enterprise Portal, and the Replicated Download Portal.
+This topic describes how to use the Replicated Vendor Portal or the Vendor API v3 to add and manage custom domains to alias Replicated endpoints, including the Replicated registry, the Replicated proxy registry, the Replicated app service, the Replicated Enterprise Portal, and the Replicated Download Portal.
 
-For information about adding and managing custom domains with the Vendor API v3, see the [customHostnames](https://replicated-vendor-api.readme.io/reference/createcustomhostname) section in the Vendor API v3 documentation.
+For the full request and response reference, see the [customHostnames](https://replicated-vendor-api.readme.io/reference/createcustomhostname) section in the Vendor API v3 documentation.
 
 For more information about custom domains, see [About Custom Domains](custom-domains).
 
@@ -62,7 +62,7 @@ To add and verify a custom domain:
 
 To add a custom domain with the Vendor API:
 
-1. Add the domain, where `APP_ID` is the ID of the application. The key in the request body is the Replicated endpoint for the domain: `registry`, `proxy`, `downloadPortal`, or `replicatedApp`. To get application IDs, run `replicated app ls`.
+1. Add the domain, where `APP_ID` is the ID of the application. The key in the request body is the Replicated endpoint for the domain: `registry`, `proxy`, `downloadPortal`, or `replicatedApp`. Use `downloadPortal` for the domain that the Download Portal and the Classic Enterprise Portal share. To get application IDs, run `replicated app ls`.
 
    ```bash
    replicated api post /v3/app/APP_ID/custom-hostname --body '{"proxy": {"hostname": "proxy.example.com"}}'
@@ -80,7 +80,7 @@ To add a custom domain with the Vendor API:
 
 ## Use custom domains
 
-After you add one or more custom domains in the Vendor Portal, you can configure your application to use the domains. 
+After you add one or more custom domains, you can configure your application to use the domains. 
 
 ### Configure Enterprise Portal domains {#enterprise-portal}
 
@@ -207,7 +207,7 @@ To remove a custom domain:
 
 1. Click **Remove** next to the unused domain in the list, and then click **Yes, remove domain**.
 
-To remove a custom domain with the Vendor API, send a `DELETE` request with the endpoint key and the domain. The same warnings apply.
+To remove a custom domain with the Vendor API, send a `DELETE` request with the endpoint key and the domain. The same warnings apply. The Replicated CLI doesn't have a delete command, so this example uses `curl`. Set `REPLICATED_API_TOKEN` to a Vendor API token. For more information, see [Generate API Tokens](replicated-api-tokens).
 
 ```bash
 curl --request DELETE \
