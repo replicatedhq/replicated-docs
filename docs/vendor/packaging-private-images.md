@@ -475,4 +475,4 @@ To get the egress by customer or by day for an application, replace `summary` wi
 replicated api get '/v3/registry/egress/images?app_id=APP_ID&customer_id=CUSTOMER_ID'
 ```
 
-By default, these endpoints return the current month. Sizes are in bytes. Getting egress by customer requires read access to every customer with egress for the application. Getting a customer's egress by image requires read access to that customer. Otherwise, the request returns a 403 error.
+By default, these endpoints return the current month. Sizes are in bytes. Getting egress by customer requires read access to every customer with egress for the application. Getting a customer's egress by image requires read access to that customer. Read access to a customer is the `kots/app/[:appid]/license/[:customerid]/read` RBAC permission. Without it, the request returns a 403 error. See [RBAC resource names](/vendor/team-management-rbac-resource-names).

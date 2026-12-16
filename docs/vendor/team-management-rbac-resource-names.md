@@ -29,7 +29,7 @@ Grants the holder permission to modify application settings, such as renaming th
 
 ### kots/externalregistry/list
 
-Grants the holder permission to list external Docker registries for applications and view registry egress totals. Customer-level egress also requires permission to view every customer for the application.
+Grants the holder permission to list external Docker registries for applications and view registry egress totals. Customer-level egress also requires permission to view every customer with attributed egress for the application.
 
 ### kots/externalregistry/create
 
