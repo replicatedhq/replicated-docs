@@ -1,0 +1,19 @@
+docs/reference/replicated-sdk-apis.md
+  s_8decf8f099899d::t_11f19219c38545 17-18,21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "479f134e21f94d6e4d8a7371bdb3c0df13ce7f35",
+  "prompts": {},
+  "sessions": {
+    "s_8decf8f099899d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a251c0-91ab-7470-8852-ce201ff197bb",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Mikhail Swift <mikhail@replicated.com>"
+    }
+  }
+}

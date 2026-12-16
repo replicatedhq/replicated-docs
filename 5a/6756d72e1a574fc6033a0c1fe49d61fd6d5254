@@ -1,0 +1,25 @@
+embedded-cluster/embedded-cluster-create-upgrade-bundle.mdx
+  s_3e30a6bc4596b1::t_9879c9b84ee8bf 7
+embedded-cluster/embedded-cluster-node-upgrade.mdx
+  s_3e30a6bc4596b1::t_e38697accd604e 7-11,29-38
+embedded-cluster/embedded-v3-migrate.mdx
+  s_3e30a6bc4596b1::t_95a70de9bb6326 53
+embedded-cluster/updating-embedded.mdx
+  s_3e30a6bc4596b1::t_435d11995ad142 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5a6756d72e1a574fc6033a0c1fe49d61fd6d5254",
+  "prompts": {},
+  "sessions": {
+    "s_3e30a6bc4596b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_3e30a6bc4596b1",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

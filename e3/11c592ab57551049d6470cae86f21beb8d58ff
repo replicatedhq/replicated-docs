@@ -1,0 +1,27 @@
+docs/intro-replicated.mdx
+  s_4f9a88111cbb74::t_3ece5eba734d86 97-102
+docs/vendor/concepts-delivery.mdx
+  s_4f9a88111cbb74::t_0bd8ccbd1b5561 30-35
+docs/vendor/releases-about.mdx
+  s_4f9a88111cbb74::t_33b6cc6f6a71f2 158-163
+docs/vendor/replicated-onboarding-air-gap.mdx
+  s_4f9a88111cbb74::t_cacf17dec47752 96-106
+docs/vendor/tutorial-helm-cli.mdx
+  s_4f9a88111cbb74::t_725d4e4611d43a 140-143,146-149,229-232,254-257,327-330
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e311c592ab57551049d6470cae86f21beb8d58ff",
+  "prompts": {},
+  "sessions": {
+    "s_4f9a88111cbb74": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_4f9a88111cbb74",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

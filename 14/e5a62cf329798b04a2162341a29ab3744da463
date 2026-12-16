@@ -1,0 +1,39 @@
+docs/partials/getting-started/_enterprise-portal.mdx
+  s_21ffa1e975c487::t_6866f41cd1eb47 1,5-11,17,19,21
+docs/partials/helm/_helm-cr-weight.mdx
+  s_21ffa1e975c487::t_351fc8dc2a8fb4 11
+docs/vendor/concepts-delivery.mdx
+  s_21ffa1e975c487::t_154aeec54a075f 38
+docs/vendor/customer-reporting.md
+  s_21ffa1e975c487::t_729dc17c10b555 71,116
+docs/vendor/helm-install-airgap.mdx
+  s_21ffa1e975c487::t_99cb85720744fe 45,49-53
+docs/vendor/install-with-helm.mdx
+  s_21ffa1e975c487::t_ca61dbbafc05ee 50
+docs/vendor/operator-defining-additional-images.mdx
+  s_21ffa1e975c487::t_54b27168be9c3b 86
+docs/vendor/packaging-include-resources.md
+  s_21ffa1e975c487::t_e721fa3430df27 58
+docs/vendor/preflight-support-bundle-about.mdx
+  s_21ffa1e975c487::t_b37b3bb4407aa6 171
+docs/vendor/security-center-about.mdx
+  s_21ffa1e975c487::t_5c612c00101c70 44
+docusaurus.config.js
+  s_21ffa1e975c487::t_ba53b418af31f1 193
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "14e5a62cf329798b04a2162341a29ab3744da463",
+  "prompts": {},
+  "sessions": {
+    "s_21ffa1e975c487": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_21ffa1e975c487",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

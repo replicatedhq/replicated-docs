@@ -1,0 +1,19 @@
+docs/partials/replicated-sdk/_dependency-yaml.mdx
+  s_c172ad5c2b58cb::t_bb38bcfed085cd 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "97d63115f3f7f94d80725fe05f21bc553c9a7cdb",
+  "prompts": {},
+  "sessions": {
+    "s_c172ad5c2b58cb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_c172ad5c2b58cb",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

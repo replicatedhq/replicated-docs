@@ -1,0 +1,21 @@
+docs/partials/getting-started/_enterprise-portal.mdx
+  s_f4702220644bb9::t_46714c62236b3b 5,13
+docs/vendor/replicated-onboarding.mdx
+  s_f4702220644bb9::t_6ea3132e364fa4 183,188,193,226
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ad9926460cde4555ed0303b5e856febd8ff0f15a",
+  "prompts": {},
+  "sessions": {
+    "s_f4702220644bb9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_f4702220644bb9",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

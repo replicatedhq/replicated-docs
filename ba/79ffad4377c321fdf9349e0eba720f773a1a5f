@@ -1,0 +1,23 @@
+docs/vendor/enterprise-portal-v2-about.mdx
+  s_59e3f5ddd17c77::t_b725a669e6ff8a 76
+docs/vendor/enterprise-portal-v2-access.mdx
+  s_59e3f5ddd17c77::t_54a522d44561b6 61
+docs/vendor/enterprise-portal-v2-invite.mdx
+  s_59e3f5ddd17c77::t_b0c8635de66d7b 68,81-83,128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ba79ffad4377c321fdf9349e0eba720f773a1a5f",
+  "prompts": {},
+  "sessions": {
+    "s_59e3f5ddd17c77": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6a960ef8-759c-4a71-8e69-e7986fc16fe8",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Nicholas Mullen <nwmullen@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+embedded-cluster/embedded-using.mdx
+  s_ac4547b95b165c::t_13827ec1e64441 283,285,287-293,295-314
+embedded-cluster/embedded-v3-migrate.mdx
+  s_ac4547b95b165c::t_fbd1de897678b7 103,193-202
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fd7daf363a2a3d49c8f4600bbd3868f9294f29d6",
+  "prompts": {},
+  "sessions": {
+    "s_ac4547b95b165c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_ac4547b95b165c",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

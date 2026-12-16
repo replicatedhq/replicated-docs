@@ -1,0 +1,21 @@
+docs/vendor/licenses-about-types.md
+  s_b3d9c490afb8c0::t_6cc3eedf92b515 13-17
+embedded-cluster/embedded-manage-nodes.mdx
+  s_b3d9c490afb8c0::t_89264e0f48189e 113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3f70d38db0d4bb2b11baa4712e609fa7e21b7a7c",
+  "prompts": {},
+  "sessions": {
+    "s_b3d9c490afb8c0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_b3d9c490afb8c0",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

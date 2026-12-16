@@ -1,0 +1,19 @@
+docs/reference/replicated-sdk-apis.md
+  s_b6deb704ee7034::t_7a361d04009c0d 175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "46378a8f363be5cf09a297a37377215e72183b82",
+  "prompts": {},
+  "sessions": {
+    "s_b6deb704ee7034": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_b6deb704ee7034",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

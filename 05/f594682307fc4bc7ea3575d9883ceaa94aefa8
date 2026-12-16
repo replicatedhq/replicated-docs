@@ -1,0 +1,21 @@
+docs/partials/getting-started/_enterprise-portal.mdx
+  s_9ad7ca8f6328c7::t_69fe3af9eebae2 1,5,11-13,15,17
+docs/vendor/replicated-onboarding-air-gap.mdx
+  s_9ad7ca8f6328c7::t_a505c1c2174ba8 96,98,100,102,104,106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "05f594682307fc4bc7ea3575d9883ceaa94aefa8",
+  "prompts": {},
+  "sessions": {
+    "s_9ad7ca8f6328c7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_9ad7ca8f6328c7",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

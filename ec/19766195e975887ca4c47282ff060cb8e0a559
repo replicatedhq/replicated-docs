@@ -1,0 +1,19 @@
+docs/vendor/enterprise-portal-v2-branding.mdx
+  s_b4f2581ec5a0e9::t_014ac45f0fd99b 52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ec19766195e975887ca4c47282ff060cb8e0a559",
+  "prompts": {},
+  "sessions": {
+    "s_b4f2581ec5a0e9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_b4f2581ec5a0e9",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

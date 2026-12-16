@@ -1,0 +1,16 @@
+docs/release-notes/rn-vendor-platform.md
+  h_6bd1a2fe251981 12-23,30-35
+docs/vendor/security-center-view-vendor-portal.mdx
+  h_6bd1a2fe251981 81,86-95,135
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b14a4f20e3bff464836320b85efe7ebe5c12f35e",
+  "prompts": {},
+  "humans": {
+    "h_6bd1a2fe251981": {
+      "author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

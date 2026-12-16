@@ -1,0 +1,21 @@
+docs/partials/support-bundles/_ec-support-bundle-intro.mdx
+  s_860a80f141eb29::t_99331e7cf4f926 4,8
+docs/vendor/support-modular-support-bundle-specs.md
+  s_860a80f141eb29::t_8fc2f4d37e1afd 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ec543dd9fb3c63295463c49be315e4fea8770d10",
+  "prompts": {},
+  "sessions": {
+    "s_860a80f141eb29": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_860a80f141eb29",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+docs/reference/replicated-sdk-apis.md
+  s_8decf8f099899d::t_520c09135f6e52 17
+  s_8decf8f099899d::t_689b5927e444c4 19,273,279
+  s_8decf8f099899d::t_bb33685da43c4b 18
+docs/vendor/licenses-reference-sdk.mdx
+  s_8decf8f099899d::t_839332d2ed4705 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b3724ef47543ac83f6e94d6acf1619812b53af9f",
+  "prompts": {},
+  "sessions": {
+    "s_8decf8f099899d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a251c0-91ab-7470-8852-ce201ff197bb",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Mikhail Swift <mikhail@replicated.com>"
+    }
+  }
+}

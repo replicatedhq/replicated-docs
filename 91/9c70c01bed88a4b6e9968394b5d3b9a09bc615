@@ -1,0 +1,19 @@
+docs/vendor/packaging-private-images-gar-wif.md
+  s_cec38b4e550f69::t_c658299fa5e507 13-17,26,33-34,73-84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "919c70c01bed88a4b6e9968394b5d3b9a09bc615",
+  "prompts": {},
+  "sessions": {
+    "s_cec38b4e550f69": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_cec38b4e550f69",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

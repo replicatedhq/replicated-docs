@@ -1,0 +1,74 @@
+docs/partials/helm/_storing-charts-git.mdx
+  h_6bd1a2fe251981 1-5,11
+docs/partials/install/_firewall-openings-intro.mdx
+  h_6bd1a2fe251981 3
+docs/reference/linter.mdx
+  h_6bd1a2fe251981 60-61,540-596,1117-1133
+docs/release-notes/rn-embedded-cluster-v3.md
+  h_6bd1a2fe251981 15-41
+docs/release-notes/rn-kubernetes-installer.md
+  h_6bd1a2fe251981 12-23
+docs/release-notes/rn-vendor-platform.md
+  h_6bd1a2fe251981 12-48
+docs/vendor/data-availability.md
+  h_6bd1a2fe251981 9-11
+docs/vendor/enterprise-portal-v2-about.mdx
+  h_6bd1a2fe251981 76
+docs/vendor/enterprise-portal-v2-access.mdx
+  h_6bd1a2fe251981 61
+docs/vendor/enterprise-portal-v2-content.mdx
+  h_6bd1a2fe251981 456,509,519
+docs/vendor/enterprise-portal-v2-invite.mdx
+  h_6bd1a2fe251981 19-24,58,62,128
+docs/vendor/enterprise-portal-v2-troubleshooting.mdx
+  h_6bd1a2fe251981 42
+docs/vendor/enterprise-portal-v2-use.mdx
+  h_6bd1a2fe251981 49
+docs/vendor/enterprise-portal-v2-versioned-docs.mdx
+  h_6bd1a2fe251981 14,20,22,24-32,36-37,52,62,80,84,113,124-125,132
+docs/vendor/licenses-about-types.md
+  h_6bd1a2fe251981 13,30
+docs/vendor/licenses-about.mdx
+  h_6bd1a2fe251981 99,143
+docs/vendor/licenses-automate-customer-management.mdx
+  h_6bd1a2fe251981 248,253,328
+docs/vendor/licenses-customer-credentials.mdx
+  h_6bd1a2fe251981 13
+docs/vendor/licenses-download.md
+  h_6bd1a2fe251981 5,22-29,36-43
+docs/vendor/licenses-install-types.mdx
+  h_6bd1a2fe251981 110-125
+docs/vendor/licenses-reference-helm.md
+  h_6bd1a2fe251981 49,61,92
+docs/vendor/policies-infrastructure-and-subprocessors.md
+  h_6bd1a2fe251981 31,68
+docs/vendor/private-images-about.md
+  h_6bd1a2fe251981 46-49
+docs/vendor/releases-creating-channels.md
+  h_6bd1a2fe251981 11-13,79-80
+docs/vendor/releases-creating-customer.mdx
+  h_6bd1a2fe251981 73-75,117-118,213
+docs/vendor/releases-creating-releases.mdx
+  h_6bd1a2fe251981 86-87
+docs/vendor/releases-sharing-license-install-script.mdx
+  h_6bd1a2fe251981 113-114
+docs/vendor/support-bundle-generating.mdx
+  h_6bd1a2fe251981 20-49
+docs/vendor/team-management.md
+  h_6bd1a2fe251981 17-28,60-65,78-79
+docs/vendor/testing-how-to.md
+  h_6bd1a2fe251981 469-476
+docs/vendor/testing-network-policy.md
+  h_6bd1a2fe251981 73-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "63e64b4258898c2b2fed34fe8865a744ac0003dd",
+  "prompts": {},
+  "humans": {
+    "h_6bd1a2fe251981": {
+      "author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

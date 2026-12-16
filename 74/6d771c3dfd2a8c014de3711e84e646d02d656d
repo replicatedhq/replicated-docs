@@ -1,0 +1,43 @@
+docs/vendor/enterprise-portal-v2-access.mdx
+  s_36de4c694ba1a5::t_a5830c03a297dc 32,35,58,61,66
+docs/vendor/enterprise-portal-v2-branding.mdx
+  s_36de4c694ba1a5::t_ed2783d0328979 14,32-33,71,76,78,81
+docs/vendor/enterprise-portal-v2-connect-repo.mdx
+  s_36de4c694ba1a5::t_9ae2e52f402cba 19,79,113
+docs/vendor/enterprise-portal-v2-content.mdx
+  s_36de4c694ba1a5::t_c155c94d1a08ca 360,438,489,499,509,600,638
+docs/vendor/enterprise-portal-v2-domains.mdx
+  s_36de4c694ba1a5::t_87e2c92bff7622 29,55
+docs/vendor/enterprise-portal-v2-emails.mdx
+  s_36de4c694ba1a5::t_65b17cad9bfbf0 10,21,125
+docs/vendor/enterprise-portal-v2-invite.mdx
+  s_36de4c694ba1a5::t_482d954000116f 56,120,142,154-155
+docs/vendor/enterprise-portal-v2-portal-features.mdx
+  s_36de4c694ba1a5::t_bbc2dad3fdc3a6 4,21-22,81
+docs/vendor/enterprise-portal-v2-self-serve-signup.mdx
+  s_36de4c694ba1a5::t_30deea3b4a5b83 13-16,19
+docs/vendor/enterprise-portal-v2-terraform.mdx
+  s_36de4c694ba1a5::t_1052bc1d85c58a 8,20,73,77,91,97,99
+docs/vendor/enterprise-portal-v2-troubleshooting.mdx
+  s_36de4c694ba1a5::t_caa570a91ab69c 11,18,53,71,98,120
+docs/vendor/enterprise-portal-v2-versioned-docs.mdx
+  s_36de4c694ba1a5::t_c14b614ef8af7e 77
+docs/vendor/enterprise-portal-v2-webhooks.mdx
+  s_36de4c694ba1a5::t_9cd5f6c3bf713e 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "746d771c3dfd2a8c014de3711e84e646d02d656d",
+  "prompts": {},
+  "sessions": {
+    "s_36de4c694ba1a5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_36de4c694ba1a5",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+docs/intro-replicated.mdx
+  h_6bd1a2fe251981 97,99,101
+docs/partials/helm/_helm-cr-weight.mdx
+  h_6bd1a2fe251981 11
+docs/partials/replicated-sdk/_dependency-yaml.mdx
+  h_6bd1a2fe251981 6
+docs/reference/notifications-events-filters.md
+  h_6bd1a2fe251981 492,517-543
+docs/release-notes/rn-embedded-cluster-v3.md
+  h_6bd1a2fe251981 15-39
+docs/release-notes/rn-vendor-platform.md
+  h_6bd1a2fe251981 12-23
+docs/vendor/concepts-delivery.mdx
+  h_6bd1a2fe251981 30,32,34,38
+docs/vendor/concepts-license.mdx
+  h_6bd1a2fe251981 14-15
+docs/vendor/customer-reporting.md
+  h_6bd1a2fe251981 71,116
+docs/vendor/enterprise-portal-use.mdx
+  h_6bd1a2fe251981 250
+docs/vendor/enterprise-portal-v2-content.mdx
+  h_6bd1a2fe251981 399-416,421,483,485,487
+docs/vendor/enterprise-portal-v2-emails.mdx
+  h_6bd1a2fe251981 27-28
+docs/vendor/enterprise-portal-v2-invite.mdx
+  h_6bd1a2fe251981 126
+docs/vendor/enterprise-portal-v2-mdx-components.mdx
+  h_6bd1a2fe251981 114-130,295-307,488-491
+docs/vendor/enterprise-portal-v2-self-serve-signup.mdx
+  h_6bd1a2fe251981 17-19,64,66
+docs/vendor/enterprise-portal-v2-service-account-automation.mdx
+  h_6bd1a2fe251981 162-171,283
+docs/vendor/enterprise-portal-v2-terraform.mdx
+  h_6bd1a2fe251981 156
+docs/vendor/enterprise-portal-v2-troubleshooting.mdx
+  h_6bd1a2fe251981 26-35,65-68
+docs/vendor/enterprise-portal-v2-use.mdx
+  h_6bd1a2fe251981 152,167
+docs/vendor/enterprise-portal-v2-vendor-api-automation.mdx
+  h_6bd1a2fe251981 28,58-59,128,215-224
+docs/vendor/enterprise-portal-v2-webhooks.mdx
+  h_6bd1a2fe251981 7
+docs/vendor/event-notifications-create.mdx
+  h_6bd1a2fe251981 32,131,144-153
+docs/vendor/event-notifications-manage.mdx
+  h_6bd1a2fe251981 22-23
+docs/vendor/helm-install-airgap.mdx
+  h_6bd1a2fe251981 45,49-53
+docs/vendor/install-with-helm.mdx
+  h_6bd1a2fe251981 50
+docs/vendor/instance-insights-details.md
+  h_6bd1a2fe251981 138-147
+docs/vendor/licenses-about.mdx
+  h_6bd1a2fe251981 54,69-82,178
+docs/vendor/licenses-customer-credentials.mdx
+  h_6bd1a2fe251981 41
+docs/vendor/operator-defining-additional-images.mdx
+  h_6bd1a2fe251981 86
+docs/vendor/packaging-include-resources.md
+  h_6bd1a2fe251981 58
+docs/vendor/preflight-support-bundle-about.mdx
+  h_6bd1a2fe251981 171
+docs/vendor/releases-about.mdx
+  h_6bd1a2fe251981 158-163
+docs/vendor/security-center-about.mdx
+  h_6bd1a2fe251981 44
+docs/vendor/tutorial-helm-cli.mdx
+  h_6bd1a2fe251981 16-17,28-29,119,121,131-137,139,141,143,145,147,149-190,196,198-202,204,232,234,236,238,240,242,244,246,249,252,254,256-259,261,263,294,296,298,300,302,332,334,336
+docusaurus.config.js
+  h_6bd1a2fe251981 185-192,195-196,201
+embedded-cluster/embedded-manage-nodes.mdx
+  h_6bd1a2fe251981 138-151
+package-lock.json
+  h_6bd1a2fe251981 10378-10380,12767-12769,20399-20401,21558-21560,21765-21767
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "33217cfd9f7bdccaf0ad2b80b25547bc94f8afcf",
+  "prompts": {},
+  "humans": {
+    "h_6bd1a2fe251981": {
+      "author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

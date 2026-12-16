@@ -1,0 +1,19 @@
+docs/vendor/enterprise-portal-v2-connect-repo.mdx
+  s_deb92d505e1704::t_8a64b44f5f159e 41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a425f2234e5dae097b48edcedb9dea6b2ad391a6",
+  "prompts": {},
+  "sessions": {
+    "s_deb92d505e1704": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_deb92d505e1704",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+docs/vendor/tutorial-cmx-airgap.mdx
+  s_bf629a2f919e46::t_3389ef7353761a 7,66,82,118,166,187,197,200,209,221
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "876d74c5377f63db2f369070b5a3f83934ba9bde",
+  "prompts": {},
+  "sessions": {
+    "s_bf629a2f919e46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_bf629a2f919e46",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

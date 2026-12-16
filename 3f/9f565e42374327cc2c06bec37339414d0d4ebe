@@ -1,0 +1,19 @@
+docs/vendor/team-management.md
+  s_63aedcdc9ea7c9::t_9cbb214ead1ba2 17-22,54-59,72-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3f9f565e42374327cc2c06bec37339414d0d4ebe",
+  "prompts": {},
+  "sessions": {
+    "s_63aedcdc9ea7c9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_63aedcdc9ea7c9",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

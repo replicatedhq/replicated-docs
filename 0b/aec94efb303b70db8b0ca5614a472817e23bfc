@@ -1,0 +1,21 @@
+docs/vendor/enterprise-portal-v2-domains.mdx
+  s_c7d2658347cfec::t_73cbfa3e884d4d 15-20,31-32,47-49
+docs/vendor/enterprise-portal-v2-use.mdx
+  s_c7d2658347cfec::t_073c96b600bbea 17,25,27-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0baec94efb303b70db8b0ca5614a472817e23bfc",
+  "prompts": {},
+  "sessions": {
+    "s_c7d2658347cfec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_c7d2658347cfec",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

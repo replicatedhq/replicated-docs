@@ -1,0 +1,19 @@
+docs/vendor/ci-workflows.mdx
+  s_c0b5498e569dc0::t_21faa9f36c3b21 120,132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "da107676f70726c760129f32c306f4f215066c85",
+  "prompts": {},
+  "sessions": {
+    "s_c0b5498e569dc0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_c0b5498e569dc0",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+docs/vendor/licenses-about-types.md
+  s_f099ff862cb9f9::t_23ddc89a25a3ce 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "795f5be00121f54d2616269ca5b6c6156b18e3b1",
+  "prompts": {},
+  "sessions": {
+    "s_f099ff862cb9f9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_f099ff862cb9f9",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

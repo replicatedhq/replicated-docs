@@ -1,0 +1,19 @@
+docs/vendor/tutorial-helm-cli.mdx
+  s_5f610378cb4a73::t_6fbbc74f0da758 155-161,168,171-172,184,219,227
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e72448d3a682b7dc60371fec21edcfe5f6ded76b",
+  "prompts": {},
+  "sessions": {
+    "s_5f610378cb4a73": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_5f610378cb4a73",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

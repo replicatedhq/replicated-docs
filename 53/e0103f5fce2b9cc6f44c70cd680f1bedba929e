@@ -1,0 +1,19 @@
+docs/vendor/helm-install-values-schema.mdx
+  s_354f1e1fe93f4a::t_257640033b76b3 63-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "53e0103f5fce2b9cc6f44c70cd680f1bedba929e",
+  "prompts": {},
+  "sessions": {
+    "s_354f1e1fe93f4a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_354f1e1fe93f4a",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

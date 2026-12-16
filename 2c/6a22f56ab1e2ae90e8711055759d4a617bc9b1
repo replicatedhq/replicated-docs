@@ -1,0 +1,19 @@
+docs/vendor/enterprise-portal-v2-content.mdx
+  s_fc520f73a82078::t_17b4d96c2f62f9 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2c6a22f56ab1e2ae90e8711055759d4a617bc9b1",
+  "prompts": {},
+  "sessions": {
+    "s_fc520f73a82078": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24701b49-78bb-45c5-aa65-5fcd87d1bc22",
+        "model": "unknown"
+      },
+      "human_author": "Lawrence Lee Keener <lawrence@replicated.com>"
+    }
+  }
+}

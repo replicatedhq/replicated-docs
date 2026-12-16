@@ -1,0 +1,19 @@
+docs/vendor/tutorial-embedded-cluster-automation.mdx
+  s_13723ad1a63cbe::t_f983ac5e45ec54 185
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "89b281d9ab10c9095426f82b1dc6ad3d79fc8fad",
+  "prompts": {},
+  "sessions": {
+    "s_13723ad1a63cbe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_13723ad1a63cbe",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

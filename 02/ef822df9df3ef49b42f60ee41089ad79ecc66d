@@ -1,0 +1,21 @@
+docs/vendor/preflight-support-bundle-about.mdx
+  s_b135a981f9fa70::t_6b3ec7f45e8be8 95
+embedded-cluster/embedded-persistent-console.mdx
+  s_b135a981f9fa70::t_0d47be5d26ab3b 14,40,80-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "02ef822df9df3ef49b42f60ee41089ad79ecc66d",
+  "prompts": {},
+  "sessions": {
+    "s_b135a981f9fa70": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_b135a981f9fa70",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

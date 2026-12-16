@@ -1,0 +1,19 @@
+docs/vendor/packaging-private-registry-security.md
+  s_268f2f194ce934::t_1f3bef99805dd4 34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c2af67015c2819c917c0febd4471a2b4c9380977",
+  "prompts": {},
+  "sessions": {
+    "s_268f2f194ce934": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_268f2f194ce934",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

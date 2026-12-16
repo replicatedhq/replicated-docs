@@ -1,0 +1,19 @@
+embedded-cluster_versioned_docs/version-2.0.0/embedded-using.mdx
+  s_e8730a4c1b98e6::t_aadeb43bcb6c56 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d374493612c181bf63fa93ef8094f524a92770d1",
+  "prompts": {},
+  "sessions": {
+    "s_e8730a4c1b98e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_e8730a4c1b98e6",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+docs/vendor/licenses-about-types.md
+  s_19ac182c24a244::t_23cce089c18c49 17,30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f3d224a6d8d65321bebafb8a51bde1d38720a472",
+  "prompts": {},
+  "sessions": {
+    "s_19ac182c24a244": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_19ac182c24a244",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

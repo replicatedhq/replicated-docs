@@ -1,0 +1,33 @@
+docs/vendor/licenses-about-types.md
+  s_814a4dbc150db6::t_6be7b19fa0da51 13,30
+docs/vendor/licenses-about.mdx
+  s_814a4dbc150db6::t_bd2ad0a205e718 99,143
+docs/vendor/licenses-automate-customer-management.mdx
+  s_814a4dbc150db6::t_19f5b2129a852c 248,253
+docs/vendor/licenses-customer-credentials.mdx
+  s_814a4dbc150db6::t_8c62088ece1877 13
+docs/vendor/licenses-download.md
+  s_814a4dbc150db6::t_1eca34813888a5 5,22-29,36-43
+docs/vendor/licenses-install-types.mdx
+  s_814a4dbc150db6::t_c2d97bebe677b7 110-125
+docs/vendor/licenses-reference-helm.md
+  s_814a4dbc150db6::t_2de24de5bff1c9 49,61,92
+docs/vendor/releases-creating-customer.mdx
+  s_814a4dbc150db6::t_44abfa8a974bab 73-75,117-118,213
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "050cc40eb1705f674f849af78cc8d1f88d6f72e4",
+  "prompts": {},
+  "sessions": {
+    "s_814a4dbc150db6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_814a4dbc150db6",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

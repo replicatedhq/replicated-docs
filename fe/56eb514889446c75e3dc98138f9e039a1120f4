@@ -1,0 +1,20 @@
+docs/reference/linter.mdx
+  s_80c85b3db71080::t_429d305a67ffcc 60-61,540-596,1117-1132
+  s_80c85b3db71080::t_b2dfbe9458e60d 1133
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fe56eb514889446c75e3dc98138f9e039a1120f4",
+  "prompts": {},
+  "sessions": {
+    "s_80c85b3db71080": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2611b-4651-7cd2-8449-c9ea4daa3be9",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Olivia Campbell <olivia.susan.campbell@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+docs/vendor/environment-setup.mdx
+  s_89627ad0c45065::t_122271c7923c9e 29,51,85-86
+docs/vendor/replicated-onboarding-air-gap.mdx
+  s_89627ad0c45065::t_2a2b306a64bbd4 115-117,120
+embedded-cluster_versioned_docs/version-2.0.0/embedded-using.mdx
+  s_89627ad0c45065::t_798fb81e2b78c9 130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f2d9aa1f7460f53b8c007e7c11263095cfdf3ed0",
+  "prompts": {},
+  "sessions": {
+    "s_89627ad0c45065": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_89627ad0c45065",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

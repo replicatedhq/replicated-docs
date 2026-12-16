@@ -1,0 +1,23 @@
+sidebars.js
+  s_09ac51cdcc3540::t_003d2d5bff243b 495
+docs/vendor/packaging-private-images-gar-wif.md
+  s_09ac51cdcc3540::t_a133acdbb2f433 1-50
+docs/vendor/packaging-private-images.md
+  s_09ac51cdcc3540::t_58f00204dc158e 126-128,140,145-146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a996bff5d83f2d53ffa78ac691e536729165a9ef",
+  "prompts": {},
+  "sessions": {
+    "s_09ac51cdcc3540": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22ffe-ec75-7fa2-ba4b-d1cceda48c13",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Mikhail Swift <mikhail@replicated.com>"
+    }
+  }
+}

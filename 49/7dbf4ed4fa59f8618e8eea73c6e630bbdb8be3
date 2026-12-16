@@ -1,0 +1,19 @@
+docs/vendor/tutorial-cmx-airgap.mdx
+  s_112a5488930bf9::t_5ff0587993b94f 82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "497dbf4ed4fa59f8618e8eea73c6e630bbdb8be3",
+  "prompts": {},
+  "sessions": {
+    "s_112a5488930bf9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_112a5488930bf9",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

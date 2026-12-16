@@ -1,0 +1,21 @@
+embedded-cluster/installing-embedded-requirements.mdx
+  s_3a6ed262b25b23::t_12775f34a8ebfc 22-37
+embedded-cluster_versioned_docs/version-2.0.0/installing-embedded-requirements.mdx
+  s_3a6ed262b25b23::t_3e986e2000dc0a 20-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2ff1d7f6b98f3776a6056204afed7888385838aa",
+  "prompts": {},
+  "sessions": {
+    "s_3a6ed262b25b23": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_3a6ed262b25b23",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

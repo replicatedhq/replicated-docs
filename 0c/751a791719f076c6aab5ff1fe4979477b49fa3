@@ -1,0 +1,19 @@
+docs/partials/embedded-cluster/v3/_bypass-preflights.mdx
+  s_b7991be9cfad67::t_a29cc3c15c1a4e 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0c751a791719f076c6aab5ff1fe4979477b49fa3",
+  "prompts": {},
+  "sessions": {
+    "s_b7991be9cfad67": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_b7991be9cfad67",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
