@@ -28,6 +28,8 @@ Workload Identity Federation is scoped to your Replicated team, not to an applic
 1. For **Auth Type**, select **Workload Identity Federation**.
 1. Expand **Set up access in Google Cloud**. Copy the issuer URL (`https://api.replicated.com/vendor`) and the team ID shown in the attribute condition.
 
+To get these values with the Vendor API instead, run `replicated api get /v3/team/oidc` for the issuer URL (`issuer_url`) and `replicated api get /v3/team` for the team ID (`id`).
+
 ## Step 2. Set up a workload identity pool
 
 If your team already has a workload identity pool and provider for Replicated, copy its provider resource name and skip to step 3. If you manage Google Cloud IAM as code, see [Manage the Google Cloud setup as code](#manage-the-google-cloud-setup-as-code).

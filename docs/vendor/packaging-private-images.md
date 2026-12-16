@@ -311,6 +311,12 @@ To scope a registry to specific applications:
 
 When you add a registry with the Replicated CLI, use the `--app-ids` flag with a comma-separated list of application IDs to scope it to specific applications. To get application IDs, run `replicated app ls`. For more information, see [registry add](/reference/replicated-cli-registry-add).
 
+To change the scope of an existing registry with the Vendor API, run the following command, where `REGISTRY_SLUG` is the slug of the registry. To allow all applications, set `appIds` to `[]`. The registry's other settings and credentials don't change. To get registry slugs, run `replicated registry ls`.
+
+```bash
+replicated api put /v3/external_registry/REGISTRY_SLUG --body '{"appIds": ["APP_ID"]}'
+```
+
 ## Duplicate a registry
 
 You can duplicate an existing registry. This can be useful when you want to add an external registry with the same credentials, but change the proxy URI to use the `/name/` instead of the full upstream endpoint. 
@@ -328,6 +334,20 @@ To duplicate an existing external registry:
 1. For **App access**, specify the application or applications that have access to the images in this registry. 
 
 1. Click **Save**.
+
+To duplicate a registry with the Vendor API, create a registry with a new `slug`. Set `originalSlug` to the slug of the original registry and `copyPassword` to `true`, and the new registry reuses the original's username and password. Set `provider`, `endpoint`, and `authType` to the original registry's values, which `replicated registry ls` shows. The request fails if `authType` differs from the original. You can't duplicate a registry that uses Workload Identity authentication this way.
+
+```bash
+replicated api post /v3/external_registry --body '{
+  "provider": "ORIGINAL_PROVIDER",
+  "endpoint": "ORIGINAL_ENDPOINT",
+  "authType": "ORIGINAL_AUTH_TYPE",
+  "slug": "NEW_REGISTRY_NAME",
+  "originalSlug": "ORIGINAL_REGISTRY_SLUG",
+  "copyPassword": true,
+  "appIds": ["APP_ID"]
+}'
+```
 
 ## View pull activity
 
@@ -440,3 +460,19 @@ The **Daily egress** section charts the current application's egress for each UT
 :::note
 To get alerted when your monthly registry egress reaches a configured volume, use the **Egress Threshold Reached** notification event. For more information, see [Event types and filters](/reference/notifications-events-filters#egress-threshold-reached).
 :::
+
+### Get egress with the Vendor API
+
+To get the monthly egress summary with the Vendor API, run the following command. Without `app_id`, the totals are for your whole team. To get application IDs, run `replicated app ls`.
+
+```bash
+replicated api get '/v3/registry/egress/summary?app_id=APP_ID'
+```
+
+To get the egress by customer or by day for an application, replace `summary` with `customers` or `daily`. To get a customer's egress by image, run:
+
+```bash
+replicated api get '/v3/registry/egress/images?app_id=APP_ID&customer_id=CUSTOMER_ID'
+```
+
+By default, these endpoints return the current month. Sizes are in bytes. Getting egress by customer requires read access to every customer with egress for the application. Getting a customer's egress by image requires read access to that customer. Read access to a customer is the `kots/app/[:appid]/license/[:customerid]/read` RBAC permission. Without it, the request returns a 403 error. See [RBAC resource names](/vendor/team-management-rbac-resource-names).
