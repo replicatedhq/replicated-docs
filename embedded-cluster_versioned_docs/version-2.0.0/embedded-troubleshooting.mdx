@@ -399,7 +399,7 @@ This method requires Kubernetes 1.30 or later. On earlier versions, the kubelet 
     sudo k0s kubectl -n kube-system get clusterconfig k0s -o jsonpath='{.spec.workerProfiles}'
     ```
 
-1. Add `imageMaximumGCAge` to the worker profile that the nodes use. If the previous step printed one or more profiles, the nodes use the first one. Add the setting to its values, and keep every profile and value from the previous step, because the patch replaces the whole list. If the previous step printed nothing, use the name `default`. For example, on an installation where the previous step printed nothing:
+1. Add `imageMaximumGCAge` to the worker profile that the nodes use. If the previous step printed one or more profiles, the nodes use the first one. Add the setting to its values, and keep every profile and value from the previous step, because the patch replaces the whole list. In particular, keep `podLogsDir` if the output includes it. Without it, the kubelet writes pod logs to a different directory. If the previous step printed nothing, use the name `default`. For example, on an installation where the previous step printed nothing:
 
     ```bash
     sudo k0s kubectl -n kube-system patch clusterconfig k0s --type=merge \
