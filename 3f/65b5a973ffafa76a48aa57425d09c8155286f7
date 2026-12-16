@@ -1,0 +1,26 @@
+docs/reference/replicated-cli-image-access-policy.md
+  h_6bd1a2fe251981 1-27
+docs/release-notes/rn-vendor-platform.md
+  h_6bd1a2fe251981 18-23
+docs/vendor/image-access-policies.md
+  h_6bd1a2fe251981 1-88
+docs/vendor/packaging-private-images.md
+  h_6bd1a2fe251981 300-301
+docs/vendor/packaging-private-registry-security.md
+  h_6bd1a2fe251981 34-35
+docs/vendor/private-images-replicated.mdx
+  h_6bd1a2fe251981 21-22
+sidebars.js
+  h_6bd1a2fe251981 503,652
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3f65b5a973ffafa76a48aa57425d09c8155286f7",
+  "prompts": {},
+  "humans": {
+    "h_6bd1a2fe251981": {
+      "author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
