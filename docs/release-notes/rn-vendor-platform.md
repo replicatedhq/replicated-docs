@@ -15,6 +15,12 @@ Released on December 16, 2026
 
 ### Improvements {#improvements-v2026-12-16-3}
 * The Release Security Container images tab loads faster and fetches vulnerability details when you open an image.
+## v2026.12.16-2<span data-release-version="v2026.12.16-2" />
+
+Released on December 16, 2026
+
+### New Features {#new-features-v2026-12-16-2}
+* Adds image access policies, which let you control which image repositories each customer can pull during online installs. For more information, see [Image access policies](/vendor/image-access-policies).
 ## v2026.12.15-8<span data-release-version="v2026.12.15-8" />
 
 Released on December 15, 2026
