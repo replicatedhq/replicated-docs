@@ -75,7 +75,7 @@ To remove only the images that a scanner reports, run the following commands as 
 
    Compare the list with the image versions that the current release uses.
 
-1. (Optional) Confirm that a scanner path belongs to an image. The following command lists the snapshot directory numbers for one image:
+1. (Optional) Confirm that a scanner path belongs to an image. This step needs containerd 1.7 or later, because containerd 1.6 doesn't have the `ctr images usage` command. The following command lists the snapshot directory numbers for one image:
 
    ```bash
    for key in $(sudo ctr -n k8s.io images usage --snapshotter overlayfs IMAGE | awk 'NR>1{print $1}'); do
@@ -92,7 +92,7 @@ To remove only the images that a scanner reports, run the following commands as 
    sudo crictl rmi IMAGE
    ```
 
-   This removes the image and its snapshot directories.
+   This removes the image. containerd keeps a snapshot directory if another image still uses it, for example a base layer that the old and current application versions share. To check for shared layers, run the previous step for the current image too.
 
 :::important
 `crictl rmi` doesn't check whether a pod uses the image. Remove only images that no pod uses. In air gap installations, a kURL image that you remove comes back only when you load the kURL images again. For more information about loading the images, see [Restore kURL images from the air gap bundle](#restore-kurl-images-from-the-air-gap-bundle) in this document.
@@ -122,7 +122,7 @@ Run the following steps on each node, as root:
 1. Back up the kubelet config, turn on the cleanup, and restart the kubelet:
 
    ```bash
-   cp /var/lib/kubelet/config.yaml /root/kubelet-config.yaml.orig
+   [ -f /root/kubelet-config.yaml.orig ] || cp /var/lib/kubelet/config.yaml /root/kubelet-config.yaml.orig
    sed -i '/^imageMaximumGCAge:/d' /var/lib/kubelet/config.yaml
    echo "imageMaximumGCAge: 3m" >> /var/lib/kubelet/config.yaml
    systemctl restart kubelet
