@@ -484,6 +484,7 @@ const sidebars = {
         "enterprise/image-registry-kurl",
         "enterprise/monitoring-external-prometheus",
         "vendor/kurl-reset",
+        "enterprise/kurl-clean-up-node-images",
       ],
     },
     {
