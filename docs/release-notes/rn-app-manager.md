@@ -24,6 +24,15 @@ Velero is used to provide backup and restore functionality for the Replicated sn
 <VeleroCompatibility/>
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## 1.134.7<span data-release-version="v1.134.7" />
+
+Released on December 17, 2026
+
+Support for Kubernetes: 1.35, 1.36, and 1.37
+
+### Improvements {#improvements-1-134-7}
+* Address GO-2026-7051 vulnerability.
+* Address GO-2026-7051 vulnerability.
 ## 1.134.5<span data-release-version="v1.134.5" />
 
 Released on November 24, 2026
