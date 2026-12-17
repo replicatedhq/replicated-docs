@@ -1,7 +1,7 @@
 # How billing works
 
 :::note
-This topic applies to teams on Replicated's current billing plans. If you don't see a billing summary on the **Customers** page, your existing contract sets your billing terms. For questions about your billing terms, contact your Replicated account team.
+This topic applies to teams on Replicated's current billing plans. If you don't see a billing summary on the **Customers** page, your existing contract sets your billing terms, and this topic does not apply. For questions about your billing terms, contact your Replicated account team.
 :::
 
 ## View billing details
@@ -35,7 +35,11 @@ The **Billing status** column shows **Billable** for Paid licenses that count to
 
 To find all Trial licenses that match your other filters, select **Trial** in the **License type** filter.
 
-The **Billing tier** column shows **Replicated Installer Airgap**, **Replicated Installer**, or **Helm** based on the license's install options. Trials still within the billing period can show a tier. **Not billed** identifies licenses excluded from billing. A dash indicates that the license has no matching tier.
+For unexpired Paid and Trial licenses that belong to unarchived customers, the **Billing tier** column shows the tier based on the enabled install options. For a trial still within its billing period, the tier shows what would apply if the license becomes billable with the same install options.
+
+Expired licenses, licenses for archived customers, and [license types excluded from billing](#billable-licenses) show **Not billed** in both **Billing status** and **Billing tier**.
+
+A dash (—) means the Vendor Portal has no billing tier to display for the license. Check **Billing status** to see whether the license counts toward today's billing.
 
 ### Export billing details
 
@@ -53,7 +57,7 @@ The billing view measures the period from the date you created the license. If y
 
 ## Billing tiers
 
-Replicated bills each eligible license at the highest-priced tier supported by the install options enabled on the license. From highest-priced to lowest-priced, the tiers are Replicated Installer Airgap, Replicated Installer, and Helm. This applies regardless of which install method the customer uses or how many instances they run.
+Replicated assigns each billable license the most capable tier its enabled install options support. The tier is independent of which install method the customer uses and how many instances they run. The table lists the tiers from most to least capable.
 
 | Billing tier | Install options enabled on the license |
 | --- | --- |
@@ -61,7 +65,7 @@ Replicated bills each eligible license at the highest-priced tier supported by t
 | Replicated Installer | Embedded Cluster, KOTS, or kURL with the Replicated installer air gap option disabled. |
 | Helm | **Existing Cluster (Helm CLI)** is the only install type enabled, with or without **Helm CLI Air Gap Instructions (Helm CLI only)**. |
 
-For example, a license with Helm CLI and Embedded Cluster enabled is in the Replicated Installer tier when the Replicated installer air gap option is disabled, even if the customer uses only Helm CLI.
+For example, a license with Helm CLI and Embedded Cluster enabled is in the Replicated Installer tier when the Replicated installer air gap option is disabled, even if the customer installs only with the Helm CLI.
 
 ## Change billing for a license
 
@@ -69,7 +73,7 @@ For example, a license with Helm CLI and Embedded Cluster enabled is in the Repl
 Changing the license type or install options, expiring a license, or archiving a customer can affect the customer's access. For example, Community licenses have different access rules. Review the impact on the customer before you make a change.
 :::
 
-To lower the billing tier, edit the install options in **Manage customer**. For more information, see [Manage install types for a license](licenses-install-types).
+To change a license's billing tier, edit the install options in **Manage customer**. For more information, see [Manage install types for a license](licenses-install-types).
 
 If a license has the wrong type, correct **Customer type** in **Manage customer**. To end a license, set an expiration date in **Expiration policy**. You can also archive the customer to remove the license from the billable count.
 
