@@ -35,11 +35,23 @@ The CLI pulls the latest preview image, starts a local server, and serves the fu
 If you see `content path does not exist: /path/to/your-content-repo`, the example path was run literally. Replace it with the absolute path to your locally cloned content repo.
 :::
 
-If you are authenticated with the CLI (`replicated login`, `REPLICATED_API_TOKEN`, or `--token`), a customer switcher dropdown appears in the preview toolbar. Switching customers re-renders the page with that customer's entitlements, channel, and license data applied. Without a token, the preview runs with mock customer data.
+If you are authenticated with the CLI (`replicated login`, `REPLICATED_API_TOKEN`, or `--token`), a **Preview Mode** toolbar appears at the top of the page, where you can search for and select a customer. Switching customers re-renders the page with that customer's entitlements, channel, and license data applied. Without a token, the preview runs with mock customer data.
 
 **Editing content:** The preview reads from your local repo on every request. Edit any file (`theme.yaml`, a markdown page, `toc.yaml`, etc.), save, then refresh the browser. No restart needed.
 
 **Version / branch selector:** With no customer selected, the preview lists your local git branches in the version dropdown (**Draft branches**). When you select a customer, it lists that customer's releases instead (**Customer releases**, Replicated CLI v0.130.0 or later), and you can switch back to **Draft branches**. Switching versions renders content from the matching branch. If your repo isn't a git checkout, you get a single synthetic "local" version that reads the working tree.
+
+### Preview the installation wizard
+
+With a customer selected, you can walk through the installation wizard on your installation pages to check the instructions that customer will see. The wizard lists the releases on the customer's channel and respects any version pin. When you change the version or network settings, the preview generates the commands the same way the customer's portal does, for Helm, Embedded Cluster, KOTS, and kURL.
+
+Nothing you do in the preview changes the customer's account:
+
+- Commands use placeholders, such as `<SERVICE_ACCOUNT_TOKEN>`, instead of real credentials, and downloads are disabled.
+- The preview never creates an installation or a service account for the customer.
+- A simulated installation exists only in your browser. Refreshing the page or switching customers clears it.
+
+Restart the preview after you change releases, channel assignments, pins, or content settings.
 
 ### Common options
 
@@ -50,7 +62,7 @@ If you are authenticated with the CLI (`replicated login`, `REPLICATED_API_TOKEN
 ```
 
 :::note
-The local preview mocks some backend endpoints locally. Install flows, instance dashboards, and anything outside of docs content will render mostly empty or log benign errors. This is expected. Content changes must still be committed and pushed through your normal release flow to be visible to real customers.
+The local preview mocks some backend endpoints locally. Instance dashboards and other pages that need a real installation render mostly empty or log benign errors. This is expected. Content changes must still be committed and pushed through your normal release flow to be visible to real customers.
 :::
 
 ## Login as customer
