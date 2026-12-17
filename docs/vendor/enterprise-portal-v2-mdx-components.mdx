@@ -72,7 +72,7 @@ When a customer selects a tab in a `<Tabs>` with a `groupId`, the portal does th
 
 The choice is stored in the browser tab's session storage. A portal link opened in a new browser tab starts without it, and closing the browser tab clears it. Logging out, switching teams, and accepting a team invite also clear it.
 
-The default home page uses `groupId="install-method"` for its Linux and Helm quick links. The default support bundle page omits `groupId`, because its tabs are gated by entitlement and are not the same choice as the home page's install method.
+The default pages do not set `groupId`. The default home page lists its quick links without tabs. The default support bundle page omits `groupId`, because its tabs are gated by entitlement and are local to that page.
 
 ### `<Accordion>`
 

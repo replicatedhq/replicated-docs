@@ -40,7 +40,7 @@ your-content-repo/
 └── theme.yaml
 ```
 
-The template's `toc.yaml` organizes content into Installation, Instances & Updates, Security, Support, and Automation. Instances & Updates contains the instance list plus the KOTS and kURL upgrade guides. Install method pages and upgrade guides use an entitlement gate. The KOTS existing-cluster page requires `isKotsInstallEnabled` only. The Linux (kURL) page requires `isKurlInstallEnabled` and `isAirgapSupported`, because the default kURL page is still downloads-only for air gap.
+The template's `toc.yaml` organizes content into Installation, Instances & Updates, Security, Support, and Automation. Instances & Updates contains the instance list plus the KOTS and kURL upgrade guides. Install method pages and upgrade guides use an entitlement gate. The KOTS existing-cluster page requires `isKotsInstallEnabled` only. The Linux (kURL) page requires `isKurlInstallEnabled` only.
 
 ```yaml
 navigation:
@@ -58,7 +58,6 @@ navigation:
         visible_when:
           entitlements:
             - isKurlInstallEnabled
-            - isAirgapSupported
       - title: Existing Cluster (Helm)
         page: pages/installation/helm.md
         visible_when:
@@ -293,13 +292,11 @@ Your REGISTRY_HOST convention, then the docs-style command.
 
 ### Installer page for kURL
 
-The default `pages/installation/kurl.md` page provides downloads for entitled air gap customers. Its frontmatter and `toc.yaml` entry require both `isKurlInstallEnabled` and `isAirgapSupported`.
+The default `pages/installation/kurl.md` page has generated install steps. Its frontmatter and `toc.yaml` entry require `isKurlInstallEnabled` only, so kURL customers without air gap also see the page.
 
-For generated online or air gap install commands, add `<NetworkAvailability installType="kurl" />`, `<VersionSelector installType="kurl" />`, and `<KurlInstallAssets />`. `<KurlInstallAssets />` adapts when Network Availability changes. You can also add a separate `<KurlAirgapInstallAssets />` branch. Helm and Embedded Cluster pages use generated install assets the same way.
+The customer chooses or creates an installation, names the instance, then selects network availability and a version. The page uses `<NetworkAvailability installType="kurl" />`, `<VersionSelector installType="kurl" />`, and `<KurlInstallAssets />`. `<NetworkAvailability installType="kurl" />` hides the air gap option when the license does not have air gap. `<KurlInstallAssets />` adapts when Network Availability changes: one install command for online and proxy, and a download step plus an install step for air gap. You can also add a separate `<KurlAirgapInstallAssets />` branch. Helm and Embedded Cluster pages use generated install assets the same way.
 
-If you ship generated online kURL commands to online-only customers, drop `isAirgapSupported` from the page frontmatter `visible_when` and from the `toc.yaml` entry. Leave the default kURL page as it is.
-
-If you add `<KurlDownloadAssets />` to a page those customers can see, pass `cliOnly={true}`. They then get the optional CLI tools without the kURL installer tarball or the application air gap bundle.
+If you add `<KurlDownloadAssets />` to a page that customers without air gap can see, pass `cliOnly={true}`. They then get the optional CLI tools without the kURL installer tarball or the application air gap bundle.
 
 ### Default KOTS and kURL upgrade guides
 
