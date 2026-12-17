@@ -24,6 +24,19 @@ Velero is used to provide backup and restore functionality for the Replicated sn
 <VeleroCompatibility/>
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## 1.134.6<span data-release-version="v1.134.6" />
+
+Released on December 17, 2026
+
+Support for Kubernetes: 1.35, 1.36, and 1.37
+
+### Improvements {#improvements-1-134-6}
+* Resolves GO-2026-5932 vulnerability.
+
+### Bug Fixes {#bug-fixes-1-134-6}
+* kURL support bundle analyzers for etcd database size, Rook < 1.4 and replicated.app health now include the steps to resolve the issue instead of linking to community or kurl.sh pages.
+* Use Cobra's configured output writer and propagate generation errors in `kots completion`.
+* Fixes additional service port-forwards failing when the kubeconfig uses a Kubernetes API server URL with a path prefix, such as Rancher.
 ## 1.134.5<span data-release-version="v1.134.5" />
 
 Released on November 24, 2026
