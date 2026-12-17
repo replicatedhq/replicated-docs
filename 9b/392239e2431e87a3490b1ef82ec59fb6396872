@@ -1,0 +1,19 @@
+embedded-cluster/embedded-troubleshooting.mdx
+  s_1fffc241502599::t_46bbf229728934 334,340-341
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9b392239e2431e87a3490b1ef82ec59fb6396872",
+  "prompts": {},
+  "sessions": {
+    "s_1fffc241502599": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_1fffc241502599",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

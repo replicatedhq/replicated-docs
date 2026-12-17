@@ -1,0 +1,19 @@
+docs/vendor/licenses-automate-customer-management.mdx
+  s_1eeb83132fa68e::t_fa30f15d396700 328
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1bc684a6104f9efc73ae94234e3c9337248d1a21",
+  "prompts": {},
+  "sessions": {
+    "s_1eeb83132fa68e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_1eeb83132fa68e",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

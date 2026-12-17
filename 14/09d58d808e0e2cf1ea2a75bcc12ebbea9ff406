@@ -1,0 +1,19 @@
+embedded-cluster/updating-embedded.mdx
+  s_6d1f76f469c469::t_53f1d9e9c62304 92-101,237-238
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1409d58d808e0e2cf1ea2a75bcc12ebbea9ff406",
+  "prompts": {},
+  "sessions": {
+    "s_6d1f76f469c469": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_6d1f76f469c469",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

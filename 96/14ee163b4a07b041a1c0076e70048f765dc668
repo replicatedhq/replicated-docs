@@ -1,0 +1,21 @@
+docs/vendor/security-center-enable-customer-access.mdx
+  s_73e8ddcc4e5d03::t_025732056cf908 90-111
+docs/vendor/security-center-view-vendor-portal.mdx
+  s_73e8ddcc4e5d03::t_469c5d806a6ff5 153-200
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9614ee163b4a07b041a1c0076e70048f765dc668",
+  "prompts": {},
+  "sessions": {
+    "s_73e8ddcc4e5d03": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_73e8ddcc4e5d03",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

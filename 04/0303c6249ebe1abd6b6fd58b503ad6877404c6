@@ -1,0 +1,23 @@
+docs/vendor/ci-example-embedded-cluster.mdx
+  s_f38940a861e445::t_1d71196b843690 1-149
+docs/vendor/ci-workflows.mdx
+  s_f38940a861e445::t_d9d9ef8cfe3d21 236
+sidebars.js
+  s_f38940a861e445::t_44ebd43e4d4e2c 78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "040303c6249ebe1abd6b6fd58b503ad6877404c6",
+  "prompts": {},
+  "sessions": {
+    "s_f38940a861e445": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_f38940a861e445",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

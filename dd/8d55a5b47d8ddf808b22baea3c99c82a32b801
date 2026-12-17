@@ -1,0 +1,19 @@
+docs/vendor/private-images-about.md
+  s_91ef0ad4daba77::t_73361808ccbff9 47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dd8d55a5b47d8ddf808b22baea3c99c82a32b801",
+  "prompts": {},
+  "sessions": {
+    "s_91ef0ad4daba77": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_91ef0ad4daba77",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

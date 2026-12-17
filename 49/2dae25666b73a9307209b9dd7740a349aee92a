@@ -1,0 +1,23 @@
+docs/vendor/enterprise-portal-v2-about.mdx
+  s_a847e3b20c1050::t_9433b8691f9d7a 61
+docs/vendor/enterprise-portal-v2-connect-repo.mdx
+  s_a847e3b20c1050::t_32ac94b0458957 8,34,44
+docs/vendor/enterprise-portal-v2-troubleshooting.mdx
+  s_a847e3b20c1050::t_5c28064d258dbd 11,85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "492dae25666b73a9307209b9dd7740a349aee92a",
+  "prompts": {},
+  "sessions": {
+    "s_a847e3b20c1050": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_a847e3b20c1050",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+docs/vendor/install-with-helm.mdx
+  s_6c94890285d93f::t_c858bdab84fcce 70
+docs/vendor/packaging-private-images.md
+  s_6c94890285d93f::t_494405eaee58ee 310
+docs/vendor/preflight-running.md
+  s_6c94890285d93f::t_76b7d196164ecb 61
+docs/vendor/support-enabling-direct-bundle-uploads.md
+  s_6c94890285d93f::t_198d2012990a98 24
+docs/vendor/tutorial-ecr-private-images.md
+  s_6c94890285d93f::t_dc23fea35d1e85 248
+docs/vendor/using-third-party-registry-proxy.mdx
+  s_6c94890285d93f::t_340675a1d6c14b 36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "863d8d317aaadd9ee686d78ce8d8b3ecd3b4f566",
+  "prompts": {},
+  "sessions": {
+    "s_6c94890285d93f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_6c94890285d93f",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

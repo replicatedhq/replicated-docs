@@ -1,0 +1,14 @@
+docs/release-notes/rn-vendor-platform.md
+  h_6bd1a2fe251981 18-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ffc2a9a39824be6c2a37c0e0c7caa31dc3ef60d1",
+  "prompts": {},
+  "humans": {
+    "h_6bd1a2fe251981": {
+      "author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

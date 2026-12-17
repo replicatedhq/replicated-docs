@@ -1,0 +1,21 @@
+docs/vendor/releases-creating-channels.md
+  s_6539167cba183b::t_4cff59eac34125 11,55-60
+docs/vendor/releases-creating-releases.mdx
+  s_6539167cba183b::t_460f415904f702 108-114,131-132,148-178
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "533e22f6c3492b97eb1670b7ecfa6a9d62406dfd",
+  "prompts": {},
+  "sessions": {
+    "s_6539167cba183b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_6539167cba183b",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
