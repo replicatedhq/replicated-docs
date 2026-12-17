@@ -81,7 +81,7 @@ By default, the version resolution logic described above handles most cases auto
 
 For cases where the automatic resolution picks the wrong content, you can pin a specific release to any existing branch. For example, if release `1.2.0` is a mandatory migration step with special instructions that don't exist in the `1.1.0` docs, you can pin `1.2.0` to the `2.0.0` branch (which contains the migration guide).
 
-To pin a release, use the **Pin release** controls at the bottom of the Content Repository card on the Content tab. Select the release version label and the target branch, then click **Pin**. You can also click **Pin to a content branch** next to a release in the **Release versions** list. The pin takes effect immediately.
+To pin a release, use the **Pin release** controls at the bottom of the Content Repository card on the Content tab. Select the release version label and the target branch, then click **Pin**. To fill in the release from the **Release versions** list, click **Pin to a content branch** next to it, then select the branch and click **Pin**. The pin takes effect immediately.
 
 Pins follow their branch. When you push changes to the branch that a release is pinned to, the pinned release shows the updated content. If you delete that branch, Enterprise Portal moves the pin to the nearest lower semver branch. If there is no lower semver branch, the pin is kept and a notice is shown for it on the Content tab.
 
