@@ -20,17 +20,18 @@ The summary counts licenses across the application, including licenses on other 
 
 ### Billing filter and columns
 
-Use the **Billing** filter to find licenses by billing status or tier. The **Billing status** column shows whether each license counts toward today's billing. In the trial labels, N is your team's trial billing period.
+Use the **Billing** filter to find licenses by billing status or tier. In the trial labels, N is your team's trial billing period.
 
-| Label | Where it appears | What it means |
-| --- | --- | --- |
-| **Any** | Billing filter | Licenses across all billing statuses that match your other filters. |
-| **Billable today** | Billing filter | Paid and Trial licenses that are billable today. |
-| **Billable** | Billing status column | A Paid license that is billable today. |
-| **Replicated Installer Airgap**, **Replicated Installer**, or **Helm** | Billing filter | Licenses that are billable today in the selected tier. |
-| **Billable: trial over N days** | Billing filter and Billing status column | Billable Trial licenses past the trial billing period. |
-| **Not billed yet: trial under N days** | Billing filter and Billing status column | Trial licenses still within the trial billing period. |
-| **Not billed** | Billing filter and Billing status column | Licenses excluded from billing, as described in [Billable licenses](#billable-licenses). |
+| Billing filter option | Licenses shown |
+| --- | --- |
+| **Any** | Licenses across all billing statuses that match your other filters. |
+| **Billable today** | Paid and Trial licenses that are billable today. |
+| **Replicated Installer Airgap**, **Replicated Installer**, or **Helm** | Licenses that are billable today in the selected tier. |
+| **Billable: trial over N days** | Billable Trial licenses past the trial billing period. |
+| **Not billed yet: trial under N days** | Trial licenses still within the trial billing period. |
+| **Not billed** | Licenses excluded from billing, as described in [Billable licenses](#billable-licenses). |
+
+The **Billing status** column shows **Billable** for Paid licenses that count toward today's billing. The column also uses **Billable: trial over N days**, **Not billed yet: trial under N days**, and **Not billed**, with the meanings in the table.
 
 To find all Trial licenses that match your other filters, select **Trial** in the **License type** filter.
 
