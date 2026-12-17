@@ -37,6 +37,17 @@ When a customer visits the portal:
 1. If they've previously selected a version (stored in a browser cookie) and it is still available, that version is used. A saved selection for any release in an entry selects that entry.
 1. Otherwise, the **first entry** in the list (the one with the newest release) is the default
 
+### See the dropdown for a channel {#see-the-dropdown-for-a-channel}
+
+To see the dropdown entries for customers on a channel, go to **Enterprise Portal > Content**, select **Release versions**, and then select the channel. Each entry uses the same label customers see and lists:
+
+- The content branch the entry shows.
+- Each release in the entry, with how it got that branch: **matched** (a branch named for the release), **inherited** (the nearest lower branch), **pinned**, or **default content** (`main`).
+
+When releases in an entry inherit a branch from an older major or minor version, such as `2.2.0` releases inheriting a `2.1.0` branch, a warning names those releases and the branch to push. Push that branch and the releases get their own entry after the sync. Pinned releases don't get this warning.
+
+The view includes every release on the channel except those hidden by [Require matching content for release versions](#require-matching-content-for-release-versions). A customer's dropdown includes only the releases their license can install, so it can have fewer entries.
+
 ## Version resolution
 
 When a customer selects a version from the dropdown, Enterprise Portal resolves which content to show using this order:
@@ -70,7 +81,7 @@ By default, the version resolution logic described above handles most cases auto
 
 For cases where the automatic resolution picks the wrong content, you can pin a specific release to any existing branch. For example, if release `1.2.0` is a mandatory migration step with special instructions that don't exist in the `1.1.0` docs, you can pin `1.2.0` to the `2.0.0` branch (which contains the migration guide).
 
-To pin a release, use the **Pin release** controls at the bottom of the Content Repository card on the Content tab. Select the release version label and the target branch, then click **Pin**. The pin takes effect immediately.
+To pin a release, use the **Pin release** controls at the bottom of the Content Repository card on the Content tab. Select the release version label and the target branch, then click **Pin**. To fill in the release from the **Release versions** list, click **Pin to a content branch** next to it, then select the branch and click **Pin**. The pin takes effect immediately.
 
 Pins follow their branch. When you push changes to the branch that a release is pinned to, the pinned release shows the updated content. If you delete that branch, Enterprise Portal moves the pin to the nearest lower semver branch. If there is no lower semver branch, the pin is kept and a notice is shown for it on the Content tab.
 
@@ -82,7 +93,7 @@ Branch names decide which content each release shows, and so which releases shar
 
 - **Give a release its own content**: Name the branch the same as the release `version_label` (e.g., branch `2.1.0` for release `2.1.0`). A `v` prefix mismatch is handled automatically (branch `v2.1.0` matches label `2.1.0` and vice versa).
 - **Share content across releases**: Create one branch for the first release that needs the content. Later releases without their own branch use the nearest lower branch. For example, branch `2.1.0` covers `2.1.1`, `2.1.2`, and later releases until a higher branch exists.
-- **A release that ships before its branch joins the lower entry**: Release `2.2.0` with only a `2.1.0` branch resolves to `2.1.0`, so its dropdown entry becomes a range such as `2.1.0 to 2.2.0`. Push a `2.2.0` branch and the release gets its own entry after the sync.
+- **A release that ships before its branch joins the lower entry**: Release `2.2.0` with only a `2.1.0` branch resolves to `2.1.0`, so its dropdown entry becomes a range such as `2.1.0 to 2.2.0`. Push a `2.2.0` branch and the release gets its own entry after the sync. The Content tab warns you when this happens. See [See the dropdown for a channel](#see-the-dropdown-for-a-channel).
 - **Pre-release labels sort below their release**: A label such as `2.2.0-beta.1` or `2.2.0-g1a2b3c` comes before `2.2.0` in semantic version order, so a branch named `2.2.0` does not cover it. It resolves to the nearest lower branch, such as `2.1.0`. To cover every `2.2.0` pre-release and every later `2.2.x` release with one branch, name the branch `2.2.0-0`, which is the lowest possible `2.2.0` pre-release.
 - **Do not give working branches version names**: A branch such as `2.1.3-wip` is a valid pre-release version, so it becomes the nearest lower branch for `2.1.3` and every later release until a higher branch exists. Use a name that is not a version and has no `/`, such as `draft-2.1.3`.
 
@@ -113,7 +124,7 @@ In the second case, leave **Require matching content for release versions** off 
 
 The version dropdown lists only releases promoted to the customer's assigned channel, however you name your branches. For example, a customer on the Stable channel with releases `1.0.0` and `2.0.0` sees only those two releases. With a branch for each release, the dropdown has two entries. With one `1.0.0` branch that both releases resolve to, both show the same content, so the dropdown is hidden. A customer cannot open a version that is not on their channel, including by entering its URL.
 
-In local preview, selecting a customer applies their entitlements, license fields, and channel to your content, and the version dropdown lists that customer's releases (**Customer releases**), resolved against your local branches. Switch to **Draft branches** to browse every local branch instead. Restart the preview after you change releases, channel assignments, pins, or the **Require matching content for release versions** setting. Customer releases require Replicated CLI v0.130.0 or later. To confirm what a specific customer sees in production, use **Login as customer** after you push. For more information, see [Test and preview the Enterprise Portal](/vendor/enterprise-portal-v2-access).
+In local preview, selecting a customer applies their entitlements, license fields, and channel to your content, and the version dropdown lists that customer's releases (**Customer releases**), resolved against your local branches. Switch to **Draft branches** to browse every local branch instead. Restart the preview after you change releases, channel assignments, pins, or the **Require matching content for release versions** setting. Customer releases require Replicated CLI v0.130.0 or later. To see the dropdown entries for a channel in production, see [See the dropdown for a channel](#see-the-dropdown-for-a-channel). To confirm what a specific customer sees, use **Login as customer** after you push. For more information, see [Test and preview the Enterprise Portal](/vendor/enterprise-portal-v2-access).
 
 ## Version URL
 
