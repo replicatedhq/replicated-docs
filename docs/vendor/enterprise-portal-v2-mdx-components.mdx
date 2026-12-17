@@ -339,17 +339,26 @@ Lists all container images included in a Helm release for the selected version. 
 
 For applications with multiple Helm charts, you can control which charts appear in generated install and update instructions using the `charts` and `exclude` props. This lets you create separate install pages or sections for different charts, or hide optional addon charts from the default instructions.
 
+Show instructions for specific charts only:
+
 ```markdown
-\{/* Only show instructions for specific charts */\}
 <HelmInstallAssets charts="core-app, worker" />
+```
 
-\{/* Show all charts except optional addons */\}
+Show all charts except optional addons:
+
+```markdown
 <HelmInstallAssets exclude="optional-addon" />
+```
 
-\{/* Chart filtering also works on air gap and update components */\}
+Chart filtering also works on the air gap and update components:
+
+```markdown
 <HelmAirgapInstallAssets charts="core-app" />
 <HelmUpdateAssets exclude="optional-addon" />
 ```
+
+Portal content does not support comments. An MDX comment such as `{/* ... */}` shows on the page as text, and an HTML comment such as `<!-- ... -->` stops the page from rendering, so do not copy either into a content page.
 
 The `charts` and `exclude` props accept comma-separated chart names. Use `charts` to include only the listed charts, or `exclude` to show all charts except the listed ones.
 
