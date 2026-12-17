@@ -1,0 +1,78 @@
+# How billing works
+
+:::note
+This topic applies to teams on Replicated's current billing plans. If you don't see a billing summary on the **Customers** page, your existing contract sets your billing terms, and this topic does not apply. For questions about your billing terms, contact your Replicated account team.
+:::
+
+## View billing details
+
+In the Vendor Portal, select your application and click **Customers**. The billing summary above the table shows which licenses are billable today for the selected application. Your invoice can differ from this summary.
+
+### Billing summary
+
+The summary counts licenses across the application, including licenses on other pages of the table. Click a count to filter the table to the matching licenses.
+
+| Summary group | What it shows |
+| --- | --- |
+| **Billable today** | The total number of billable licenses and the number in each billing tier. |
+| **Trials** | Your team's trial billing period in days and separate counts for trials past the period and trials still within it. Trials past the period are included in **Billable today**. |
+| **Not billed** | Licenses excluded from billing, including expired licenses and licenses for archived customers. Trials still within their billing period are counted separately under **Trials**. |
+
+### Billing filter and columns
+
+Use the **Billing** filter to find licenses by billing status or tier. In the trial labels, N is your team's trial billing period.
+
+| Billing filter option | Licenses shown |
+| --- | --- |
+| **Any** | Licenses across all billing statuses that match your other filters. |
+| **Billable today** | Paid and Trial licenses that are billable today. |
+| **Replicated Installer Airgap**, **Replicated Installer**, or **Helm** | Licenses that are billable today in the selected tier. |
+| **Billable: trial over N days** | Billable Trial licenses past the trial billing period. |
+| **Not billed yet: trial under N days** | Trial licenses still within the trial billing period. |
+| **Not billed** | Licenses excluded from billing, as described in [Billable licenses](#billable-licenses). |
+
+The **Billing status** column shows **Billable** for Paid licenses that count toward today's billing. The column also uses **Billable: trial over N days**, **Not billed yet: trial under N days**, and **Not billed**, with the meanings in the table.
+
+To find all Trial licenses that match your other filters, select **Trial** in the **License type** filter.
+
+For unexpired Paid and Trial licenses that belong to unarchived customers, the **Billing tier** column shows the tier based on the enabled install options. For a trial still within its billing period, the tier shows what would apply if the license becomes billable with the same install options.
+
+Expired licenses, licenses for archived customers, and [license types excluded from billing](#billable-licenses) show **Not billed** in both **Billing status** and **Billing tier**.
+
+A dash (—) means the Vendor Portal has no billing tier to display for the license. Check **Billing status** to see whether the license counts toward today's billing.
+
+### Export billing details
+
+In **Download CSV**, choose **Customers** for billing details. It's the only CSV export that includes **Billing status** and **Billing tier**, which appear as the last two columns. Choose **Customers + Instances** to export customer and instance data. For more information, see [Export customer and instance data](instance-data-export).
+
+## Billable licenses
+
+Replicated counts Paid licenses and Trial licenses past your team's trial billing period. Replicated excludes expired licenses, licenses for archived customers, and Development, Community, and Single Tenant Vendor Managed licenses.
+
+### Trial billing period
+
+Trial licenses are for prospective customers to evaluate your software. A trial license that runs past the trial billing period in your contract is billed as a paid license, and the billing view shows it as billable. The period is counted from the date you created the license. If you change an unexpired license for an unarchived customer to Trial after the period has passed, it appears as billable right away.
+
+## Billing tiers
+
+Replicated assigns each billable license one billing tier based on the install options enabled on the license. Tiers are ordered by capability, and a license is assigned the most capable tier its install options support. The tier doesn't depend on which install method the customer uses or how many instances they run. From most to least capable:
+
+| Billing tier | Install options enabled on the license |
+| --- | --- |
+| Replicated Installer Airgap | Embedded Cluster, KOTS, or kURL with **Air Gap Installation Option (Replicated Installers only)** enabled. |
+| Replicated Installer | Embedded Cluster, KOTS, or kURL with the Replicated installer air gap option disabled. |
+| Helm | **Existing Cluster (Helm CLI)** is the only install type enabled, with or without **Helm CLI Air Gap Instructions (Helm CLI only)**. |
+
+For example, a license with Helm CLI and Embedded Cluster enabled is in the Replicated Installer tier, even if the customer installs only with the Helm CLI.
+
+## Change billing for a license
+
+:::important
+Changing the license type or install options, expiring a license, or archiving a customer can affect the customer's access. For example, Community licenses have different access rules. Review the impact on the customer before you make a change.
+:::
+
+To change a license's billing tier, edit the install options in **Manage customer**. For more information, see [Manage install types for a license](licenses-install-types).
+
+If a license has the wrong type, correct **Customer type** in **Manage customer**. To end a license, set an expiration date in **Expiration policy**. You can also archive the customer to remove the license from the billable count.
+
+If you want to stop the customer from installing, updating, or pulling images, set the expiration date before archiving. The customer record becomes read-only when you archive it. For more information, see [Archive a customer](releases-creating-customer#archive-a-customer) in _Create and manage customers_.

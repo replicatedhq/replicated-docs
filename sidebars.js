@@ -150,6 +150,7 @@ const sidebars = {
             "vendor/releases-share-download-portal",
             "vendor/licenses-about-types",
             "vendor/licenses-download",
+            "vendor/how-billing-works",
             {
               type: "category",
               label: "Query license entitlements",
