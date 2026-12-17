@@ -1,0 +1,19 @@
+netlify.toml
+  s_e7300bfe1aebfd::t_e9fb18f96f8825 569
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "86d08977f0007c04a7f24b1c36b943ce138b4826",
+  "prompts": {},
+  "sessions": {
+    "s_e7300bfe1aebfd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_e7300bfe1aebfd",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
