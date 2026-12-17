@@ -31,13 +31,22 @@ Use the **Billing** filter to find licenses by billing status or tier. In the tr
 | **Not billed yet: trial under N days** | Trial licenses still within the trial billing period. |
 | **Not billed** | Licenses excluded from billing, as described in [Billable licenses](#billable-licenses). |
 
-The **Billing status** column shows **Billable** for billable Paid licenses. It uses the same labels as the last three filter options for Trial licenses and licenses excluded from billing. To find all Trial licenses that match your other filters, select **Trial** in the **License type** filter.
+Use the **Billing status** column to see whether each license counts toward today's billing.
+
+| Billing status | What it means |
+| --- | --- |
+| Billable | A Paid license that is billable today. |
+| Billable: trial over N days | A Trial license that is billable today because its trial billing period has passed. |
+| Not billed yet: trial under N days | A Trial license still within its trial billing period. |
+| Not billed | A license excluded from billing, as described in [Billable licenses](#billable-licenses). |
+
+To find all Trial licenses that match your other filters, select **Trial** in the **License type** filter.
 
 The **Billing tier** column shows **Replicated Installer Airgap**, **Replicated Installer**, or **Helm** based on the license's install options. Trials still within the billing period can show a tier. **Not billed** identifies licenses excluded from billing. A dash indicates that the license has no matching tier.
 
 ### Export billing details
 
-In **Download CSV**, choose **Customers** to export **Billing status** and **Billing tier**. They are the last two columns in that CSV. Choose **Customers + Instances** to export customer and instance data. For more information, see [Export customer and instance data](instance-data-export).
+In **Download CSV**, choose **Customers** for billing details. It's the only CSV export that includes **Billing status** and **Billing tier**, which appear as the last two columns. Choose **Customers + Instances** to export customer and instance data. For more information, see [Export customer and instance data](instance-data-export).
 
 ## Billable licenses
 
