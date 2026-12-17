@@ -9,6 +9,12 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.17-23<span data-release-version="v2026.12.17-23" />
+
+Released on December 17, 2026
+
+### Bug Fixes {#bug-fixes-v2026-12-17-23}
+* Fixed Enterprise Portal signing customers out when they quit and reopen their browser.
 ## v2026.12.17-18<span data-release-version="v2026.12.17-18" />
 
 Released on December 17, 2026
