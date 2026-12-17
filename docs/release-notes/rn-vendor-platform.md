@@ -15,6 +15,12 @@ Released on December 17, 2026
 
 ### Bug Fixes {#bug-fixes-v2026-12-17-18}
 * Signing out of Vendor Portal now keeps the current layout visible until the sign-in page loads.
+## v2026.12.17-16<span data-release-version="v2026.12.17-16" />
+
+Released on December 17, 2026
+
+### Improvements {#improvements-v2026-12-17-16}
+* You can now walk through the Enterprise Portal installation wizard locally with `replicated enterprise-portal preview`. Select a customer to see their available releases, installation methods, and generated instructions without creating installations or service accounts for that customer. The Preview Mode toolbar warns you when refreshing would clear a simulated installation and its settings.
 ## v2026.12.17-8<span data-release-version="v2026.12.17-8" />
 
 Released on December 17, 2026
