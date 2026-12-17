@@ -6,8 +6,8 @@ You can download customer and instance data from the **Download CSV** dropdown o
 
 The **Download CSV** dropdown has the following options:
 
-* **Customers** includes details about your customers, such as channel assignments, license entitlements, expiration dates, and last active timestamps. If billing details are available for your team, this export includes **Billing status** and **Billing tier** as its last two columns. For more information, see [How billing works](/vendor/how-billing-works).
+* **Customers** includes details about your customers, such as channel assignments, license entitlements, expiration dates, and last active timestamps. For teams on Replicated's current billing plans, this export includes **Billing status** and **Billing tier** as its last two columns. For more information, see [How billing works](/vendor/how-billing-works).
 
-* **Customers + Instances** includes instance details, such as the cluster's Kubernetes distribution and cloud provider, the latest application instance status, and whether the instance is active.
+* (Recommended) **Customers + Instances** includes customer and instance details, such as the cluster's Kubernetes distribution and cloud provider, the latest application instance status, and whether the instance is active. To export **Billing status** and **Billing tier**, choose **Customers**.
 
 You can also export customer instance data as JSON using the Vendor API v3 `customer_instances` endpoint. For more information, see [Get customer instance report in CSV or JSON format](https://replicated-vendor-api.readme.io/reference/listappcustomerinstances) in the Vendor API v3 documentation.
