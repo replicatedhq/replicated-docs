@@ -532,3 +532,48 @@ DNS name "*.replicated.app" is excluded by constraint "..."
 The error can also end with `is not permitted by any constraint`. Upgrades that change only the application might succeed.
 
 <TroubleshootHttpsInspection/>
+
+### Cluster does not start after an upgrade to Kubernetes 1.35 or later {#cgroup-v1}
+
+#### Symptom
+
+After you deploy a version that upgrades the cluster to Kubernetes 1.35 or later, one or more nodes do not come back. On a single-node installation, or when a controller node is affected, the Admin Console and the application become unavailable and kubectl commands fail because the Kubernetes API server is not running. When only a worker node is affected, that node remains `NotReady`.
+
+On each affected node, the k0s service restarts repeatedly, and the [k0s logs](#view-k0s-logs) show errors similar to the following:
+
+```text
+level=error msg="Rejected: cgroup v1 is not supported" pre-flight-check=os/cgroups property="version 1"
+Error: pre-flight checks failed, check out `k0s sysinfo`
+```
+
+#### Cause
+
+Kubernetes 1.35 and later require cgroup v2. When a node uses cgroup v1, k0s does not start after the upgrade. Enterprise Linux 8 distributions, such as RHEL 8, use cgroup v1 by default.
+
+#### Solution
+
+Switch each affected node to cgroup v2 and reboot it. After the node restarts, k0s starts and the upgrade continues on its own. You do not need to deploy the version again.
+
+1. On each node, check which cgroup version the node uses:
+
+    ```bash
+    stat -fc %T /sys/fs/cgroup
+    ```
+
+    The output `tmpfs` means that the node uses cgroup v1. The output `cgroup2fs` means that the node already uses cgroup v2 and does not need changes.
+
+1. On each node that uses cgroup v1, enable cgroup v2 on the kernel command line. For example, on RHEL 8:
+
+    ```bash
+    sudo grubby --update-kernel=ALL --args="systemd.unified_cgroup_hierarchy=1"
+    ```
+
+    On other distributions, remove `systemd.unified_cgroup_hierarchy=0` from the kernel command line or set it to `1`. See your distribution's documentation.
+
+1. Reboot the node.
+
+1. After the node restarts, run `stat -fc %T /sys/fs/cgroup` again and confirm that the output is `cgroup2fs`.
+
+1. Wait for the upgrade to finish. This can take several minutes after the node restarts. In the Admin Console, confirm that the new version is deployed.
+
+Hosts with a Linux kernel earlier than 4.5 cannot use cgroup v2 and are not supported with Kubernetes 1.35 and later.
