@@ -39,7 +39,9 @@ The plugin reads the license ID and application slug from the bundle. If it can'
 
 The license must not be expired. With an expired license, the upload fails with a 403 status and no other detail.
 
-By default, the plugin uploads to `replicated.app`. If you use a custom domain for the Replicated app service and the customer's network allows only that domain, add `--upload-domain` with your custom domain. For example:
+In version 0.135.0 and later, both commands use the custom domain for the Replicated app service from the customer's license by default. The plugin uploads to `replicated.app` if the bundle doesn't include a license endpoint or you provide a different license ID. Bundles generated with earlier versions don't include this endpoint.
+
+To override the destination, add `--upload-domain` to either command. For example, if the customer's network allows only `updates.example.com`, run the following command:
 
 ```bash
 kubectl support-bundle upload BUNDLE_FILE --upload-domain updates.example.com
