@@ -298,7 +298,7 @@ The default `pages/installation/kurl.md` page has generated install steps. Its f
 
 The customer chooses or creates an installation, names the instance, then selects network availability and a version. The page uses `<NetworkAvailability installType="kurl" />`, `<VersionSelector installType="kurl" />`, and `<KurlInstallAssets />`. `<NetworkAvailability installType="kurl" />` hides the air gap option when the license does not have air gap. `<KurlInstallAssets />` adapts when Network Availability changes: one install command for online and proxy, and a download step plus an install step for air gap. You can also add a separate `<KurlAirgapInstallAssets />` branch. Helm and Embedded Cluster pages use generated install assets the same way.
 
-If you add `<KurlDownloadAssets />` to a page that customers without air gap can see, pass `cliOnly={true}`. They then get the optional CLI tools without the kURL installer tarball or the application air gap bundle.
+Do not add `<KurlDownloadAssets />` to a page that has `<KurlInstallAssets />`. The install steps already list the KOTS, Preflight, and Support Bundle CLI downloads for every network mode, and the air gap steps list the kURL installer tarball and the application air gap bundle, so the customer would see the same downloads twice. On a page without the install steps, `<KurlDownloadAssets cliOnly={true} />` shows only the three CLI downloads.
 
 ### Default KOTS and kURL upgrade guides
 
