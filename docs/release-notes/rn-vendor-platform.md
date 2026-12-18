@@ -14,7 +14,7 @@ This topic contains release notes for the Replicated Vendor Platform, which incl
 Released on December 18, 2026
 
 ### Improvements {#improvements-v2026-12-18-7}
-* In the new Enterprise Portal, install pages now scroll to the install steps after a customer clicks New installation, and after an install completes they link to Instances & Updates and offer Start another installation.
+* In the new Enterprise Portal, install pages now scroll to the install steps after a customer clicks New installation, and after an install completes they link to Instances & Updates and offer the option to start another installation.
 ## v2026.12.18-3<span data-release-version="v2026.12.18-3" />
 
 Released on December 18, 2026
