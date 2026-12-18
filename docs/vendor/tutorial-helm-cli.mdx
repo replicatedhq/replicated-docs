@@ -187,7 +187,7 @@ Customize the look and feel of the Enterprise Portal and add a post-installation
 
     For all of the branding fields, see [Customize portal branding](/vendor/enterprise-portal-v2-branding).
 
-1. In `pages/installation/helm.md`, in the **Post-Install** section at the end of the file, replace the last paragraph with the following markdown:
+1. In `pages/installation/helm.md`, in the **After you install** section at the end of the file, replace the vendor note with the following markdown. The vendor note is the block that starts with `{{#if vendorNote}}` and ends with `{{/if}}`. Replace the whole block, including those two lines. Text left inside the block does not show to customers.
 
      ```mdx
      Congratulations! For more information about getting started with SlackerNews, see the docs at [https://docs.slackernews.io/](https://docs.slackernews.io/).
@@ -256,7 +256,7 @@ Log in to the Enterprise Portal as the customer to get the Helm CLI installation
     The installation pages that are displayed in the Enterprise Portal depend on the **Install types** enabled for the customer.
     :::
 
-1. Under **Choose an installation**, click **New installation**. Enter a name for the instance.
+1. Under **Start or resume an installation**, click **New installation**. Enter a name for the instance.
 
 1. Under **Configuration**, complete the following:
 
@@ -336,11 +336,7 @@ Install SlackerNews in a cluster:
 
     [View a larger version of this image](/images/slackernews-landing-page.png)
 
-1. Go back to the **Existing Cluster (Helm)** page in the Enterprise Portal and scroll to **Post-Install**. You can see the post-installation message that you added.
-
-    ![Post-Install section with the custom message](/images/enterprise-portal-v2-helm-post-install.png)
-
-    [View a larger version of this image](/images/enterprise-portal-v2-helm-post-install.png)
+1. Go back to the **Existing Cluster (Helm)** page in the Enterprise Portal and scroll to **After you install**. You can see the message that you added.
 
 1. Return to the Vendor Portal, select the SlackerNews application, and go to **Customers**. Under the name of the customer, confirm that you can see an active instance. Or, run `replicated instance ls --customer "Example Customer"`.
 

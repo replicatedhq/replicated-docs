@@ -72,7 +72,7 @@ When a customer selects a tab in a `<Tabs>` with a `groupId`, the portal does th
 
 The choice is stored in the browser tab's session storage. A portal link opened in a new browser tab starts without it, and closing the browser tab clears it. Logging out, switching teams, and accepting a team invite also clear it.
 
-The default home page uses `groupId="install-method"` for its Linux and Helm quick links. The default support bundle page omits `groupId`, because its tabs are gated by entitlement and are not the same choice as the home page's install method.
+None of the default pages set `groupId`.
 
 ### `<Accordion>`
 
@@ -339,14 +339,21 @@ Lists all container images included in a Helm release for the selected version. 
 
 For applications with multiple Helm charts, you can control which charts appear in generated install and update instructions using the `charts` and `exclude` props. This lets you create separate install pages or sections for different charts, or hide optional addon charts from the default instructions.
 
+Show instructions for specific charts only:
+
 ```markdown
-\{/* Only show instructions for specific charts */\}
 <HelmInstallAssets charts="core-app, worker" />
+```
 
-\{/* Show all charts except optional addons */\}
+Show all charts except optional addons:
+
+```markdown
 <HelmInstallAssets exclude="optional-addon" />
+```
 
-\{/* Chart filtering also works on air gap and update components */\}
+Chart filtering also works on the air gap and update components:
+
+```markdown
 <HelmAirgapInstallAssets charts="core-app" />
 <HelmUpdateAssets exclude="optional-addon" />
 ```

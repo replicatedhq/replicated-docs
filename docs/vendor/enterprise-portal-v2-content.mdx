@@ -4,7 +4,7 @@
 The Enterprise Portal is Beta. Features described on this page are subject to change.
 :::
 
-The content template gives you a working portal out of the box. It includes install and upgrade pages for each install method, instance and update management, security reports, support bundles, and automation docs, and each page appears only to customers whose license allows it. Before you launch, review the requirements and verification steps on each install page. The Linux (Embedded Cluster) page lists only the installer's minimum requirements, and the Helm page doesn't list a StorageClass or supported Kubernetes versions, so add anything your application needs. Use this topic when you want to match your product's terminology, add your own documentation, or change the navigation.
+The content template gives you a working portal out of the box. It includes install and upgrade pages for each install method, instance and update management, security reports, support bundles, and automation docs, and each page appears only to customers whose license allows it. Before you launch, review the requirements and the **After you install** section on each install page. The Linux (Embedded Cluster) page lists only the installer's minimum requirements, and the Helm page doesn't list a StorageClass or supported Kubernetes versions, so add anything your application needs. The **After you install** text is generic, so add how customers reach your application: its address, how to sign in the first time, and anything else they do next. Use this topic when you want to match your product's terminology, add your own documentation, or change the navigation.
 
 This topic describes how to customize the content in the new Enterprise Portal. It covers the content template, the table of contents, MDX components, the KOTS and kURL pages, template variables, visibility rules, downloadable assets, and images. For every MDX component and its props, see [MDX component reference](/vendor/enterprise-portal-v2-mdx-components).
 
@@ -40,7 +40,7 @@ your-content-repo/
 └── theme.yaml
 ```
 
-The template's `toc.yaml` organizes content into Installation, Instances & Updates, Security, Support, and Automation. Instances & Updates contains the instance list plus the KOTS and kURL upgrade guides. Install method pages and upgrade guides use an entitlement gate. The KOTS existing-cluster page requires `isKotsInstallEnabled` only. The Linux (kURL) page requires `isKurlInstallEnabled` and `isAirgapSupported`, because the default kURL page is still downloads-only for air gap.
+The template's `toc.yaml` organizes content into Installation, Instances & Updates, Security, Support, and Automation. Instances & Updates contains the instance list plus the KOTS and kURL upgrade guides. Install method pages and upgrade guides use an entitlement gate. The KOTS existing-cluster page requires `isKotsInstallEnabled` only. The Linux (kURL) page requires `isKurlInstallEnabled` only.
 
 ```yaml
 navigation:
@@ -58,7 +58,6 @@ navigation:
         visible_when:
           entitlements:
             - isKurlInstallEnabled
-            - isAirgapSupported
       - title: Existing Cluster (Helm)
         page: pages/installation/helm.md
         visible_when:
@@ -237,6 +236,8 @@ Enterprise Portal content supports MDX, which is markdown with embedded React co
 
 Standard markdown links (`[text](path)`) use client-side navigation automatically. Link paths resolve relative to the current page's URL, so use a leading-slash absolute path such as `[Configure values](/installation/values)` to link reliably from any page. The portal adds the customer's selected version to the resolved route. For more information, see [`<ContentLink>`](/vendor/enterprise-portal-v2-mdx-components#contentlink) in _MDX component reference_.
 
+Portal content does not support comments. An MDX comment such as `{/* ... */}` shows on the page as text, and an HTML comment such as `<!-- ... -->` stops the page from rendering, so do not use either in a content page.
+
 ## Customize the KOTS and kURL pages {#add-kots-or-kurl-installer-pages}
 
 KOTS and kURL instances already appear on the Instances & Updates page with no setup. Embedded Cluster and Helm instances can expand into generated CLI upgrade steps. KOTS and kURL instances expand into target-aware Admin Console application-upgrade guidance, including an application bundle download for entitled air gap customers. The `<InstancesAndUpdates />` component in the default template renders this page.
@@ -293,13 +294,11 @@ Your REGISTRY_HOST convention, then the docs-style command.
 
 ### Installer page for kURL
 
-The default `pages/installation/kurl.md` page provides downloads for entitled air gap customers. Its frontmatter and `toc.yaml` entry require both `isKurlInstallEnabled` and `isAirgapSupported`.
+The default `pages/installation/kurl.md` page has generated install steps. Its frontmatter and `toc.yaml` entry require `isKurlInstallEnabled` only, so kURL customers without air gap also see the page.
 
-For generated online or air gap install commands, add `<NetworkAvailability installType="kurl" />`, `<VersionSelector installType="kurl" />`, and `<KurlInstallAssets />`. `<KurlInstallAssets />` adapts when Network Availability changes. You can also add a separate `<KurlAirgapInstallAssets />` branch. Helm and Embedded Cluster pages use generated install assets the same way.
+The customer chooses or creates an installation, names the instance, then selects network availability and a version. The page uses `<NetworkAvailability installType="kurl" />`, `<VersionSelector installType="kurl" />`, and `<KurlInstallAssets />`. `<NetworkAvailability installType="kurl" />` hides the air gap option when the license does not have air gap. `<KurlInstallAssets />` adapts when Network Availability changes: one install command for online and proxy, and a download step plus an install step for air gap. You can also add a separate `<KurlAirgapInstallAssets />` branch. Helm and Embedded Cluster pages use generated install assets the same way.
 
-If you ship generated online kURL commands to online-only customers, drop `isAirgapSupported` from the page frontmatter `visible_when` and from the `toc.yaml` entry. Leave the default kURL page as it is.
-
-If you add `<KurlDownloadAssets />` to a page those customers can see, pass `cliOnly={true}`. They then get the optional CLI tools without the kURL installer tarball or the application air gap bundle.
+Do not add `<KurlDownloadAssets />` to a page that has `<KurlInstallAssets />`. The install steps already list the KOTS, Preflight, and Support Bundle CLI downloads for every network mode, and the air gap steps list the kURL installer tarball and the application air gap bundle, so the customer would see the same downloads twice. On a page without the install steps, `<KurlDownloadAssets cliOnly={true} />` shows only the three CLI downloads.
 
 ### Default KOTS and kURL upgrade guides
 
