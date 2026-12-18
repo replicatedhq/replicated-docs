@@ -31,6 +31,10 @@ If you separately install the standalone KOTS CLI and run it against an Embedded
 Embedded Cluster v2 does not support headless or automated updates. Headless updates from the command line are available in [Embedded Cluster v3](/embedded-cluster/v3/updating-embedded#upgrade-using-the-cli-headless).
 :::
 
+:::note
+Kubernetes 1.35 and later require cgroup v2 on every node. Before you deploy a version that upgrades the cluster to Kubernetes 1.35 or later, confirm that each node uses cgroup v2. If a node uses cgroup v1, the cluster does not start after the upgrade. For how to check and fix this, see [Cluster does not start after an upgrade to Kubernetes 1.35 or later](embedded-troubleshooting#cgroup-v1).
+:::
+
 ## Update in online clusters
 
 ### Use the Enterprise Portal for a guided upgrade
