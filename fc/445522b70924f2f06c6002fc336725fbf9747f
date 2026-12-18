@@ -1,0 +1,19 @@
+docs/vendor/support-bundle-generating.mdx
+  s_13f4c513073276::t_606808e54c4f8b 42-44,84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fc445522b70924f2f06c6002fc336725fbf9747f",
+  "prompts": {},
+  "sessions": {
+    "s_13f4c513073276": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a289a8-6d9e-7f23-abf4-6e9fd8688604",
+        "model": "unknown"
+      },
+      "human_author": "Mikhail Swift <mikhail@replicated.com>"
+    }
+  }
+}
