@@ -1,0 +1,27 @@
+docs/partials/install/_firewall-openings-intro.mdx
+  s_2b9e677a1d5963::t_7ea8291f6344fb 11-13
+docs/vendor/custom-domains-using.md
+  s_2b9e677a1d5963::t_c8eaacfe2ff678 75-78,108,128
+docs/vendor/custom-domains.md
+  s_2b9e677a1d5963::t_08089d658b6e10 35-36
+embedded-cluster/embedded-config.mdx
+  s_2b9e677a1d5963::t_c25db30862f602 169-171
+embedded-cluster_versioned_docs/version-2.0.0/embedded-config.mdx
+  s_2b9e677a1d5963::t_a9926d59b6ee4c 141-143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "95cd490cd961be0586384aa190ae01ba4da8206b",
+  "prompts": {},
+  "sessions": {
+    "s_2b9e677a1d5963": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_2b9e677a1d5963",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

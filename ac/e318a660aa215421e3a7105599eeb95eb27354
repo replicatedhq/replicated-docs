@@ -1,0 +1,21 @@
+docs/vendor/testing-how-to.md
+  s_afad4a3d65762f::t_d6875b39166a35 469-476
+docs/vendor/testing-network-policy.md
+  s_afad4a3d65762f::t_de5c0d5bc2a475 73-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ace318a660aa215421e3a7105599eeb95eb27354",
+  "prompts": {},
+  "sessions": {
+    "s_afad4a3d65762f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_afad4a3d65762f",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

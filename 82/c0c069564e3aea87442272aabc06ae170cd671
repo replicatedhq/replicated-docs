@@ -1,0 +1,19 @@
+embedded-cluster/embedded-troubleshooting.mdx
+  s_547d034c4b423b::t_d396735da5b40b 338,344,392-402,404,406-407,410-412,418,424-426,429,432-434,437,442
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "82c0c069564e3aea87442272aabc06ae170cd671",
+  "prompts": {},
+  "sessions": {
+    "s_547d034c4b423b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_547d034c4b423b",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

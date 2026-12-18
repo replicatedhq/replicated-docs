@@ -1,0 +1,47 @@
+docs/vendor/ci-overview.md
+  s_551e867bbc85a0::t_ab5f28a111949c 5,9,19,21
+docs/vendor/ci-workflows-github-actions.md
+  s_551e867bbc85a0::t_01739e64ade8d6 1,3,5,7,9,11,13,15,17,19
+docs/vendor/ci-workflows.mdx
+  s_551e867bbc85a0::t_efb4549bf8195a 9,11,104,107,134,136,140-142,144,146,156,161,223,239,241,243,245,247,249,251-252,256,260,264,280
+  s_c0b5498e569dc0::t_21faa9f36c3b21 138,150
+  s_f38940a861e445::t_d9d9ef8cfe3d21 254
+docs/vendor/testing-ci-cd.md
+  s_551e867bbc85a0::t_01728cd14cc488 9,11,13,15,17,19,21,23,25-35,39
+docs/vendor/ci-example-embedded-cluster.mdx
+  s_f38940a861e445::t_1d71196b843690 1-149
+sidebars.js
+  s_f38940a861e445::t_44ebd43e4d4e2c 78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2d601bd6dc68686516b17d418e4441e3d9826d00",
+  "prompts": {},
+  "sessions": {
+    "s_551e867bbc85a0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_551e867bbc85a0",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    },
+    "s_c0b5498e569dc0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_c0b5498e569dc0",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    },
+    "s_f38940a861e445": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_f38940a861e445",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

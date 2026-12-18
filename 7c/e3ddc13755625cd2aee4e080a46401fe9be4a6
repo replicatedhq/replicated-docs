@@ -1,0 +1,27 @@
+docs/partials/customers/_download.mdx
+  s_6834f1933fb6f5::t_0b2f2559ca291a 9,11
+sidebars.js
+  s_6834f1933fb6f5::t_0b2f2559ca291a 153
+docs/vendor/how-billing-works.mdx
+  s_6834f1933fb6f5::t_e5bd51b49ca2e1 3-40,48,50,54,66-69,72-74
+docs/vendor/licenses-about.mdx
+  s_6834f1933fb6f5::t_650e40b7f0c5b1 99
+docs/vendor/releases-creating-customer.mdx
+  s_6834f1933fb6f5::t_514da26bf6123b 57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7ce3ddc13755625cd2aee4e080a46401fe9be4a6",
+  "prompts": {},
+  "sessions": {
+    "s_6834f1933fb6f5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a280c3-5dc7-7051-9c82-902472a5a7c3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Olivia Campbell <olivia.susan.campbell@gmail.com>"
+    }
+  }
+}

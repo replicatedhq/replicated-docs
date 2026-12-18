@@ -1,0 +1,19 @@
+docs/reference/replicated-cli-customer-archive.mdx
+  s_49a5049adb1f89::t_1bfde9ff25b3c5 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8ef94fc59c3b447fc9a49e8833855352b8fec1eb",
+  "prompts": {},
+  "sessions": {
+    "s_49a5049adb1f89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_49a5049adb1f89",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

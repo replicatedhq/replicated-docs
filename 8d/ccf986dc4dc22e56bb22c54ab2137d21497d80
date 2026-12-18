@@ -1,0 +1,19 @@
+docs/vendor/licenses-install-types.mdx
+  s_4d3a0eb62f4980::t_85f754fb166f14 122
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8dccf986dc4dc22e56bb22c54ab2137d21497d80",
+  "prompts": {},
+  "sessions": {
+    "s_4d3a0eb62f4980": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_4d3a0eb62f4980",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

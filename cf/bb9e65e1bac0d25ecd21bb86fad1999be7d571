@@ -1,0 +1,21 @@
+docs/vendor/enterprise-portal-v2-content.mdx
+  s_43f712d933b249::t_343f7a67e81bf7 7
+docs/vendor/enterprise-portal-v2-use.mdx
+  s_43f712d933b249::t_4e6fb65f9d7171 57,74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cfbb9e65e1bac0d25ecd21bb86fad1999be7d571",
+  "prompts": {},
+  "sessions": {
+    "s_43f712d933b249": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "92545dc4-b209-4f60-bb47-69c41fc7b517",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Lawrence Lee Keener <lawrence@replicated.com>"
+    }
+  }
+}

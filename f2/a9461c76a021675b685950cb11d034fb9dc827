@@ -1,0 +1,33 @@
+docs/partials/proxy-service/_step-creds.mdx
+  s_64d37e92669ebb::t_abd13ea21b810d 3
+docs/vendor/install-with-helm.mdx
+  s_64d37e92669ebb::t_258bde6824c195 70-71,120
+docs/vendor/packaging-private-images.md
+  s_64d37e92669ebb::t_9efe7626ac7b3c 310-311
+docs/vendor/packaging-public-images.mdx
+  s_64d37e92669ebb::t_b1ec85d18447b5 12,14
+docs/vendor/preflight-running.md
+  s_64d37e92669ebb::t_9271c8785f040a 61
+docs/vendor/support-enabling-direct-bundle-uploads.md
+  s_64d37e92669ebb::t_9cf8688e928b07 24-25
+docs/vendor/tutorial-ecr-private-images.md
+  s_64d37e92669ebb::t_1677546198cc89 248-254
+docs/vendor/using-third-party-registry-proxy.mdx
+  s_64d37e92669ebb::t_cadaf79549e876 36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f2a9461c76a021675b685950cb11d034fb9dc827",
+  "prompts": {},
+  "sessions": {
+    "s_64d37e92669ebb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_64d37e92669ebb",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+docs/partials/helm/_storing-charts-git.mdx
+  s_da542cd216bed1::t_ef3d0bead52642 1-5,11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6a45083700332930cbc2bc86ffd9b8d7e23c0893",
+  "prompts": {},
+  "sessions": {
+    "s_da542cd216bed1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_da542cd216bed1",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

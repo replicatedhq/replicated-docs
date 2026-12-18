@@ -1,0 +1,27 @@
+docs/vendor/customer-reporting.md
+  s_6a8c5a4df7c577::t_d83ebac387274e 37,98-99,102
+docs/vendor/event-notifications-create.mdx
+  s_6a8c5a4df7c577::t_970d2d9baf8a6e 133-150,158-159
+docs/vendor/event-notifications-manage.mdx
+  s_6a8c5a4df7c577::t_ebbf38ce6b5095 2,18-19,33-34,45-46,162-163,177-178
+docs/vendor/event-notifications-webhooks.mdx
+  s_6a8c5a4df7c577::t_76be250311a511 45
+docs/vendor/instance-insights-details.md
+  s_6a8c5a4df7c577::t_59321d467938aa 146-153
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "01eea01e98cd57be85af825574b8240c709f9d16",
+  "prompts": {},
+  "sessions": {
+    "s_6a8c5a4df7c577": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_6a8c5a4df7c577",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

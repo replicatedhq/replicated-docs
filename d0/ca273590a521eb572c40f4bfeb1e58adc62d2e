@@ -1,0 +1,25 @@
+docs/vendor/enterprise-portal-v2-access.mdx
+  s_66ffa60a64933b::t_3840ffd600db2b 76
+docs/vendor/enterprise-portal-v2-mdx-components.mdx
+  s_66ffa60a64933b::t_fb8e6130d46d07 179
+docs/vendor/enterprise-portal-v2-service-account-automation.mdx
+  s_66ffa60a64933b::t_ad74e82ac300d0 187-188
+docs/vendor/enterprise-portal-v2-use.mdx
+  s_66ffa60a64933b::t_9b047535a69df6 60,62-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d0ca273590a521eb572c40f4bfeb1e58adc62d2e",
+  "prompts": {},
+  "sessions": {
+    "s_66ffa60a64933b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_66ffa60a64933b",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
