@@ -1,0 +1,21 @@
+docs/vendor/enterprise-portal-v2-content.mdx
+  s_43f712d933b249::t_5a516c4e1e9ef3 301
+docs/vendor/tutorial-helm-cli.mdx
+  s_43f712d933b249::t_4d8e1cf8b4d8f5 190,339
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4326174d9f6baf4ff9f6b1bb993c8345ca706f01",
+  "prompts": {},
+  "sessions": {
+    "s_43f712d933b249": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "92545dc4-b209-4f60-bb47-69c41fc7b517",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Lawrence Lee Keener <lawrence@replicated.com>"
+    }
+  }
+}
