@@ -81,6 +81,16 @@ The dashboard shows the application status that the Replicated SDK reports, alon
 
 The **Versions** page lists each deployment of the application. Each entry shows the application version, the revision, when it was deployed, and what caused the deployment: **Initial install**, **New version**, **Config change**, **License change**, or **Redeploy**. The current deployment is marked **Currently deployed version**.
 
+Entries also show the outcome of the deployment's application preflight checks:
+
+* **Checks passed**
+* **Checks passed with warnings**
+* **Checks failed**
+* **Deployed past failed checks** means the checks failed and the user continued anyway.
+* **Checks skipped** means the user ignored the checks while they were running. For more information, see [Ignore application checks while they run](embedded-using#preflight-ignore-running) in _Configure Embedded Cluster_.
+
+Entries with no preflight results show no outcome.
+
 From an entry, end users can:
 
 * Select **View configuration** to see the configuration values that the deployment used, or **Compare configuration** to see what changed from the previous deployment.
@@ -89,11 +99,15 @@ From an entry, end users can:
 
 ### Rerun application preflight checks {#rerun-preflights}
 
-To rerun a deployment's application preflight checks, select **Preflight checks** for the deployment, then select **Rerun Preflight Checks**. The checks run against the cluster as it is now, using the preflight spec saved with that deployment, and the dialog shows the new results. Rerunning the checks does not redeploy the application or change the configuration.
+To rerun a deployment's application preflight checks, select **Preflight checks** for the deployment, then select **Rerun Preflight Checks**. The checks run against the cluster as it is now, using the preflight spec saved with that deployment. The dialog shows which check is running, then the new results, which replace the deployment's previous results. In online installations, when the rerun is for the currently deployed version, Embedded Cluster also reports the results to the Vendor Portal. Rerunning the checks does not redeploy the application or change the configuration.
+
+To rerun the checks for the currently deployed version from the command line, use the [`run-app-preflights`](embedded-cluster-run-app-preflights) command.
 
 This lets end users confirm that they fixed a problem that a check reported, for example after continuing past a failed check during an install or upgrade.
 
 Release notes, preflight check results, **Compare configuration**, and rerunning preflight checks require Embedded Cluster 3.25.0 or later. Release notes and preflight check results are saved only for deployments made on 3.25.0 or later, so earlier deployments don't show **Release notes** or **Preflight checks**.
+
+In Embedded Cluster X.Y.Z or later, the **Versions** page shows preflight outcomes and the check that is running. Reruns of the deployed version are also reported to the Vendor Portal, and the `run-app-preflights` command is available.
 
 ## Support bundles
 
