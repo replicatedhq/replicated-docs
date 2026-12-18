@@ -39,7 +39,9 @@ The plugin reads the license ID and application slug from the bundle. If it can'
 
 The license must not be expired. With an expired license, the upload fails with a 403 status and no other detail.
 
-In version 0.135.0 and later, both commands use the custom domain for the Replicated app service from the customer's license by default. The plugin uploads to `replicated.app` if the bundle doesn't include a license endpoint or you provide a different license ID. Bundles generated with earlier versions don't include this endpoint.
+In version 0.135.0 and later, both commands default to the custom domain for the Replicated app service in the customer's verified license. The plugin uploads to `replicated.app` if the bundle doesn't include a license endpoint or you provide a different license ID. Bundles generated with earlier versions don't include this endpoint.
+
+For a later upload, the plugin verifies the custom domain using a fingerprint it saved in your local cache when it generated the bundle. If you change the archive, clear the cache, or upload from another machine or account, specify the trusted domain with `--upload-domain`.
 
 To override the destination, add `--upload-domain` to either command. For example, if the customer's network allows only `updates.example.com`, run the following command:
 
