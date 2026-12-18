@@ -537,9 +537,9 @@ The error can also end with `is not permitted by any constraint`. Upgrades that 
 
 #### Symptom
 
-After you deploy a version that upgrades the cluster to Kubernetes 1.35 or later, the Admin Console and the application become unavailable and do not recover. kubectl commands fail because the Kubernetes API server is not running.
+After you deploy a version that upgrades the cluster to Kubernetes 1.35 or later, one or more nodes do not come back. On a single-node installation, or when a controller node is affected, the Admin Console and the application become unavailable and kubectl commands fail because the Kubernetes API server is not running. When only a worker node is affected, that node remains `NotReady`.
 
-The k0s service restarts repeatedly, and the [k0s logs](#view-k0s-logs) show errors similar to the following:
+On each affected node, the k0s service restarts repeatedly, and the [k0s logs](#view-k0s-logs) show errors similar to the following:
 
 ```text
 level=error msg="Rejected: cgroup v1 is not supported" pre-flight-check=os/cgroups property="version 1"
