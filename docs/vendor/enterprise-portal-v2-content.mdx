@@ -236,6 +236,8 @@ Enterprise Portal content supports MDX, which is markdown with embedded React co
 
 Standard markdown links (`[text](path)`) use client-side navigation automatically. Link paths resolve relative to the current page's URL, so use a leading-slash absolute path such as `[Configure values](/installation/values)` to link reliably from any page. The portal adds the customer's selected version to the resolved route. For more information, see [`<ContentLink>`](/vendor/enterprise-portal-v2-mdx-components#contentlink) in _MDX component reference_.
 
+Portal content does not support comments. An MDX comment such as `{/* ... */}` shows on the page as text, and an HTML comment such as `<!-- ... -->` stops the page from rendering, so do not use either in a content page.
+
 ## Customize the KOTS and kURL pages {#add-kots-or-kurl-installer-pages}
 
 KOTS and kURL instances already appear on the Instances & Updates page with no setup. Embedded Cluster and Helm instances can expand into generated CLI upgrade steps. KOTS and kURL instances expand into target-aware Admin Console application-upgrade guidance, including an application bundle download for entitled air gap customers. The `<InstancesAndUpdates />` component in the default template renders this page.
