@@ -1,0 +1,19 @@
+docs/vendor/how-billing-works.mdx
+  s_6834f1933fb6f5::t_436deef7921b1e 23-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c56ad7f891a6e369b48ab46780f428b1418eede3",
+  "prompts": {},
+  "sessions": {
+    "s_6834f1933fb6f5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a280c3-5dc7-7051-9c82-902472a5a7c3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Olivia Campbell <olivia.susan.campbell@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+docs/vendor/tutorial-helm-cli.mdx
+  s_634b2798f37bfa::t_858cb3f5e131d2 259
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5472f7000a5f3f510dc704392b12cc2e74ecf838",
+  "prompts": {},
+  "sessions": {
+    "s_634b2798f37bfa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_634b2798f37bfa",
+        "model": "unknown"
+      },
+      "human_author": "Lawrence Lee Keener <lawrence@replicated.com>"
+    }
+  }
+}

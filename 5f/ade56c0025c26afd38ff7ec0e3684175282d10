@@ -1,0 +1,21 @@
+docs/partials/customers/_download.mdx
+  s_6834f1933fb6f5::t_5cafd776f81279 9,11
+docs/vendor/how-billing-works.mdx
+  s_6834f1933fb6f5::t_fd9a929f3ea2be 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5fade56c0025c26afd38ff7ec0e3684175282d10",
+  "prompts": {},
+  "sessions": {
+    "s_6834f1933fb6f5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a280c3-5dc7-7051-9c82-902472a5a7c3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Olivia Campbell <olivia.susan.campbell@gmail.com>"
+    }
+  }
+}

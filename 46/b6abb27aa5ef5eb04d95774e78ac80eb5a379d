@@ -1,0 +1,19 @@
+docs/vendor/enterprise-portal-v2-versioned-docs.mdx
+  s_a16fc9e9028d72::t_fbcdb2fabce6d2 40-50,84,96,127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "46b6abb27aa5ef5eb04d95774e78ac80eb5a379d",
+  "prompts": {},
+  "sessions": {
+    "s_a16fc9e9028d72": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_a16fc9e9028d72",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
