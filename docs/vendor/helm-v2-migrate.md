@@ -2,7 +2,7 @@ import KotsAvailability from "../partials/kots/_kots-availability.mdx"
 
 # Migrate existing installations to HelmChart v2
 
-This topic describes how to migrate existing Replicated KOTS installations to the Replicated HelmChart `kots.io/v1beta2` (HelmChart v2) installation method, without having to reinstall the application. It also includes information about how to support both HelmChart v1 and HelmChart v2 installations from a single release, and lists frequently-asked questions (FAQs) related to migrating to HelmChart v2.
+This topic describes how to migrate existing Replicated KOTS installations to the Replicated HelmChart `kots.io/v1beta2` (HelmChart v2) installation method, without having to reinstall the application. It also lists frequently-asked questions (FAQs) related to migrating to HelmChart v2.
 
 This topic applies only to existing KOTS and Embedded Cluster v2 installations that use HelmChart v1 or standard Kubernetes manifests. If you distribute your application with the Helm CLI or Embedded Cluster v3 and your releases use HelmChart v2, you don't need to complete this migration.
 
@@ -16,7 +16,7 @@ Embedded Cluster v3 supports only HelmChart v2. If you plan to upgrade customers
 
 ### Requirements
 
-* The HelmChart v2 custom resource is supported with KOTS v1.99.0 and later. If any of your customers are running a version of KOTS earlier than v1.99.0, see [Support Customers on KOTS Versions Earlier Than v1.99.0](#support-both-v1-v2) below for more information about how to support both HelmChart v1 and HelmChart v2 installations from the same release.
+* The HelmChart v2 custom resource is supported with KOTS v1.99.0 and later.
 
 * The Helm `--take-ownership` flag is supported with KOTS v1.124.0 and later.
 
@@ -172,16 +172,6 @@ To migrate applications that were previously packaged as standard Kubernetes man
 1. Instruct customers to migrate by first upgrading to the release containing the standard manifests, then upgrading to the release packaged with Helm.
 
 1. In subsequent releases, remove the `--take-ownership` flag from the `helmUpgradeFlags` field and remove the `kots.io/keep` annotation from resources in your Helm templates.  
-
-## Support customers on KOTS versions earlier than v1.99.0 {#support-both-v1-v2}
-
-The HelmChart v2 installation method requires KOTS v1.99.0 or later. If you have existing customers that have not yet upgraded to KOTS v1.99.0 or later, Replicated recommends that you support both the HelmChart v2 and v1 installation methods from the same release until all installations are running KOTS v1.99.0 or later.
-
-To support both installation methods from the same release, include both versions of the HelmChart custom resource for each Helm chart in your application releases (HelmChart `kots.io/v1beta2` and HelmChart `kots.io/v1beta1` with `useHelmInstall: true`).
-
-When you include both versions of the HelmChart custom resource for a Helm chart, installations with KOTS v1.98.0 or earlier use the v1 method, while installations with KOTS v1.99.0 or later use v2.
-
-After all customers are using KOTS v1.99.0 or later, you can remove the HelmChart v1 custom resources so that all customers are using the HelmChart v2 method.
 
 ## HelmChart v2 migration faqs
 
