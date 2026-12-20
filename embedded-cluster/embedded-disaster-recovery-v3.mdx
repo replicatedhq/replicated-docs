@@ -23,13 +23,20 @@ This section is for application vendors. For more information about configuring 
 
 Package Velero as an application `HelmChart` or an Embedded Cluster Helm chart extension. Embedded Cluster detects Velero from the packaged chart metadata, including a Velero dependency packaged inside a wrapper chart. Renaming a Helm release to `velero` does not enable disaster recovery.
 
-If the same release is also installed in existing clusters, package Velero as an Embedded Cluster Helm chart extension. Only Embedded Cluster installs extensions, so installations in existing clusters keep using the Velero that the customer already runs. See [Add Helm chart extensions](embedded-using#add-extensions) in _Configure Embedded Cluster_. If you package Velero as an application `HelmChart` instead, exclude it from installations that aren't Embedded Cluster so that it isn't installed alongside the customer's own Velero:
+If the same release is also installed in existing clusters with the Helm CLI or KOTS, package Velero as an Embedded Cluster Helm chart extension. Only Embedded Cluster installs extensions. KOTS doesn't install them, and the Vendor Portal leaves them out of the Helm CLI installation instructions, so those customers keep using the Velero they already run. See [Add Helm chart extensions](embedded-using#add-extensions) in _Configure Embedded Cluster_.
+
+If you package Velero as an application `HelmChart` instead, keep it out of both kinds of existing cluster installation:
+
+* Add the `kots.io/installer-only: "true"` annotation so that the chart isn't listed in the Helm CLI installation instructions. See [`kots.io/installer-only` annotation](/vendor/packaging-include-resources#installer-only) in _Conditionally include or exclude resources_.
+* Add an `exclude` expression so that KOTS doesn't install the chart.
 
 ```yaml
 apiVersion: kots.io/v1beta2
 kind: HelmChart
 metadata:
   name: velero
+  annotations:
+    kots.io/installer-only: "true"
 spec:
   exclude: 'repl{{ ne Distribution "embedded-cluster" }}'
 ```
