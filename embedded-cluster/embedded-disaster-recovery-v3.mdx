@@ -23,6 +23,17 @@ This section is for application vendors. For more information about configuring 
 
 Package Velero as an application `HelmChart` or an Embedded Cluster Helm chart extension. Embedded Cluster detects Velero from the packaged chart metadata, including a Velero dependency packaged inside a wrapper chart. Renaming a Helm release to `velero` does not enable disaster recovery.
 
+If the same release is also installed in existing clusters, package Velero as an [Embedded Cluster Helm chart extension](embedded-using#add-extensions). Only Embedded Cluster installs extensions, so installations in existing clusters keep using the Velero that the customer already runs. If you package Velero as an application `HelmChart` instead, exclude it from installations that aren't Embedded Cluster so that it isn't installed alongside the customer's own Velero:
+
+```yaml
+apiVersion: kots.io/v1beta2
+kind: HelmChart
+metadata:
+  name: velero
+spec:
+  exclude: 'repl{{ ne Distribution "embedded-cluster" }}'
+```
+
 Embedded Cluster installs the entire Velero chart, including its wrapper if present, before restoring the application. Keep ordinary application workloads in separate charts. Mark other charts required during recovery with `spec.recovery: true` on an application `HelmChart`, or `recovery: true` on an Embedded Cluster extension chart entry. Chart weights control installation order.
 
 Recovery charts can use image template functions and other template context available during bootstrap. Recovery charts must be installable before saved application configuration is available. Keep recovery charts independently installable with those bootstrap inputs. Recovery charts must not create Velero `Backup` objects or active Velero schedules during restore; operators configure schedules separately.
