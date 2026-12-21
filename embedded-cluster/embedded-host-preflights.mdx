@@ -6,7 +6,7 @@ Standalone host preflight checks require Embedded Cluster 3.20.1 or later.
 
 The commands run Embedded Cluster's built-in host checks and any vendor-provided host checks. They do not install Embedded Cluster, start its services, or configure the host. Checks can create temporary files, generate disk I/O, and test network connectivity. The commands remove temporary workspaces when they finish.
 
-Standalone commands do not run application preflight checks. Installation and joining still run their own host checks afterward.
+Standalone commands do not run application preflight checks. To rerun application preflight checks on an installed cluster, use the [`run-app-preflights`](embedded-cluster-run-app-preflights) command. Installation and joining still run their own host checks afterward.
 
 ## Before you begin
 
