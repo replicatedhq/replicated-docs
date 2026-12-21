@@ -12,6 +12,36 @@ Additionally, these release notes list the versions of Kubernetes that are avail
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
 
+## 3.25.2<span data-release-version="3.25.2" />
+
+Released on December 21, 2026
+
+<table>
+  <tr>
+    <th>Version</th>
+    <td id="center">3.25.2+k8s-1.37</td>
+    <td id="center">3.25.2+k8s-1.36</td>
+    <td id="center">3.25.2+k8s-1.35</td>
+  </tr>
+  <tr>
+    <th>Kubernetes Version</th>
+    <td id="center">1.37.1</td>
+    <td id="center">1.36.5</td>
+    <td id="center">1.35.8</td>
+  </tr>
+</table>
+### New Features {#new-features-3-25-2}
+* Added the `run-app-preflights` command, which reruns the deployed version's application preflight checks and prints the results as text or JSON.
+
+### Improvements {#improvements-3-25-2}
+* The Admin Console and headless installs and upgrades now show which application preflight check is running.
+* Version history now shows the application preflight outcome for each version.
+* Rerunning application preflight checks for the currently deployed version now reports the results to the Vendor Portal.
+* Embedded Cluster v3 support bundles now include application preflight outcomes and detailed check results.
+
+### Bug Fixes {#bug-fixes-3-25-2}
+* Fixes PersistentVolumes on `openebs-hostpath` staying Released after their PVC is deleted, which left their data on the host.
+
 ## 3.25.1<span data-release-version="3.25.1" />
 
 Released on December 14, 2026
