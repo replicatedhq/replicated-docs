@@ -178,6 +178,17 @@ If your release still references config items that you removed, those templates 
 
 Before you upgrade, remove or update any template references to config items that your Config custom resource no longer defines.
 
+### Some template functions return different values {#template-function-changes}
+
+Because Embedded Cluster v3 doesn't install KOTS or use kURL, some template functions return different values than they did on Embedded Cluster v2. Check any template that branches on these values:
+
+- `KotsVersion` returns an empty string. Logic that compares KOTS versions no longer matches.
+- `IsKurl` returns `false`, and the other kURL functions return empty values, so logic gated on kURL always takes the non-kURL path.
+- The `IdentityService` functions return empty values.
+- `Namespace` returns the application namespace, which differs between fresh installs and installs upgraded from v2. See [Default application namespace](#app-namespace).
+
+For the full list, see [Template Functions for Embedded Cluster](template-functions).
+
 ### Repeatable config items aren't supported {#repeatable-items}
 
 Embedded Cluster v3 doesn't support [repeatable config items](/reference/custom-resource-config#repeatable-items). Releases that use them aren't rejected. Instead, Embedded Cluster v3 ignores the `repeatable`, `valuesByGroup`, and `templates` fields, so it doesn't create a copy of the template target for each entry, and the ConfigOptionIndex template function returns an empty string.
