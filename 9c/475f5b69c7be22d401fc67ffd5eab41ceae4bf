@@ -1,0 +1,19 @@
+docs/vendor/enterprise-portal-v2-mdx-components.mdx
+  s_43f712d933b249::t_efddada1991d6a 75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9c475f5b69c7be22d401fc67ffd5eab41ceae4bf",
+  "prompts": {},
+  "sessions": {
+    "s_43f712d933b249": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "92545dc4-b209-4f60-bb47-69c41fc7b517",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Lawrence Lee Keener <lawrence@replicated.com>"
+    }
+  }
+}
