@@ -2,7 +2,7 @@
 
 The Embedded Cluster `run-app-preflights` command reruns the application preflight checks for the currently deployed version against the cluster as it is now, without redeploying. Use it to confirm that a problem a check reported is fixed, or to check the application's requirements from automation. It works like rerunning checks from the **Versions** page, except that it reruns only the currently deployed version. For more information about rerunning checks from the console, see [Rerun application preflight checks](embedded-persistent-console#rerun-preflights) in _Admin console_.
 
-The `run-app-preflights` command requires Embedded Cluster X.Y.Z or later.
+The `run-app-preflights` command requires Embedded Cluster 3.25.2 or later.
 
 ## Usage
 
@@ -34,7 +34,7 @@ sudo ./<app-slug> run-app-preflights [flags]
 
 While the checks run, the command prints the check that is running. When they finish, it prints the results.
 
-With `--format text`, the default, the command writes the progress and the results to stderr. Each result is one line, prefixed with `Info`, `Warning`, or `Failed`, followed by the check's title and message.
+With `--format text`, the default, the command writes the progress and the results to stderr. Each result is one line, prefixed with `Info`, `Passed`, `Warning`, or `Failed`, followed by the check's title and message.
 
 With `--format json`, the command writes the results to stdout as a JSON object, and progress still goes to stderr. You can redirect or pipe stdout without the progress lines mixed in.
 
