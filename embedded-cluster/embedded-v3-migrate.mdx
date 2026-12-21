@@ -193,14 +193,12 @@ Before you upgrade, remove or update any template references to config items tha
 
 ### Some template functions return different values {#template-function-changes}
 
-Because Embedded Cluster v3 doesn't install KOTS or use kURL, some template functions return different values on Embedded Cluster v3 than on KOTS installations, including Embedded Cluster v2 and kURL. If the same release installs with both, check any template that branches on these values:
+Because Embedded Cluster v3 doesn't install KOTS or use kURL, some template functions return different values than they did in kURL or Embedded Cluster v2 installations. Review any template that branches on these values:
 
+- `IsKurl` returns `false`, and the other kURL functions return empty values. If your release uses `IsKurl` to detect an embedded installation, for example to choose a storage class, an ingress controller, or object storage, Embedded Cluster v3 takes the branch you wrote for existing clusters instead. Replace those checks with `Distribution`, which returns `embedded-cluster` on Embedded Cluster v2 and v3. In existing cluster installations, `IsKurl` already returns `false`, so the same check works for releases that also install in existing clusters. See [Distribution](/reference/template-functions-static-context#distribution).
 - `KotsVersion` returns an empty string. Logic that compares KOTS versions no longer matches.
-- `IsKurl` returns `false`, and the other kURL functions return empty values, so logic gated on kURL always takes the non-kURL path.
 - The `IdentityService` functions return empty values.
 - `Namespace` returns the application namespace, which differs between fresh installs and installs upgraded from v2. See [Default application namespace](#app-namespace).
-
-To branch on whether the release is installing with Embedded Cluster, use `Distribution`, which returns `embedded-cluster` on both Embedded Cluster v2 and v3. See [Distribution](/reference/template-functions-static-context#distribution).
 
 For the full list, see [Template Functions for Embedded Cluster](template-functions).
 
