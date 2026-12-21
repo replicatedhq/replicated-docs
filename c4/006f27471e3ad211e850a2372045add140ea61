@@ -1,0 +1,19 @@
+embedded-cluster/embedded-disaster-recovery-v3.mdx
+  s_ce01c3a6aeb72c::t_21e1ceb0a89564 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c4006f27471e3ad211e850a2372045add140ea61",
+  "prompts": {},
+  "sessions": {
+    "s_ce01c3a6aeb72c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_ce01c3a6aeb72c",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
