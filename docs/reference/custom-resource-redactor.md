@@ -48,6 +48,20 @@ How you deliver the Redactor resource depends on how customers install your appl
   </tr>
 </table>
 
+### Skip built-in redactors for selected files {#exclude-files}
+
+With `kubectl support-bundle` v0.135.0 or later, you can skip built-in redactors for files you have reviewed for sensitive data. The files stay in the bundle, and matching custom redactors still run. If no custom rule matches, the file contents remain unchanged.
+
+Add `builtinRedactors` to the `spec` of your Redactor. Use paths relative to the bundle root. This example skips built-in redactors for `.log` files in `myapp/loki-export/` and keeps them enabled in subdirectories.
+
+```yaml
+builtinRedactors:
+  excludeFiles:
+    - myapp/loki-export/*.log
+```
+
+Save the Redactor as `redactor.yaml` and pass it explicitly with `--redactors ./redactor.yaml`. The plugin ignores `spec.builtinRedactors.excludeFiles` in specs it discovers with `--load-cluster-specs`. Inspect the bundle before sharing it.
+
 ## Objects and Fields
 
 A redactor supports two objects: `fileSelector` and `removals`. These objects specify the files the redactor applies to and how the redactions occur. For more information and examples of these fields, see [Redactor Example](#example) on this page and [Redactors](https://troubleshoot.sh/docs/redact/redactors/) in the Troubleshoot documentation.
@@ -72,6 +86,8 @@ The `fileSelector` object determines which files the redactor is applied to. If 
 </table>
 
 Globbing is used to match files. For example, <code>/my/test/glob/*</code> matches <code>/my/test/glob/file</code>, but does not match <code>/my/test/glob/subdir/file</code>.
+
+In Troubleshoot v0.135.0 and later, custom file selectors cause redaction to fail if the bundle contains a symbolic link to a directory. Remove the directory link or use only redactors that apply to all files.
 
 ### removals
 
