@@ -1,0 +1,24 @@
+embedded-cluster/embedded-persistent-console.mdx
+  s_648803a210c964::t_98dd2240650a8a 110
+embedded-cluster/embedded-host-preflights.mdx
+  s_648803a210c964::t_98dd2240650a8a 9
+embedded-cluster/embedded-cluster-run-app-preflights.mdx
+  s_648803a210c964::t_98dd2240650a8a 5
+  s_648803a210c964::t_3df707367488de 37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ef7888f8a732f91d1fc0527b0946ac7e024272f5",
+  "prompts": {},
+  "sessions": {
+    "s_648803a210c964": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28092-e706-7691-9f89-a18b3710c915",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Noah Campbell <noah.edward.campbell@gmail.com>"
+    }
+  }
+}
