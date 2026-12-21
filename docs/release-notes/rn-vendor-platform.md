@@ -9,6 +9,14 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.21-0<span data-release-version="v2026.12.21-0" />
+
+Released on December 21, 2026
+
+### Bug Fixes {#bug-fixes-v2026-12-21-0}
+* The Vendor API now requires at least one enabled install type when creating or updating a customer license.
+* Fixed Enterprise Portal installation instructions for customers' current versions after Helm or Embedded Cluster upgrades.
+* Fixed an issue that caused the Preflight Status column under Customer Instances to show outdated results after Embedded Cluster application preflight checks were rerun.
 ## v2026.12.18-7<span data-release-version="v2026.12.18-7" />
 
 Released on December 18, 2026
