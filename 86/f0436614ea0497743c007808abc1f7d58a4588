@@ -1,0 +1,21 @@
+docs/vendor/packaging-private-images.md
+  s_afb7a316481a90::t_d2d75ce26add2f 478
+docs/vendor/team-management-rbac-resource-names.md
+  s_afb7a316481a90::t_7df79a3db87a1b 32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "86f0436614ea0497743c007808abc1f7d58a4588",
+  "prompts": {},
+  "sessions": {
+    "s_afb7a316481a90": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_afb7a316481a90",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
