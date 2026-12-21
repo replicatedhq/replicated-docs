@@ -168,6 +168,15 @@ If your application uses the Replicated proxy registry, Embedded Cluster v3 conf
 
 Releases that still use ImagePullSecretName continue to work. Embedded Cluster v3 supports the function and creates the pull secret it names in your application's namespaces. If the same release also installs with Embedded Cluster v2 or KOTS, keep it.
 
+### Image references in containers are rewritten automatically {#image-references}
+
+In Embedded Cluster 3.24.0 and later, when Embedded Cluster installs a chart, it rewrites the `image` fields in the chart's `containers`, `initContainers`, and `ephemeralContainers`, so hard-coded image references still resolve:
+
+- In air gap installations, images point to the local registry.
+- In online installations, images that the Replicated proxy registry can serve, such as images from registries linked to your team, point to the proxy registry. Other images are left unchanged.
+
+Embedded Cluster doesn't rewrite image references anywhere else, such as in environment variables, ConfigMaps, or custom resource fields that an operator uses to create pods. Template those references with ReplicatedImageName or ReplicatedImageRegistry. See [Image rewriting](template-functions#image-rewriting) in _Template Functions for Embedded Cluster_.
+
 ### Templates read only the config items in the current release
 
 In Embedded Cluster v3, templates read config values only for items defined in the release's Config custom resource. This keeps your application's behavior tied to the configuration that end customers can see and change.
