@@ -160,6 +160,8 @@ Several v2 extension fields are renamed or replaced in v3. The Vendor Portal rej
 | `forceUpgrade` | No equivalent field. Review whether the chart needs a flag in `helmUpgradeFlags`. |
 | `extensions.velero.plugins` | Not supported. See [Velero must be packaged in your release](#velero). |
 
+KOTS doesn't read the Embedded Cluster Config, so these changes don't affect installations in existing clusters that use the same release.
+
 For all v3 fields, see [`extensions`](embedded-config#extensions) in _Embedded Cluster Config_.
 
 ### Automatic authentication to the Replicated proxy registry
@@ -175,6 +177,8 @@ In Embedded Cluster 3.24.0 and later, when Embedded Cluster installs a chart, it
 - In air gap installations, images point to the local registry.
 - In online installations, images that the Replicated proxy registry can serve, such as images from registries linked to your team, point to the proxy registry. Other images are left unchanged.
 
+If the same release also installs with KOTS, keep templating image references in your HelmChart `values`. KOTS doesn't rewrite images in charts deployed with HelmChart v2.
+
 Embedded Cluster doesn't rewrite image references anywhere else, such as in environment variables, ConfigMaps, or custom resource fields that an operator uses to create pods. Template those references with ReplicatedImageName or ReplicatedImageRegistry. See [Image rewriting](template-functions#image-rewriting) in _Template Functions for Embedded Cluster_.
 
 ### Templates read only the config items in the current release
@@ -189,12 +193,14 @@ Before you upgrade, remove or update any template references to config items tha
 
 ### Some template functions return different values {#template-function-changes}
 
-Because Embedded Cluster v3 doesn't install KOTS or use kURL, some template functions return different values than they did on Embedded Cluster v2. Check any template that branches on these values:
+Because Embedded Cluster v3 doesn't install KOTS or use kURL, some template functions return different values on Embedded Cluster v3 than on KOTS installations, including Embedded Cluster v2 and kURL. If the same release installs with both, check any template that branches on these values:
 
 - `KotsVersion` returns an empty string. Logic that compares KOTS versions no longer matches.
 - `IsKurl` returns `false`, and the other kURL functions return empty values, so logic gated on kURL always takes the non-kURL path.
 - The `IdentityService` functions return empty values.
 - `Namespace` returns the application namespace, which differs between fresh installs and installs upgraded from v2. See [Default application namespace](#app-namespace).
+
+To branch on whether the release is installing with Embedded Cluster, use `Distribution`, which returns `embedded-cluster` on both Embedded Cluster v2 and v3. See [Distribution](/reference/template-functions-static-context#distribution).
 
 For the full list, see [Template Functions for Embedded Cluster](template-functions).
 
