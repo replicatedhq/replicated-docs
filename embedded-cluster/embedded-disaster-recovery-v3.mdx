@@ -31,6 +31,29 @@ The application vendor selects compatible Velero chart and AWS plugin versions a
 
 Protect access to backup storage because backups contain application data and credentials.
 
+### Releases also installed in existing clusters
+
+This section applies only if customers install the same release with Embedded Cluster and in existing clusters with the Helm CLI or KOTS. If the release is installed only with Embedded Cluster, skip this section.
+
+In existing clusters, the customer manages Velero, so the release must not install it there. Package Velero in one of the following ways:
+
+* **As an Embedded Cluster Helm chart extension (recommended).** No other changes are needed. Only Embedded Cluster installs extensions, and the Vendor Portal leaves them out of the Helm CLI installation instructions. See [Add Helm chart extensions](embedded-using#add-extensions) in _Configure Embedded Cluster_.
+
+* **As an application `HelmChart`.** Add both of the following to the `HelmChart` resource:
+   * The `kots.io/installer-only: "true"` annotation, which removes the chart from the Helm CLI installation instructions. See [`kots.io/installer-only` annotation](/vendor/packaging-include-resources#installer-only) in _Conditionally include or exclude resources_.
+   * An `exclude` expression, which prevents KOTS from installing the chart.
+
+   ```yaml
+   apiVersion: kots.io/v1beta2
+   kind: HelmChart
+   metadata:
+     name: velero
+     annotations:
+       kots.io/installer-only: "true"
+   spec:
+     exclude: 'repl{{ ne Distribution "embedded-cluster" }}'
+   ```
+
 ### Package the Velero chart
 
 Embedded Cluster supports only the Velero AWS plugin (`velero-plugin-for-aws`). Use this plugin for S3-compatible object storage and NFS backups. Other Velero provider plugins are not supported.
