@@ -9,6 +9,23 @@ pagination_prev: null
 This topic contains release notes for the [Replicated kURL](/vendor/kurl-about) installer. The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.21-0<span data-release-version="v2026.12.21-0" />
+
+Released on December 21, 2026
+
+### Improvements {#improvements-v2026-12-21-0}
+* Updates Go module golang.org/x/crypto from 0.59.0 to 0.61.0.
+* Updates Go module code.cloudfoundry.org/bytefmt from 0.100.0 to 0.101.0.
+* Updates Go module k8s.io/api from 0.37.3 to 0.37.4.
+* Updates Go module k8s.io/apimachinery from 0.37.3 to 0.37.4.
+* Updates Go module k8s.io/cli-runtime from 0.37.3 to 0.37.4.
+* Updates Go module k8s.io/client-go from 0.37.3 to 0.37.4.
+* Updates Go module k8s.io/code-generator from 0.37.3 to 0.37.4.
+* Adds [Metrics Server add-on](https://kurl.sh/docs/add-ons/metrics-server) version 0.9.2.
+* Updates Go module golang.org/x/crypto from 0.61.0 to 0.62.0.
+
+### Bug Fixes {#bug-fixes-v2026-12-21-0}
+* Fixes Rook `latest` resolving to 1.0.4 instead of the newest Rook version.
 ## v2026.12.11-0<span data-release-version="v2026.12.11-0" />
 
 Released on December 11, 2026
