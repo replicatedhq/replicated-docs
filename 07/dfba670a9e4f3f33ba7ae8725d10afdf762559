@@ -1,0 +1,19 @@
+embedded-cluster/embedded-v3-migrate.mdx
+  s_dbf6bd28955483::t_83d6ff88c119e7 181-191
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "07dfba670a9e4f3f33ba7ae8725d10afdf762559",
+  "prompts": {},
+  "sessions": {
+    "s_dbf6bd28955483": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_dbf6bd28955483",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
