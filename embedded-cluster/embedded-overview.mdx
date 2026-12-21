@@ -18,11 +18,15 @@ This topic provides an introduction to Replicated Embedded Cluster.
 
 The built-in extensions installed by Embedded Cluster include:
 
-* **OpenEBS:** Embedded Cluster uses OpenEBS to provide local PersistentVolume (PV) storage. For more information, see the [OpenEBS](https://openebs.io/docs/) documentation.
+* **OpenEBS:** Embedded Cluster uses OpenEBS to provide local PersistentVolume (PV) storage. Each volume is stored on the disk of one node and isn't replicated to other nodes. For more information, see the [OpenEBS](https://openebs.io/docs/) documentation.
 
 * **Image registry:** Embedded Cluster installs an image registry where it pushes the images required to install and run the application.
 
+* **SeaweedFS:** In air gap installations with high availability that use the built-in image registry, Embedded Cluster installs SeaweedFS to store the registry's data across nodes. SeaweedFS is for Embedded Cluster's internal use only. Your application can't use it, and other installations don't include it.
+
 Embedded Cluster installs each built-in extension in its own namespace.
+
+Embedded Cluster doesn't provide object storage or shared (ReadWriteMany) volumes for your application. If your application needs either, package it in your release.
 
 ## About installing with Embedded Cluster
 
