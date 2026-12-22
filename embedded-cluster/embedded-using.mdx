@@ -186,7 +186,16 @@ If the chart's `values.yaml` has `gpu.enabled: false` and the customer has not o
 
 ### Run connectivity checks inside the cluster {#in-cluster-collectors}
 
-The `http`, `postgres`, `mysql`, `mssql`, `redis`, and `clickhouse` collectors run wherever the preflight process runs. In Embedded Cluster v3, that is the host, not inside the cluster. As a result, a check such as "is the application's database reachable" tests connectivity from the host rather than from within the cluster, which can produce misleading results.
+Embedded Cluster X.Y.Z and later run application preflight checks in a temporary Pod in the application namespace. You can use the `http`, `postgres`, `mysql`, `mssql`, `redis`, and `clickhouse` collectors directly to check connectivity from inside the cluster. Host preflight checks still run on the host.
+
+For example, suppose a Service named `my-service` listens on port 3000. If it exists in the application namespace, an `http` collector can use `http://my-service:3000`. If it exists in another namespace, such as `my-namespace`, use `http://my-service.my-namespace:3000`. Application preflights run before Embedded Cluster installs the application charts, so a new installation cannot check a Service that those charts will create.
+
+If a check needs a credential from a Kubernetes Secret, you can still use `runPod` with `env.valueFrom.secretKeyRef`. For more information, see [Use a credential in a preflight check](/vendor/preflight-defining#credentials) in _Define preflight checks_.
+
+<details>
+<summary>Run connectivity checks in a Pod in Embedded Cluster v3 versions earlier than X.Y.Z</summary>
+
+In these versions, application preflight checks run on the host. A database might be reachable from the host even when Pods cannot reach it, and the host might not resolve Kubernetes Service names.
 
 To run one of these checks from inside the cluster, wrap it in a [`runPod`](https://troubleshoot.sh/docs/collect/run-pod) collector that uses the Troubleshoot image and the matching `collect` subcommand. The Pod runs the collector from within the cluster and prints its result, which you evaluate with a [`textAnalyze`](https://troubleshoot.sh/docs/analyze/regex) analyzer. The following example checks that a PostgreSQL database is reachable from inside the cluster:
 
@@ -231,11 +240,13 @@ Kubernetes replaces `$(DB_PASSWORD)` with the value from the Secret when the Pod
 
 Each collector documents its `collect` subcommand and flags on its own page in the Troubleshoot documentation: [http](https://troubleshoot.sh/docs/collect/http), [postgres](https://troubleshoot.sh/docs/collect/postgresql), [mysql](https://troubleshoot.sh/docs/collect/mysql), [mssql](https://troubleshoot.sh/docs/collect/mssql), [redis](https://troubleshoot.sh/docs/collect/redis), and [clickhouse](https://troubleshoot.sh/docs/collect/clickhouse).
 
+</details>
+
 ### Include preflight images in air gap bundles {#preflight-air-gap-images}
 
-In air gap installations, images referenced by a v1beta3 preflight spec are **not** automatically included in the air gap bundle. This includes the Troubleshoot image used to run checks inside the cluster (see [Run connectivity checks inside the cluster](#in-cluster-collectors)) and any other images your collectors reference, such as a `runPod` container image. Unlike application workload images, which are detected from your Helm charts, preflight images must be declared explicitly.
+Embedded Cluster includes its preflight runner image in the air gap bundle. The air gap builder does not automatically detect images referenced only in a v1beta3 preflight spec. These include container images that you specify in a `runPod` collector.
 
-Add each image to the `additionalImages` field of the [Application custom resource](/reference/custom-resource-application) so that it is included in the air gap bundle:
+If your Helm charts do not already include those images, add them to the `additionalImages` field of the [Application custom resource](/reference/custom-resource-application). For example, if your `runPod` collector uses `postgres:16-alpine`, add the following:
 
 ```yaml
 apiVersion: kots.io/v1beta1
@@ -244,7 +255,7 @@ metadata:
   name: my-app
 spec:
   additionalImages:
-    - proxy.replicated.com/library/troubleshoot:0.134.4
+    - postgres:16-alpine
 ```
 
 For more information, see [Define Additional Images](/vendor/operator-defining-additional-images).
