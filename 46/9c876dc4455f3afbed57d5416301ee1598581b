@@ -1,0 +1,19 @@
+embedded-cluster/embedded-overview.mdx
+  s_e204ecf56ce19e::t_8dcf807ddeba80 21,25-26,29-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "469c876dc4455f3afbed57d5416301ee1598581b",
+  "prompts": {},
+  "sessions": {
+    "s_e204ecf56ce19e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_e204ecf56ce19e",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

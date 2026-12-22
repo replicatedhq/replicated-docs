@@ -1,0 +1,21 @@
+embedded-cluster/embedded-config.mdx
+  s_020318333b42c1::t_4b08babe6748f5 216-217
+embedded-cluster/embedded-v3-migrate.mdx
+  s_020318333b42c1::t_9d8a98a5bec1fa 92-98,149-164,249-250
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "69b51fee1238d9be60e6d705f825feae43606f54",
+  "prompts": {},
+  "sessions": {
+    "s_020318333b42c1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_020318333b42c1",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
