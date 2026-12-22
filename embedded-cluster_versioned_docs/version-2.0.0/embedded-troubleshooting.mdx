@@ -328,7 +328,7 @@ After a PersistentVolumeClaim (PVC) that uses the `openebs-hostpath` storage cla
 To confirm, list the `Released` volumes for the storage class:
 
 ```bash
-kubectl get pv | grep openebs-hostpath | grep Released
+kubectl get pv -o custom-columns=NAME:.metadata.name,SC:.spec.storageClassName,POLICY:.spec.persistentVolumeReclaimPolicy,STATUS:.status.phase | grep openebs-hostpath | grep Delete | grep Released
 ```
 
 Then check for failed deletes:
@@ -353,9 +353,9 @@ If a node is running out of disk space before you can upgrade, you can delete th
 Deleting a volume's folder removes its data permanently. Before you continue, confirm with the customer that no one needs the data in the volumes.
 :::
 
-For each `openebs-hostpath` PV in the `Released` state:
+For each `openebs-hostpath` PV in the `Released` state with a reclaim policy of `Delete`:
 
-1. Access the cluster. See [Access the cluster](#access-the-cluster).
+1. Access the cluster. For more information about accessing the cluster, see [Access the cluster](#access-the-cluster) in this document.
 
 1. Print the volume's folder and the hostname of the node that holds it:
 
@@ -365,7 +365,7 @@ For each `openebs-hostpath` PV in the `Released` state:
 
     Where `PV_NAME` is the name of the PV.
 
-    The folder has the same name as the PV and is in the `openebs-local` directory in the Embedded Cluster data directory. If the command doesn't print a folder, or the folder isn't in `openebs-local`, stop. These steps don't apply to that PV.
+    The folder has the same name as the PV. It's in the `openebs-local` directory in the Embedded Cluster data directory or, for installations first created with Embedded Cluster earlier than 1.15, in `/var/openebs`. If the command doesn't print a folder, or the folder isn't in one of these locations, stop. These steps don't apply to that PV.
 
 1. Set the PV's reclaim policy to `Retain` so that the provisioner stops trying to delete it:
 
@@ -376,7 +376,7 @@ For each `openebs-hostpath` PV in the `Released` state:
 1. SSH into the node from step 2, and remove the folder:
 
     ```bash
-    sudo rm -rf PATH
+    sudo test -d PATH && sudo rm -r PATH
     ```
 
     Where `PATH` is the folder from step 2.
