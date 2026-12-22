@@ -65,7 +65,7 @@ spec:
       - myapp/loki-export/*.log
 ```
 
-In v0.135.2 and later, `kubectl support-bundle --load-cluster-specs` applies exclusions from Redactors in labeled Secrets and ConfigMaps. If you [package the Redactor in your Helm chart](#include), customers don't need to pass it again with `--redactors`.
+In v0.135.2 and later, `kubectl support-bundle --load-cluster-specs` applies exclusions from Redactors in labeled Secrets and ConfigMaps. Customers don't need to pass a discovered Redactor again with `--redactors`. For more information about packaging the Redactor in your Helm chart, see [Where to include the Redactor resource](#include) in this document.
 
 In v0.135.0 and v0.135.1, the plugin ignores exclusions in discovered Redactors. To apply exclusions with these versions, save the Redactor as `redactor.yaml` and pass it explicitly with `--redactors ./redactor.yaml`.
 
