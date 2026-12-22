@@ -9,6 +9,12 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.22-11<span data-release-version="v2026.12.22-11" />
+
+Released on December 22, 2026
+
+### New Features {#new-features-v2026-12-22-11}
+* Vendors can delete individual air gap bundles or delete them in bulk from channel release history and the Vendor API. The API also supports dry runs and selection by promotion date or channel sequence. Required releases, customer-pinned versions, and the latest downloadable bundle on each channel are protected.
 ## v2026.12.22-7<span data-release-version="v2026.12.22-7" />
 
 Released on December 22, 2026
