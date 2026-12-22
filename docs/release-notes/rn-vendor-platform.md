@@ -9,6 +9,13 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.22-1<span data-release-version="v2026.12.22-1" />
+
+Released on December 22, 2026
+
+### Bug Fixes {#bug-fixes-v2026-12-22-1}
+* Expired Enterprise Portal sign-in links now show an expired-link notice.
+* Enterprise Portal invite and home pages now follow the portal's light or dark theme.
 ## v2026.12.21-3<span data-release-version="v2026.12.21-3" />
 
 Released on December 21, 2026
