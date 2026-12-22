@@ -1,0 +1,18 @@
+docs/partials/embedded-cluster/v3/_requirements.mdx
+  h_6bd1a2fe251981 17
+embedded-cluster/embedded-config.mdx
+  h_6bd1a2fe251981 314-316,320,329-331,341-342
+embedded-cluster/embedded-v3-migrate.mdx
+  h_6bd1a2fe251981 309-310,317-327,344-354
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "525345588817efa3c7b9023ccad7cd44959de3f8",
+  "prompts": {},
+  "humans": {
+    "h_6bd1a2fe251981": {
+      "author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}
