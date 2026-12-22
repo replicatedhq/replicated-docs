@@ -9,6 +9,12 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.22-5<span data-release-version="v2026.12.22-5" />
+
+Released on December 22, 2026
+
+### Improvements {#improvements-v2026-12-22-5}
+* The Vendor Portal now shows the current air gap build phase and the builder's last check-in in the promotion dialog and channel release history. Failed builds provide retry and Support guidance.
 ## v2026.12.22-1<span data-release-version="v2026.12.22-1" />
 
 Released on December 22, 2026
