@@ -32,6 +32,8 @@ The following KOTS template functions are supported only in Embedded Cluster 3.1
 | `KurlInt` | Returns `0`. |
 | `NodeCount` | Returns the live cluster node count, or `0` when unavailable. |
 
+`IsKurl` returns `false` in all Embedded Cluster v3 versions because Embedded Cluster does not use kURL. To detect an Embedded Cluster installation, use [`Distribution`](/reference/template-functions-static-context#distribution), which returns `embedded-cluster`.
+
 For more information about template syntax, parameters, and function contexts, see [About Replicated template functions](/reference/template-functions-about).
 
 ## Proxy settings

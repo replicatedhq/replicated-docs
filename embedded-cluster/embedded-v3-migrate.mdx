@@ -89,7 +89,13 @@ Because Embedded Cluster v3 removes KOTS, you must include the [Replicated SDK](
 
 Continue to configure status informers in the Replicated Application custom resource. Embedded Cluster v3 passes them to the SDK. For more information, see [Enable and understand application status](/vendor/insights-app-status).
 
-Uploading a support bundle to the Vendor Portal from the [admin console](/embedded-cluster/v3/embedded-persistent-console) also requires the SDK. Without it, customers can still generate a bundle and download it, but the upload fails.
+Uploading a support bundle to the Vendor Portal from the [admin console](/embedded-cluster/v3/embedded-persistent-console) also requires the SDK, version 1.17.0 or later. Without it, the admin console doesn't offer the upload, and customers download the bundle to share it instead. For the other requirements, see [Upload to the vendor portal](/embedded-cluster/v3/embedded-persistent-console#upload-to-the-vendor-portal-beta) in _Admin console_.
+
+### Velero must be packaged in your release {#velero}
+
+Embedded Cluster v2 installs Velero as a built-in add-on. Embedded Cluster v3 doesn't. To offer backup and restore on v3, package a Velero Helm chart in your release, either as an application `HelmChart` or as an Embedded Cluster Helm chart extension. If the release doesn't include Velero, the admin console doesn't offer disaster recovery. See [Package recovery infrastructure](embedded-disaster-recovery-v3#package-recovery-infrastructure) in _Back up and restore Embedded Cluster v3_.
+
+If your v2 Embedded Cluster Config sets `extensions.velero.plugins`, remove it and configure the plugin in the Velero chart that you package. The Vendor Portal rejects a v3 release that still sets it.
 
 ### Application preflight specs must use v1beta3 {#preflight-specs-must-use-v1beta3}
 
@@ -140,11 +146,40 @@ Embedded Cluster v3 does not pull extension charts at install time from any sour
 
 As a result, upgrading a repo-sourced or OCI-sourced v2 extension is not only a change to the Config YAML shape. You must also package the chart as a `.tgz` archive and include it in the release. For the steps, see [Update your release to Embedded Cluster v3](#update-your-release-to-embedded-cluster-v3) below.
 
+Several v2 extension fields are renamed or replaced in v3. The Vendor Portal rejects a v3 release at promotion if its Embedded Cluster Config still uses a v2 field.
+
+| Embedded Cluster v2 | Embedded Cluster v3 |
+|---|---|
+| `extensions.helm.repositories` | Not supported. Bundle the chart archive in the release. |
+| `extensions.helm.charts` | `extensions.helmCharts` |
+| `name` | `releaseName` |
+| `chartname` | `chart.name`, with the chart archive bundled in the release |
+| `version` | `chart.chartVersion` |
+| `order` | `weight`. Lower weights install first. |
+| `timeout` | A `--timeout` flag in `helmUpgradeFlags` |
+| `forceUpgrade` | No equivalent field. Review whether the chart needs a flag in `helmUpgradeFlags`. |
+| `extensions.velero.plugins` | Not supported. See [Velero must be packaged in your release](#velero). |
+
+KOTS doesn't read the Embedded Cluster Config, so these changes don't affect installations in existing clusters that use the same release.
+
+For all v3 fields, see [`extensions`](embedded-config#extensions) in _Embedded Cluster Config_.
+
 ### Automatic authentication to the Replicated proxy registry
 
 If your application uses the Replicated proxy registry, Embedded Cluster v3 configures the cluster to automatically authenticate to the proxy registry for all pods. This means that it's no longer necessary to manually inject a Replicated pull secret using the ImagePullSecretName template function.
 
 Releases that still use ImagePullSecretName continue to work. Embedded Cluster v3 supports the function and creates the pull secret it names in your application's namespaces. If the same release also installs with Embedded Cluster v2 or KOTS, keep it.
+
+### Image references in containers are rewritten automatically {#image-references}
+
+In Embedded Cluster 3.24.0 and later, when Embedded Cluster installs a chart, it rewrites the `image` fields in the chart's `containers`, `initContainers`, and `ephemeralContainers`, so hard-coded image references still resolve:
+
+- In air gap installations, images point to the local registry.
+- In online installations, images that the Replicated proxy registry can serve, such as images from registries linked to your team, point to the proxy registry. Other images are left unchanged.
+
+If the same release also installs with KOTS, keep templating image references in your HelmChart `values`. KOTS doesn't rewrite images in charts deployed with HelmChart v2.
+
+Embedded Cluster doesn't rewrite image references anywhere else, such as in environment variables, ConfigMaps, or custom resource fields that an operator uses to create pods. Template those references with ReplicatedImageName or ReplicatedImageRegistry. See [Image rewriting](template-functions#image-rewriting) in _Template Functions for Embedded Cluster_.
 
 ### Templates read only the config items in the current release
 
@@ -155,6 +190,17 @@ In Embedded Cluster v2, the value saved for a config item stayed on the installa
 If your release still references config items that you removed, those templates render differently after the upgrade to v3. A reference to an item that the Config custom resource does not define resolves to an empty string, and ConfigOptionEquals evaluates to false. In the `statusInformers` field of the Application custom resource, the install or upgrade still succeeds, but the informer is dropped and the Replicated SDK does not report status for that resource. If every informer is dropped, the application status at the end of the install wizard and in the [admin console](embedded-persistent-console) reports that the application did not provide resources to verify.
 
 Before you upgrade, remove or update any template references to config items that your Config custom resource no longer defines.
+
+### Some template functions return different values {#template-function-changes}
+
+Because Embedded Cluster v3 doesn't install KOTS or use kURL, some template functions return different values than they did in kURL or Embedded Cluster v2 installations. Review any template that branches on these values:
+
+- `IsKurl` returns `false`, and the other kURL functions return empty values. If your release uses `IsKurl` to detect an embedded installation, for example to choose a storage class, an ingress controller, or object storage, Embedded Cluster v3 takes the branch you wrote for existing clusters instead. Replace those checks with `Distribution`, which returns `embedded-cluster` on Embedded Cluster v2 and v3. In existing cluster installations, `IsKurl` already returns `false`, so the same check works for releases that also install in existing clusters. See [Distribution](/reference/template-functions-static-context#distribution).
+- `KotsVersion` returns an empty string. Logic that compares KOTS versions no longer matches.
+- The `IdentityService` functions return empty values.
+- `Namespace` returns the application namespace, which differs between fresh installs and installs upgraded from v2. See [Default application namespace](#app-namespace).
+
+For the full list, see [Template Functions for Embedded Cluster](template-functions).
 
 ### Repeatable config items aren't supported {#repeatable-items}
 
@@ -223,6 +269,8 @@ To update a release from Embedded Cluster v2 to v3:
     If your application uses multiple charts, declare the SDK as a dependency of the chart that customers install first. Do not declare the SDK in more than one chart.
 
     <DependencyYaml/>
+
+1. If you offer backup and restore, package a Velero Helm chart in your release. See [Velero must be packaged in your release](#velero).
 
 1. (Optional) If you use the Replicated proxy registry and the release installs only with Embedded Cluster v3, you can remove the ImagePullSecretName template function from your HelmChart `values` key. Embedded Cluster v3 configures the cluster to automatically authenticate to the proxy registry for all pods, so you don't need to manually inject a pull secret. Releases that keep the function continue to work. See the _Embedded Cluster v3_ steps in [Configure your application to use the proxy registry](/vendor/private-images-kots#configure-v3).
 
