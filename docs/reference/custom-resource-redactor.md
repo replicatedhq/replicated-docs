@@ -69,7 +69,7 @@ In v0.135.2 and later, `kubectl support-bundle --load-cluster-specs` applies exc
 
 In v0.135.0 and v0.135.1, the plugin ignores exclusions in discovered Redactors. To apply exclusions with these versions, save the Redactor as `redactor.yaml` and pass it explicitly with `--redactors ./redactor.yaml`.
 
-Exclusions apply to matching files across the entire bundle. In v0.135.2 and later, a warning identifies each discovered Redactor that sets exclusions and the Secret or ConfigMap that contains it. Inspect the bundle before sharing it.
+Exclusions apply to matching files across the entire bundle, including files that other specs collect. In v0.135.2 and later, a warning identifies each discovered Redactor that sets exclusions and the Secret or ConfigMap that contains it. Use `--namespace` or `--selector` to limit which specs the plugin discovers. Inspect the bundle before sharing it.
 
 ## Objects and Fields
 
