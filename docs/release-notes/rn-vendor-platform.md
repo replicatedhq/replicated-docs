@@ -14,7 +14,7 @@ This topic contains release notes for the Replicated Vendor Platform, which incl
 Released on December 22, 2026
 
 ### Improvements {#improvements-v2026-12-22-7}
-* We removed uptime graphs from instance lists and detail pages in the Vendor Portal. Uptime percentages remain visible. You can fetch instance events through the Vendor API and use the reported status changes to reconstruct an instance’s uptime history.
+* Removes the uptime graphs from the instance list and instance details pages in the Vendor Portal. Uptime percentages still display. To build an instance's uptime history, export its application status events with the Vendor API v3 `/app/{app_id}/events` endpoint. See [Bulk export instance event timeseries data](/vendor/instance-data-export#bulk-export-instance-event-timeseries-data).
 ## v2026.12.22-5<span data-release-version="v2026.12.22-5" />
 
 Released on December 22, 2026
