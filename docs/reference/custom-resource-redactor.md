@@ -55,12 +55,21 @@ With `kubectl support-bundle` v0.135.0 or later, you can skip built-in redactors
 Add `builtinRedactors` to the `spec` of your Redactor. Use paths relative to the bundle root. This example skips built-in redactors for `.log` files in `myapp/loki-export/` and keeps them enabled in subdirectories.
 
 ```yaml
-builtinRedactors:
-  excludeFiles:
-    - myapp/loki-export/*.log
+apiVersion: troubleshoot.sh/v1beta2
+kind: Redactor
+metadata:
+  name: reviewed-exports
+spec:
+  builtinRedactors:
+    excludeFiles:
+      - myapp/loki-export/*.log
 ```
 
-Save the Redactor as `redactor.yaml` and pass it explicitly with `--redactors ./redactor.yaml`. The plugin ignores `spec.builtinRedactors.excludeFiles` in specs it discovers with `--load-cluster-specs`. Inspect the bundle before sharing it.
+In v0.135.2 and later, `kubectl support-bundle --load-cluster-specs` applies exclusions from Redactors in labeled Secrets and ConfigMaps. If you [package the Redactor in your Helm chart](#include), customers don't need to pass it again with `--redactors`.
+
+In v0.135.0 and v0.135.1, the plugin ignores exclusions in discovered Redactors. To apply exclusions with these versions, save the Redactor as `redactor.yaml` and pass it explicitly with `--redactors ./redactor.yaml`.
+
+Exclusions apply to matching files across the entire bundle. In v0.135.2 and later, a warning identifies each discovered Redactor that sets exclusions and the Secret or ConfigMap that contains it. Inspect the bundle before sharing it.
 
 ## Objects and Fields
 
