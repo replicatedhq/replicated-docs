@@ -9,6 +9,12 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.22-7<span data-release-version="v2026.12.22-7" />
+
+Released on December 22, 2026
+
+### Improvements {#improvements-v2026-12-22-7}
+* We removed uptime graphs from instance lists and detail pages in the Vendor Portal. Uptime percentages remain visible. You can fetch instance events through the Vendor API and use the reported status changes to reconstruct an instance’s uptime history.
 ## v2026.12.22-5<span data-release-version="v2026.12.22-5" />
 
 Released on December 22, 2026
