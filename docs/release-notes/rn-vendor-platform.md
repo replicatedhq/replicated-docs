@@ -9,6 +9,12 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.22-10<span data-release-version="v2026.12.22-10" />
+
+Released on December 22, 2026
+
+### New Features {#new-features-v2026-12-22-10}
+* For teams with billing enabled, the Customers tab now shows an app-wide billing summary. Click a count or use the Billing filter to find licenses by billing status or tier.
 ## v2026.12.22-7<span data-release-version="v2026.12.22-7" />
 
 Released on December 22, 2026
