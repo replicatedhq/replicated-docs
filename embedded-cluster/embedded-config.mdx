@@ -311,11 +311,13 @@ spec:
 
 You can configure the Kubelet to customize worker nodes with Embedded Cluster. One common use case is raising the per-node pod limit (`maxPods`). Another is tuning parallel image pulls (`maxParallelImagePulls`).
 
-Add a _worker profile_ in `unsupportedOverrides.k0s` at `config.spec.workerProfiles[]`. When you define a worker profile, Embedded Cluster uses it for every node during initial installation and when joining nodes.
+Add a _worker profile_ in `unsupportedOverrides.k0s` at `config.spec.workerProfiles[]`. When you define a worker profile, Embedded Cluster uses it for every node during initial installation, when joining nodes, and on upgrade.
+
+When an installation upgrades from Embedded Cluster v2, Embedded Cluster builds the node configuration from your v3 release, not from the v2 installation. If your v2 release defines a worker profile, include it in your v3 release. Kubelet settings that your v3 release doesn't set return to their Kubernetes defaults.
 
 Each profile requires:
 
-* `name`: Profile name. Do not use `default` because k0s reserves that name.
+* `name`: Profile name.
 * `values`: Kubelet settings. See [KubeletConfiguration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/#kubelet-config-k8s-io-v1beta1-KubeletConfiguration) in the Kubernetes documentation.
 
 For more information, see [spec.workerProfiles](https://docs.k0sproject.io/stable/configuration/#specworkerprofiles) in the k0s documentation.
@@ -324,7 +326,9 @@ You can combine worker profiles with other k0s settings in the same `k0s` string
 
 For installations created with Embedded Cluster 3.17.0-beta.1 and later, `podLogsDir` defaults to `<data-dir>/k0s/pod-logs`. To use a different pod log directory, set `podLogsDir` in your worker profile. The setting applies to all nodes. An explicit `podLogsDir: ""` uses the Kubernetes default, `/var/log/pods`.
 
-Installations created with earlier versions or upgraded from Embedded Cluster v2 retain their existing pod log directory, which defaults to `/var/log/pods`.
+Installations created with earlier versions retain their existing pod log directory, which defaults to `/var/log/pods`.
+
+Installations upgraded from Embedded Cluster v2 use `/var/log/pods` unless your v3 worker profile sets `podLogsDir`. This includes installations that Embedded Cluster v2 2.19.8 and later created with pod logs in `<data-dir>/k0s/pod-logs`.
 
 Clusters restored using Embedded Cluster 3.17.0-beta.1 or later default to `<data-dir>/k0s/pod-logs`, even if the cluster was originally installed with an earlier version. An explicit `podLogsDir` setting in the worker profile is preserved during restore.
 
@@ -334,7 +338,8 @@ For existing installations using `/var/log/pods`, this warning is expected durin
 
 #### Limitations
 
-* Embedded Cluster sets the worker profile during initial installation. You cannot change or add worker profiles on upgrade.
+* When an upgrade changes the values in the worker profile, each node uses the new values after its next k0s restart, such as a reboot.
+* In Embedded Cluster versions earlier than 3.20.0, renaming or removing the worker profile on upgrade stops the kubelet from starting the next time a node restarts.
 * Embedded Cluster supports only one worker profile and applies it to all nodes. If you add more than one profile in `workerProfiles[]`, Embedded Cluster applies only the first profile.
 
 #### Example

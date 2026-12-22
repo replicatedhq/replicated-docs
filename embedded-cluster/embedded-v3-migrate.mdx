@@ -306,11 +306,24 @@ To update a release from Embedded Cluster v2 to v3:
                  nodePort: 443
    ```
 
+1. If your v2 Embedded Cluster Config sets `unsupportedOverrides.k0s`, such as a worker profile that configures the Kubelet, copy those settings into your v3 Config. The upgrade builds each node's configuration from your v3 release, so any setting that your v3 release leaves out returns to its default. See [Configure the Kubelet](embedded-config#configure-the-kubelet).
+
 1. Promote the release to a development channel that you use for testing.
 
 1. In the VM where you plan to test the installation, create a firewall opening for port 30000/TCP. Embedded Cluster v3 serves the installer UI and admin console on port 30000 by default.
 
 1. Test the installation using a development customer.
+
+## Promote v2 releases after a v3 release
+
+After you promote a v3 release, you can continue to promote Embedded Cluster v2 releases to the same channel, such as patches for customers who haven't upgraded yet. The v2 Admin Console offers these releases online and accepts them as air gap updates, and it continues to hide v3 releases.
+
+On a channel that has both v2 and v3 releases:
+
+* Use a channel that requires semantic versioning, and give each v3 release a higher version than the v2 releases you promote alongside it. The upgrade from v2 treats a v3 release with a lower version as a downgrade and stops. On a channel that doesn't require semantic versioning, the upgrade compares the order of promotion instead, so a customer on a v2 release that you promoted after your v3 release can't upgrade to that v3 release.
+* Don't mark releases as required. A required v3 release blocks air gap updates for customers on v2, and a required v2 release can block upgrades for customers already on v3.
+* Tell customers already on v3 to choose only v3 releases. The Embedded Cluster v3 admin console can list v2 releases as available updates.
+* Tell new customers which release to install. In the Enterprise Portal, the install wizard selects the most recently promoted release by default.
 
 ## Upgrade an installation from Embedded Cluster v2 to Embedded Cluster v3
 
@@ -326,6 +339,17 @@ To find out which of your customers are affected, check the Kubernetes version r
 
 :::note
 Releases that use Embedded Cluster v3 will not appear as available updates in the Embedded Cluster v2 KOTS Admin Console. This is by design. The upgrade runs from the v3 binary on the host, because the v2 Admin Console can't render v3 releases or make the host-level changes that the upgrade requires. Your customers will need to get the v3 release from the [Enterprise Portal](/vendor/enterprise-portal-about) or by downloading the binary directly. Plan to communicate this to your customer base when you promote a v3-enabled release.
+:::
+
+:::note
+In Embedded Cluster 3.22.0 and later, if your application includes the Replicated SDK, the upgrade from v2 can stop at the application step with an error that the `RELEASE_NAME-sdk-rolebinding` ClusterRoleBinding cannot change `roleRef`. At that point, the installation is already on v3. To finish the upgrade, delete the binding and run the upgrade again with `--force`:
+
+```bash
+sudo ./APP_SLUG shell -c "kubectl delete clusterrolebinding RELEASE_NAME-sdk-rolebinding"
+sudo ./APP_SLUG upgrade --license license.yaml --force
+```
+
+Where `RELEASE_NAME` is the Helm release name of the chart that includes the SDK.
 :::
 
 To upgrade an existing installation to Embedded Cluster v3:
