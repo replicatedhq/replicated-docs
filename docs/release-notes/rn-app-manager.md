@@ -24,6 +24,14 @@ Velero is used to provide backup and restore functionality for the Replicated sn
 <VeleroCompatibility/>
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## 1.134.9<span data-release-version="v1.134.9" />
+
+Released on December 23, 2026
+
+Support for Kubernetes: 1.35, 1.36, and 1.37
+
+### Bug Fixes {#bug-fixes-1-134-9}
+* Fixed an issue that re-enabled upload checksums when you saved Other S3 snapshot settings. To disable checksums, run `kubectl kots velero configure-other-s3` with `--disable-checksums`.
 ## 1.134.7<span data-release-version="v1.134.7" />
 
 Released on December 17, 2026
