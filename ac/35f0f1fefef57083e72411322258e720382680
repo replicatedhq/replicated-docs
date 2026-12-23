@@ -1,0 +1,26 @@
+embedded-cluster/embedded-using.mdx
+  s_68e017a57386b1::t_622809b011a643 247
+  s_68e017a57386b1::t_b355556eb70fb6 191-198,243,249,258
+  s_68e017a57386b1::t_31bccacf47e985 189
+  s_68e017a57386b1::t_d333ca201b97c3 190,244
+embedded-cluster/embedded-v3-migrate.mdx
+  s_68e017a57386b1::t_b355556eb70fb6 118-119
+docs/vendor/preflight-defining.mdx
+  s_68e017a57386b1::t_a9d00af65c6a74 114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ac35f0f1fefef57083e72411322258e720382680",
+  "prompts": {},
+  "sessions": {
+    "s_68e017a57386b1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29964-fe42-7ff2-9c44-3f415d5de90d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Noah Campbell <noah.edward.campbell@gmail.com>"
+    }
+  }
+}
