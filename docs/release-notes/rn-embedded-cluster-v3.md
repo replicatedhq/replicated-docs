@@ -12,6 +12,27 @@ Additionally, these release notes list the versions of Kubernetes that are avail
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
 
+## 3.25.3<span data-release-version="3.25.3" />
+
+Released on December 23, 2026
+
+<table>
+  <tr>
+    <th>Version</th>
+    <td id="center">3.25.3+k8s-1.37</td>
+    <td id="center">3.25.3+k8s-1.36</td>
+    <td id="center">3.25.3+k8s-1.35</td>
+  </tr>
+  <tr>
+    <th>Kubernetes Version</th>
+    <td id="center">1.37.1</td>
+    <td id="center">1.36.5</td>
+    <td id="center">1.35.8</td>
+  </tr>
+</table>
+### Bug Fixes {#bug-fixes-3-25-3}
+* Upgrades from Embedded Cluster v2 to v3 check every controller and worker for cgroup v2 before conversion. If any node uses cgroup v1 or cannot be verified, the upgrade stops and identifies the affected node.
+
 ## 3.25.2<span data-release-version="3.25.2" />
 
 Released on December 21, 2026
