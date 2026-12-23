@@ -48,6 +48,31 @@ How you deliver the Redactor resource depends on how customers install your appl
   </tr>
 </table>
 
+### Skip built-in redactors for selected files {#exclude-files}
+
+With `kubectl support-bundle` v0.135.0 or later, you can skip built-in redactors for files you have reviewed for sensitive data. The files stay in the bundle, and matching custom redactors still run. If no custom rule matches, the file contents remain unchanged.
+
+Embedded Cluster supports `excludeFiles` starting in versions 2.20.5 (v2) and 3.25.3 (v3). To apply exclusions in the KOTS Admin Console, use KOTS v1.134.8 or later. This requirement also applies to the KOTS add-on for kURL. The KOTS v1.134.8 add-on requires kURL v2026.12.21-0 or later.
+
+Add `builtinRedactors` to the `spec` of your Redactor. Use paths relative to the bundle root. This example skips built-in redactors for `.log` files in `myapp/loki-export/` and keeps them enabled in subdirectories.
+
+```yaml
+apiVersion: troubleshoot.sh/v1beta2
+kind: Redactor
+metadata:
+  name: reviewed-exports
+spec:
+  builtinRedactors:
+    excludeFiles:
+      - myapp/loki-export/*.log
+```
+
+In v0.135.2 and later, `kubectl support-bundle --load-cluster-specs` applies exclusions from Redactors in labeled Secrets and ConfigMaps. Customers don't need to pass a discovered Redactor again with `--redactors`. For more information about packaging the Redactor in your Helm chart, see [Where to include the Redactor resource](#include) in this document.
+
+In v0.135.0 and v0.135.1, the plugin ignores exclusions in discovered Redactors. To apply exclusions with these versions, save the Redactor as `redactor.yaml` and pass it explicitly with `--redactors ./redactor.yaml`.
+
+Exclusions apply to matching files across the entire bundle, including files that other specs collect. In v0.135.2 and later, a warning identifies each discovered Redactor that sets exclusions and the Secret or ConfigMap that contains it. Use `--namespace` or `--selector` to limit which specs the plugin discovers. Inspect the bundle before sharing it.
+
 ## Objects and Fields
 
 A redactor supports two objects: `fileSelector` and `removals`. These objects specify the files the redactor applies to and how the redactions occur. For more information and examples of these fields, see [Redactor Example](#example) on this page and [Redactors](https://troubleshoot.sh/docs/redact/redactors/) in the Troubleshoot documentation.
@@ -72,6 +97,8 @@ The `fileSelector` object determines which files the redactor is applied to. If 
 </table>
 
 Globbing is used to match files. For example, <code>/my/test/glob/*</code> matches <code>/my/test/glob/file</code>, but does not match <code>/my/test/glob/subdir/file</code>.
+
+In Troubleshoot v0.135.0 and later, custom file selectors cause redaction to fail if the bundle contains a symbolic link to a directory. Remove the directory link or use only redactors that apply to all files.
 
 ### removals
 

@@ -125,7 +125,9 @@ To move an existing release from a `v1beta2` to a `v1beta3` application prefligh
 
 ## Use a credential in a preflight check {#credentials}
 
-The `mysql`, `postgres`, `mssql`, and `redis` collectors accept credentials only as a literal string in the `uri` field. Helm template functions and KOTS config options do not protect the credential. These functions and config options resolve to the live credential when the spec is rendered and deployed to the cluster, where a support bundle can collect the credential in plain text. The built-in redactors do not reliably mask these values.
+The `mysql`, `mssql`, and `redis` collectors accept credentials only as a literal string in the `uri` field. The same limitation applies to `postgres` in `v1beta2` preflight specs. Helm template functions and KOTS config options do not protect the credential. These functions and config options resolve to the live credential when the spec is rendered and deployed to the cluster, where a support bundle can collect the credential in plain text. The built-in redactors do not reliably mask these values.
+
+With `kubectl preflight` v0.135.0 or later, the `v1beta3` PostgreSQL collector can read a complete connection URI from a Secret. For more information about configuring the collector, see [Read a PostgreSQL connection URI from a Secret](#postgres-uri) in this document.
 
 To check a credentialed resource without exposing the credential, use a `runPod` collector and pass the credential to the Pod with `env.valueFrom.secretKeyRef`. The kubelet resolves the credential when the Pod starts, so the credential never appears in the spec.
 
@@ -146,6 +148,25 @@ The `runPod` collector requires `pods/create` RBAC. The collector saves everythi
 :::
 
 <RunPodsCredentialsSecret/>
+
+### Read a PostgreSQL connection URI from a Secret {#postgres-uri}
+
+For Helm CLI installations, use `postgres.uri.valueFrom.secretKeyRef` with `kubectl preflight` v0.135.0 or later. Store the complete URI in one key in a Secret that exists before the check runs. If the Secret contains only a password, use a `runPod` collector. For more information about passing the password to the Pod, see [Use a credential in a preflight check](#credentials) in this document.
+
+Embedded Cluster supports PostgreSQL Secret references in application preflight checks starting in versions 2.20.5 (v2) and 3.25.3 (v3). For Embedded Cluster v3, the installer host must be able to reach the database. For KOTS installations, including the KOTS add-on for kURL, use KOTS v1.134.8 or later. The KOTS v1.134.8 add-on requires kURL v2026.12.21-0 or later.
+
+For example, add the following collector to `spec.collectors` in a `troubleshoot.sh/v1beta3` Preflight spec. The user running the check needs permission to `get` the `my-app-postgres` Secret in the `my-app-namespace` namespace. Run `kubectl preflight` from a machine that can reach the database.
+
+```yaml
+- postgres:
+    collectorName: postgres-connection
+    uri:
+      valueFrom:
+        secretKeyRef:
+          name: my-app-postgres
+          namespace: my-app-namespace
+          key: uri
+```
 
 ## (Optional) Block installation with required (strict) preflights {#strict}
 
