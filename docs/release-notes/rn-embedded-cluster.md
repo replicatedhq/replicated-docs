@@ -12,6 +12,32 @@ Additionally, these release notes list the versions of Kubernetes and Replicated
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
 
+## 2.20.5<span data-release-version="2.20.5" />
+
+Released on December 23, 2026
+
+<table>
+  <tr>
+    <th>Version</th>
+    <td id="center">2.20.5+k8s-1.37</td>
+    <td id="center">2.20.5+k8s-1.36</td>
+    <td id="center">2.20.5+k8s-1.35</td>
+  </tr>
+  <tr>
+    <th>Kubernetes Version</th>
+    <td id="center">1.37.4</td>
+    <td id="center">1.36.8</td>
+    <td id="center">1.35.12</td>
+  </tr>
+  <tr>
+    <th>KOTS Version</th>
+    <td id="center" colspan="3">1.134.8</td>
+  </tr>
+</table>
+### Bug Fixes {#bug-fixes-2-20-5}
+* Fixed an issue where support bundle collection ignored `builtinRedactors.excludeFiles` in Redactors discovered in labeled Secrets and ConfigMaps.
+* Embedded Cluster checks every node for cgroup v2 before upgrading to Kubernetes 1.35 or later. If a node uses cgroup v1 or cannot be verified, the upgrade stops and identifies the affected node.
+
 ## 2.20.4<span data-release-version="2.20.4" />
 
 Released on December 21, 2026
