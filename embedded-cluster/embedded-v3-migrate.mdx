@@ -390,14 +390,14 @@ Releases that use Embedded Cluster v3 will not appear as available updates in th
 :::
 
 :::note
-In Embedded Cluster 3.22.0 and later, if your application includes the Replicated SDK, the upgrade from v2 can stop at the application step with an error that the `RELEASE_NAME-sdk-rolebinding` ClusterRoleBinding cannot change `roleRef`. At that point, the installation is already on v3. To finish the upgrade, delete the binding and run the upgrade again with `--force`:
+In Embedded Cluster 3.22.0 and later, if your application includes the Replicated SDK, the upgrade from v2 can stop at the application step with an error that a ClusterRoleBinding cannot change `roleRef`. At that point, the installation is already on v3. To finish the upgrade, delete the ClusterRoleBinding named in the error and run the upgrade again with `--force`:
 
 ```bash
-sudo ./APP_SLUG shell -c "kubectl delete clusterrolebinding RELEASE_NAME-sdk-rolebinding"
+sudo ./APP_SLUG shell -c "kubectl delete clusterrolebinding BINDING_NAME"
 sudo ./APP_SLUG upgrade --license license.yaml --force
 ```
 
-Where `RELEASE_NAME` is the Helm release name of the chart that includes the SDK.
+Where `BINDING_NAME` is the ClusterRoleBinding named in the error. By default, the name is `replicated-rolebinding`. If you set `nameOverride` for the SDK subchart, the name is `NAME_OVERRIDE-rolebinding`.
 :::
 
 To upgrade an existing installation to Embedded Cluster v3:
