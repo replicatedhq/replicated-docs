@@ -111,7 +111,7 @@ To move an existing release from a `v1beta2` to a `v1beta3` application prefligh
 
 1. (Optional) Add a `docString` to each analyzer so that you can generate a requirements document from the spec. See [Document requirements with docString](#docstring).
 
-1. If your release supports Embedded Cluster v3 versions earlier than X.Y.Z, review any connectivity checks that need to run inside the cluster. Those versions run application preflights on the host. For more information, see [Run connectivity checks inside the cluster](/embedded-cluster/v3/embedded-using#in-cluster-collectors) in _Configure Embedded Cluster_.
+1. If your release uses an Embedded Cluster v3 version earlier than X.Y.Z, review any connectivity checks that need to run inside the cluster. Those versions run application preflights on the host. For more information, see [Run connectivity checks inside the cluster](/embedded-cluster/v3/embedded-using#in-cluster-collectors) and [Include preflight images in air gap bundles](/embedded-cluster/v3/embedded-using#preflight-air-gap-images) in _Configure Embedded Cluster_.
 
 1. Remove any `v1beta2` Preflight spec from the release, including any release-level spec. KOTS v1.129.4 and later and the Helm CLI run both specs, so checks appear twice.
 

@@ -186,9 +186,9 @@ If the chart's `values.yaml` has `gpu.enabled: false` and the customer has not o
 
 ### Run connectivity checks inside the cluster {#in-cluster-collectors}
 
-Embedded Cluster X.Y.Z and later run application preflight checks in a temporary Pod in the application namespace. You can use the `http`, `postgres`, `mysql`, `mssql`, `redis`, and `clickhouse` collectors directly to check connectivity from inside the cluster. Host preflight checks still run on the host.
+Embedded Cluster X.Y.Z and later run application preflight checks in a temporary Pod in the application namespace. You can use the `http`, `postgres`, `mysql`, `mssql`, `redis`, and `clickhouse` collectors directly to check connectivity from inside the cluster. Host preflight checks still run on the host. For Helm CLI installations, preflight checks run wherever the user runs the preflight plugin, so a check that uses a Kubernetes Service name can fail there.
 
-For example, suppose a Service named `my-service` listens on port 3000. If it exists in the application namespace, an `http` collector can use `http://my-service:3000`. If it exists in another namespace, such as `my-namespace`, use `http://my-service.my-namespace:3000`. Application preflights run before Embedded Cluster installs the application charts, so a new installation cannot check a Service that those charts will create.
+For example, suppose a Service named `my-service` in the `my-namespace` namespace listens on port 3000. An `http` collector can use `http://my-service.my-namespace.svc:3000`. Include `.svc` so that the request is not sent through an HTTP proxy in installations that use one. Application preflights run before Embedded Cluster installs the application charts, so a new installation cannot check a Service that those charts will create.
 
 If a check needs a credential from a Kubernetes Secret, you can still use `runPod` with `env.valueFrom.secretKeyRef`. For more information, see [Use a credential in a preflight check](/vendor/preflight-defining#credentials) in _Define preflight checks_.
 
@@ -246,16 +246,8 @@ Each collector documents its `collect` subcommand and flags on its own page in t
 
 Embedded Cluster includes its preflight runner image in the air gap bundle. The air gap builder does not automatically detect images referenced only in a v1beta3 preflight spec. These include container images that you specify in a `runPod` collector.
 
-If your Helm charts do not already include those images, add them to the `additionalImages` field of the [Application custom resource](/reference/custom-resource-application). For example, if your `runPod` collector uses `postgres:16-alpine`, add the following:
+If your Helm charts do not already include those images, add them to the `additionalImages` field of the [Application custom resource](/reference/custom-resource-application). For example, if your `runPod` collector uses the Troubleshoot image, add the following:
 
-```yaml
-apiVersion: kots.io/v1beta1
-kind: Application
-metadata:
-  name: my-app
-spec:
-  additionalImages:
-    - postgres:16-alpine
 ```
 
 For more information, see [Define Additional Images](/vendor/operator-defining-additional-images).
