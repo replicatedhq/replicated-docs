@@ -176,6 +176,60 @@ In the Vendor Portal, you build and download air gap bundles from the channel **
 
    Without `channelSequence`, the URL is for the channel's current release.
 
+## Delete air gap bundles {#delete-airgap}
+
+Air gap bundles for older releases add up over time, especially on channels that build a bundle for every promoted release. You can delete bundles you no longer need to reduce the storage they use. Deleting a bundle removes only the downloadable file. The release stays on the channel and remains available for online installations and updates.
+
+Customers can't download a deleted bundle. To make it available again, click **Rebuild** for the release on the channel's **Release History** page. Rebuilding requires the release's images to still be available in their registries.
+
+To protect customers who still depend on them, the following bundles can't be deleted:
+
+* The latest downloadable bundle on the channel
+* Bundles for required releases
+* Bundles for releases that a customer is pinned to
+
+Deleting bundles requires the [`kots/app/[:appid]/channel/[:channelid]/releases/airgap`](/vendor/team-management-rbac-resource-names#kotsappappidchannelchannelidreleasesairgap) permission, the same permission used to build them.
+
+### Delete bundles in the Vendor Portal
+
+1. In the Vendor Portal, go to **Channels** and open the **Release History** page for the channel.
+1. Do one of the following:
+   * To delete a single bundle, click **Delete bundle** for the release.
+   * To delete several bundles, click **Delete bundles**, select the releases, and then click **Delete selected**.
+
+   **Delete bundle** and the checkbox are unavailable for bundles that can't be deleted. Hover over them to see why.
+1. Confirm the deletion when prompted.
+
+If some of the selected bundles can't be deleted, the Vendor Portal deletes the others and lists the ones it skipped with the reason.
+
+### Delete bundles with the Vendor API
+
+Use the Vendor API to delete bundles in bulk, such as removing every bundle for releases promoted before a certain date. The API uses channel sequences, which are the release sequences shown on the channel's **Release History** page, not the release sequences on the **Releases** page.
+
+1. Preview the bundles that the request would delete by setting `dryRun` to `true`. Select bundles with exactly one of the following fields:
+
+   * `sequences`: A list of channel sequences, such as `[12, 13]`
+   * `releasedBefore`: An RFC 3339 timestamp. Selects bundles for releases promoted to the channel before this time.
+   * `throughSequence`: A channel sequence. Selects bundles for releases up to and including this channel sequence.
+
+   For example, to preview deleting bundles for releases promoted before 2026:
+
+   ```bash
+   replicated api post /v3/app/APP_ID/channel/CHANNEL_ID/releases/airgap/delete \
+     --body '{"releasedBefore": "2026-01-01T00:00:00Z", "dryRun": true}'
+   ```
+
+   The response lists the bundles that would be deleted in `wouldDelete`, and the protected bundles in `skipped` with a `reason`, such as `latest_downloadable`, `required_release`, or `customer_pinned`.
+
+1. Run the same request without `dryRun` to delete the bundles:
+
+   ```bash
+   replicated api post /v3/app/APP_ID/channel/CHANNEL_ID/releases/airgap/delete \
+     --body '{"releasedBefore": "2026-01-01T00:00:00Z"}'
+   ```
+
+   The response lists the deleted bundles in `deleted` and any bundles that weren't deleted in `skipped`. Deleting a bundle that is already deleted succeeds, so you can safely retry a request.
+
 ## Demote a release
 
 A channel release can be demoted from a channel. When a channel release is demoted, the release is no longer available for download, but is not withdrawn from environments where it was already downloaded or installed. For more information, see [Demotion](/vendor/releases-about#demotion) in _About Channels and Releases_.

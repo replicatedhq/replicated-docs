@@ -18,7 +18,7 @@ This section provides an introduction to the Replicated Platform features that s
 
 Air gap bundles contain the images needed to install and run a single release of your application in environments without outbound internet access. For Embedded Cluster installations, the air gap bundle also includes assets needed to install the infrastructure, including the Embedded Cluster installer, k0s, and any Helm extensions.
 
-You need to build an air gap bundle for each release that will be installed in an air-gapped environment. You can build and download air gap bundles from a channel's **Release History** page. You can also enable the **Automatically create airgap builds for newly promoted releases in this channel** setting for each channel. This avoids having to manually build the air gap bundle.
+You need to build an air gap bundle for each release that will be installed in an air-gapped environment. You can build and download air gap bundles from a channel's **Release History** page. You can also enable the **Automatically create airgap builds for newly promoted releases in this channel** setting for each channel. This avoids having to manually build the air gap bundle. To reduce storage, you can delete bundles for older releases that customers no longer need. See [Delete air gap bundles](/vendor/releases-creating-releases#delete-airgap).
 
 The following shows an example of the **Release History** page for a channel:
 

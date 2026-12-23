@@ -89,7 +89,7 @@ Grants the holder permission to update a release on the specified channel of the
 
 ### kots/app/[:appid]/channel/[:channelid]/releases/airgap
 
-Grants the holder permission to trigger airgap builds for the specified channel.
+Grants the holder permission to trigger airgap builds and delete air gap bundles for the specified channel.
 
 ### kots/app/[:appid]/channel/[:channelid]/releases/airgap/download-url
 
