@@ -52,7 +52,7 @@ How you deliver the Redactor resource depends on how customers install your appl
 
 With `kubectl support-bundle` v0.135.0 or later, you can skip built-in redactors for files you have reviewed for sensitive data. The files stay in the bundle, and matching custom redactors still run. If no custom rule matches, the file contents remain unchanged.
 
-Embedded Cluster supports `excludeFiles` starting in versions 2.20.5 (v2) and 3.25.3 (v3). To apply exclusions in the KOTS Admin Console, use KOTS v1.134.8 or later. This requirement also applies to the KOTS add-on for kURL.
+Embedded Cluster supports `excludeFiles` starting in versions 2.20.5 (v2) and 3.25.3 (v3). To apply exclusions in the KOTS Admin Console, use KOTS v1.134.8 or later. This requirement also applies to the KOTS add-on for kURL. The KOTS v1.134.8 add-on requires kURL v2026.12.21-0 or later.
 
 Add `builtinRedactors` to the `spec` of your Redactor. Use paths relative to the bundle root. This example skips built-in redactors for `.log` files in `myapp/loki-export/` and keeps them enabled in subdirectories.
 
