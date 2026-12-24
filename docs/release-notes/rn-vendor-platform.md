@@ -9,6 +9,12 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.23-11<span data-release-version="v2026.12.23-11" />
+
+Released on December 23, 2026
+
+### Bug Fixes {#bug-fixes-v2026-12-23-11}
+* Fixed Enterprise Portal pages scrolling sideways in narrow windows when a page shows a long command, and the header letting scrolled content show through in light mode.
 ## v2026.12.22-11<span data-release-version="v2026.12.22-11" />
 
 Released on December 22, 2026
