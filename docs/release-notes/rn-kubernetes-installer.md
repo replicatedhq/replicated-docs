@@ -9,6 +9,13 @@ pagination_prev: null
 This topic contains release notes for the [Replicated kURL](/vendor/kurl-about) installer. The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.23-0<span data-release-version="v2026.12.23-0" />
+
+Released on December 23, 2026
+
+### Improvements {#improvements-v2026-12-23-0}
+* Updates Troubleshoot from v0.135.1 to v0.135.2 for kURL host preflight checks.
+
 ## v2026.12.21-0<span data-release-version="v2026.12.21-0" />
 
 Released on December 21, 2026

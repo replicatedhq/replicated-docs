@@ -32,6 +32,18 @@ Support for Kubernetes: 1.35, 1.36, and 1.37
 
 ### Bug Fixes {#bug-fixes-1-134-9}
 * Fixed an issue that re-enabled upload checksums when you saved Other S3 snapshot settings. To disable checksums, run `kubectl kots velero configure-other-s3` with `--disable-checksums`.
+
+## 1.134.8<span data-release-version="v1.134.8" />
+
+Released on December 22, 2026
+
+Support for Kubernetes: 1.35, 1.36, and 1.37
+
+### Improvements {#improvements-1-134-8}
+* Updates Troubleshoot to v0.135.2 for application preflight checks and support bundles.
+* In `v1beta3` preflight specs, the PostgreSQL collector can [read a connection URI from a Secret](/vendor/preflight-defining#postgres-uri).
+* When collecting support bundles, the Admin Console can [skip built-in redactors for selected files](/reference/custom-resource-redactor#exclude-files). The files stay in the bundle, and matching custom redactors still run.
+
 ## 1.134.7<span data-release-version="v1.134.7" />
 
 Released on December 17, 2026
