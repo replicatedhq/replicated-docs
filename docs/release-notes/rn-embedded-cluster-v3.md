@@ -12,6 +12,31 @@ Additionally, these release notes list the versions of Kubernetes that are avail
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
 
+## 3.25.4<span data-release-version="3.25.4" />
+
+Released on December 24, 2026
+
+<table>
+  <tr>
+    <th>Version</th>
+    <td id="center">3.25.4+k8s-1.37</td>
+    <td id="center">3.25.4+k8s-1.36</td>
+    <td id="center">3.25.4+k8s-1.35</td>
+  </tr>
+  <tr>
+    <th>Kubernetes Version</th>
+    <td id="center">1.37.1</td>
+    <td id="center">1.36.5</td>
+    <td id="center">1.35.8</td>
+  </tr>
+</table>
+### Improvements {#improvements-3-25-4}
+* Updates the SeaweedFS Helm chart to 4.59.0 (SeaweedFS 4.59), the OpenEBS Helm chart to 4.6.2, and the bundled registry to 3.1.2.
+
+### Bug Fixes {#bug-fixes-3-25-4}
+* Select **Disable S3 checksums** in Disaster Recovery or the restore wizard if your S3-compatible storage rejects uploads with checksums.
+* Fixed a bug where application preflights ran on the host instead of inside the Kubernetes cluster.
+
 ## 3.25.3<span data-release-version="3.25.3" />
 
 Released on December 23, 2026
