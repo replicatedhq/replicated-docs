@@ -319,6 +319,74 @@ If the command reports that the previous upgrade failed, or that it stopped on f
 
 If the error reports a cgroup v2 requirement failure, switch the affected host to cgroup v2 and reboot. In Embedded Cluster 3.21.0 and later, this check can't be bypassed, including with `--ignore-host-preflights`, and the upgrade stops before the `Continue anyway?` prompt. Other host preflight failures can still be bypassed at that prompt, or with `--ignore-host-preflights` in a headless upgrade. In earlier v3 releases, the user can bypass the cgroup v2 failure with **Continue Anyway** in the upgrade wizard, but Kubernetes 1.35 and later still won't run on cgroup v1. Check every node with [`install run-preflights`](embedded-host-preflights#check-v2-node) before starting the upgrade. See [cgroup v2](installing-embedded-requirements#cgroup-v2) in _Embedded Cluster installation requirements_.
 
+### PersistentVolumes stay `Released` after their claims are deleted {#openebs-released-pv}
+
+#### Symptom
+
+After a PersistentVolumeClaim (PVC) that uses the `openebs-hostpath` storage class is deleted, its PersistentVolume (PV) stays in the `Released` state instead of being removed. The volume's folder and its data stay on the node's disk. New volumes are still created as expected, so the problem often shows up only as disk usage that keeps growing.
+
+To confirm, list the `Released` volumes for the storage class:
+
+```bash
+kubectl get pv -o custom-columns=NAME:.metadata.name,SC:.spec.storageClassName,POLICY:.spec.persistentVolumeReclaimPolicy,STATUS:.status.phase | grep openebs-hostpath | grep Delete | grep Released
+```
+
+Then check for failed deletes:
+
+```bash
+kubectl get events -A --field-selector reason=VolumeFailedDelete
+```
+
+On an affected cluster, the events report that a `cleanup-pvc-*` pod has failed. These pods run in the `openebs` namespace and exit within a few seconds.
+
+#### Cause
+
+Embedded Cluster 3.18.0-beta.1 through 3.25.1 include an OpenEBS helper image that can't run the command that the OpenEBS provisioner uses to remove a volume's folder. The cleanup pod fails, so the provisioner leaves the PV `Released` and retries the delete later.
+
+#### Solution
+
+Upgrade to Embedded Cluster 3.25.2 or later. After the upgrade, the provisioner's next retry deletes the `Released` volumes and their folders. You don't need to clean them up by hand.
+
+If a node is running out of disk space before you can upgrade, you can delete the `Released` volumes by hand.
+
+:::important
+Deleting a volume's folder removes its data permanently. Before you continue, confirm with the customer that no one needs the data in the volumes.
+:::
+
+For each `openebs-hostpath` PV in the `Released` state with a reclaim policy of `Delete`:
+
+1. Access the cluster. For more information about accessing the cluster, see [Access the cluster](#access-the-cluster) in this document.
+
+1. Print the volume's folder and the hostname of the node that holds it:
+
+    ```bash
+    kubectl get pv PV_NAME -o jsonpath='{.spec.local.path}{" "}{.spec.nodeAffinity.required.nodeSelectorTerms[0].matchExpressions[0].values[0]}{"\n"}'
+    ```
+
+    Where `PV_NAME` is the name of the PV.
+
+    The folder has the same name as the PV and is in the `openebs-local` directory in the Embedded Cluster data directory. If the command doesn't print a folder, or the folder isn't in `openebs-local`, stop. These steps don't apply to that PV.
+
+1. Set the PV's reclaim policy to `Retain` so that the provisioner stops trying to delete it:
+
+    ```bash
+    kubectl patch pv PV_NAME -p '{"spec":{"persistentVolumeReclaimPolicy":"Retain"}}'
+    ```
+
+1. SSH into the node from step 2, and remove the folder:
+
+    ```bash
+    sudo test -d PATH && sudo rm -r PATH
+    ```
+
+    Where `PATH` is the folder from step 2.
+
+1. Delete the PV:
+
+    ```bash
+    kubectl delete pv PV_NAME
+    ```
+
 ### Security scanners report vulnerabilities in images from earlier versions {#old-images}
 
 #### Symptom
