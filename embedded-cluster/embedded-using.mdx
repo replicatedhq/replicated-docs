@@ -248,6 +248,14 @@ Embedded Cluster includes its preflight runner image in the air gap bundle. The 
 
 If your Helm charts do not already include those images, add them to the `additionalImages` field of the [Application custom resource](/reference/custom-resource-application). For example, if your `runPod` collector uses the Troubleshoot image, add the following:
 
+```yaml
+apiVersion: kots.io/v1beta1
+kind: Application
+metadata:
+  name: my-app
+spec:
+  additionalImages:
+    - proxy.replicated.com/library/troubleshoot:0.134.4
 ```
 
 For more information, see [Define Additional Images](/vendor/operator-defining-additional-images).
