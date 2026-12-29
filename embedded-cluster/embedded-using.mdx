@@ -186,14 +186,14 @@ If the chart's `values.yaml` has `gpu.enabled: false` and the customer has not o
 
 ### Run connectivity checks inside the cluster {#in-cluster-collectors}
 
-Embedded Cluster X.Y.Z and later run application preflight checks in a temporary Pod in the application namespace. You can use the `http`, `postgres`, `mysql`, `mssql`, `redis`, and `clickhouse` collectors directly to check connectivity from inside the cluster. Host preflight checks still run on the host. For Helm CLI installations, preflight checks run wherever the user runs the preflight plugin, so a check that uses a Kubernetes Service name can fail there.
+Embedded Cluster 3.25.4 and later run application preflight checks in a temporary Pod in the application namespace. You can use the `http`, `postgres`, `mysql`, `mssql`, `redis`, and `clickhouse` collectors directly to check connectivity from inside the cluster. Host preflight checks still run on the host. For Helm CLI installations, preflight checks run wherever the user runs the preflight plugin, so a check that uses a Kubernetes Service name can fail there.
 
 For example, suppose a Service named `my-service` in the `my-namespace` namespace listens on port 3000. An `http` collector can use `http://my-service.my-namespace.svc:3000`. Include `.svc` so that the request is not sent through an HTTP proxy in installations that use one. Application preflights run before Embedded Cluster installs the application charts, so a new installation cannot check a Service that those charts will create.
 
 If a check needs a credential from a Kubernetes Secret, you can still use `runPod` with `env.valueFrom.secretKeyRef`. For more information, see [Use a credential in a preflight check](/vendor/preflight-defining#credentials) in _Define preflight checks_.
 
 <details>
-<summary>Run connectivity checks in a Pod in Embedded Cluster v3 versions earlier than X.Y.Z</summary>
+<summary>Run connectivity checks in a Pod in Embedded Cluster v3 versions earlier than 3.25.4</summary>
 
 In these versions, application preflight checks run on the host. A database might be reachable from the host even when Pods cannot reach it, and the host might not resolve Kubernetes Service names.
 
