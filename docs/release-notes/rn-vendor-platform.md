@@ -9,6 +9,12 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2026.12.29-3<span data-release-version="v2026.12.29-3" />
+
+Released on December 29, 2026
+
+### Improvements {#improvements-v2026-12-29-3}
+* Adds a warning when promoting an EC v3 release without host preflights to a channel with custom kURL checks.
 ## v2026.12.23-11<span data-release-version="v2026.12.23-11" />
 
 Released on December 23, 2026
