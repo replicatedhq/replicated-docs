@@ -15,6 +15,24 @@ Released on December 29, 2026
 
 ### Bug Fixes {#bug-fixes-v2026-12-29-8}
 * Fixed expired Enterprise Portal invite links still being accepted; an expired invite link now offers to send a new one.
+## v2026.12.29-4<span data-release-version="v2026.12.29-4" />
+
+Released on December 29, 2026
+
+### Improvements {#improvements-v2026-12-29-4}
+* Clearer GitHub connection text on the Enterprise Portal Content tab.
+## v2026.12.29-3<span data-release-version="v2026.12.29-3" />
+
+Released on December 29, 2026
+
+### Improvements {#improvements-v2026-12-29-3}
+* Adds a warning when promoting an EC v3 release without host preflights to a channel with custom kURL checks.
+## v2026.12.29-1<span data-release-version="v2026.12.29-1" />
+
+Released on December 29, 2026
+
+### Bug Fixes {#bug-fixes-v2026-12-29-1}
+* Fixed the “Buy Additional Credits” link in Compatibility Matrix low-credit emails so it opens the Overview page where you can buy credits.
 ## v2026.12.23-11<span data-release-version="v2026.12.23-11" />
 
 Released on December 23, 2026
