@@ -1,0 +1,21 @@
+docs/reference/custom-resource-redactor.md
+  s_1666be699b84a8::t_36b67873d95a5d 55
+docs/vendor/preflight-defining.mdx
+  s_1666be699b84a8::t_699528dc070a96 156
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e57c083a05af3071ae35a33eec1400c19ca6df04",
+  "prompts": {},
+  "sessions": {
+    "s_1666be699b84a8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a260c7-5148-79e3-babf-64b3bdf6fedd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mikhail Swift <mikhail@replicated.com>"
+    }
+  }
+}

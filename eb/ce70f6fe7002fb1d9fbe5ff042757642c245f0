@@ -1,0 +1,25 @@
+docs/vendor/releases-about.mdx
+  s_fc559928eb0eda::t_19d0ce87051ce1 114-115
+docs/vendor/releases-creating-releases.mdx
+  s_fc559928eb0eda::t_1a601e07d4a377 179-232
+docs/vendor/replicated-onboarding-air-gap.mdx
+  s_fc559928eb0eda::t_acbafd683597ab 21
+docs/vendor/team-management-rbac-resource-names.md
+  s_fc559928eb0eda::t_b8c5cdd1a10d64 92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ebce70f6fe7002fb1d9fbe5ff042757642c245f0",
+  "prompts": {},
+  "sessions": {
+    "s_fc559928eb0eda": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_fc559928eb0eda",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

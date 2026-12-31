@@ -1,0 +1,26 @@
+embedded-cluster/embedded-using.mdx
+  s_68e017a57386b1::t_0a59e72c10a109 189,193,196,247
+  s_68e017a57386b1::t_b355556eb70fb6 192,194-195,197-198,243,249,258
+  s_68e017a57386b1::t_ab6a6ca762aefd 191
+  s_68e017a57386b1::t_d333ca201b97c3 190,244
+docs/vendor/preflight-defining.mdx
+  s_68e017a57386b1::t_a9d00af65c6a74 114
+embedded-cluster/embedded-v3-migrate.mdx
+  s_68e017a57386b1::t_0a59e72c10a109 118-119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2140ce0dc5779163ca72b6619c49b14567417ec0",
+  "prompts": {},
+  "sessions": {
+    "s_68e017a57386b1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29964-fe42-7ff2-9c44-3f415d5de90d",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": null
+    }
+  }
+}

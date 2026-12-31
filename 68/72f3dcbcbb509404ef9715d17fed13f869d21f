@@ -1,0 +1,19 @@
+docs/release-notes/rn-vendor-platform.md
+  s_f14e4020cfbb82::t_9675e67ccfbc34 17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6872f3dcbcbb509404ef9715d17fed13f869d21f",
+  "prompts": {},
+  "sessions": {
+    "s_f14e4020cfbb82": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_f14e4020cfbb82",
+        "model": "unknown"
+      },
+      "human_author": "Amber Alston <amber@replicated.com>"
+    }
+  }
+}

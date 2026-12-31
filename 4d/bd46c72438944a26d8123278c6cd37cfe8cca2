@@ -1,0 +1,22 @@
+docs/partials/preflights/_collector-credentials-warning.mdx
+  s_1666be699b84a8::t_e84d9c4125892f 6
+docs/reference/custom-resource-redactor.md
+  s_1666be699b84a8::t_d44e2d61e56d2d 72
+  s_1666be699b84a8::t_e84d9c4125892f 58-65,68-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4dbd46c72438944a26d8123278c6cd37cfe8cca2",
+  "prompts": {},
+  "sessions": {
+    "s_1666be699b84a8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a260c7-5148-79e3-babf-64b3bdf6fedd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mikhail Swift <mikhail@replicated.com>"
+    }
+  }
+}
