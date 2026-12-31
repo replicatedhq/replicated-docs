@@ -15,6 +15,12 @@ Released on December 31, 2026
 
 ### Bug Fixes {#bug-fixes-v2026-12-31-11}
 * Fixed an issue where scheduled image scans could keep using an old registry token after being rotated it in the Vendor Portal.
+## v2026.12.31-10<span data-release-version="v2026.12.31-10" />
+
+Released on December 31, 2026
+
+### Bug Fixes {#bug-fixes-v2026-12-31-10}
+* The Enterprise Portal's Release History shows air gap build status only to customers whose license supports air gap, and shows failed builds as "Bundle not available" instead of "Failed".
 ## v2026.12.29-9<span data-release-version="v2026.12.29-9" />
 
 Released on December 29, 2026
