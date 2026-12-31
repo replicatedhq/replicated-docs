@@ -12,6 +12,27 @@ Additionally, these release notes list the versions of Kubernetes that are avail
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
 
+## 3.25.5<span data-release-version="3.25.5" />
+
+Released on December 31, 2026
+
+<table>
+  <tr>
+    <th>Version</th>
+    <td id="center">3.25.5+k8s-1.37</td>
+    <td id="center">3.25.5+k8s-1.36</td>
+    <td id="center">3.25.5+k8s-1.35</td>
+  </tr>
+  <tr>
+    <th>Kubernetes Version</th>
+    <td id="center">1.37.1</td>
+    <td id="center">1.36.5</td>
+    <td id="center">1.35.8</td>
+  </tr>
+</table>
+### Bug Fixes {#bug-fixes-3-25-5}
+* Embedded Cluster now stores authenticated proxy URLs for the Replicated SDK in a Kubernetes Secret.
+
 ## 3.25.4<span data-release-version="3.25.4" />
 
 Released on December 24, 2026
