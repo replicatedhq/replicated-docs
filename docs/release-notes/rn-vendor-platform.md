@@ -9,6 +9,12 @@ pagination_prev: null
 This topic contains release notes for the Replicated Vendor Platform, which includes the [Vendor Portal](/vendor/vendor-portal-creating-account), the [Replicated CLI](/reference/replicated-cli-installing), and [Compatibility Matrix](/vendor/testing-about). The release notes list new features, improvements, bug fixes, known issues, and breaking changes.
 
 <!--RELEASE_NOTES_PLACEHOLDER-->
+## v2027.01.01-2<span data-release-version="v2027.01.01-2" />
+
+Released on January 1, 2027
+
+### Bug Fixes {#bug-fixes-v2027-01-01-2}
+* Fixed an issue where customers with expired test licenses could still be counted in D1 search results after automatic deletion.
 ## v2026.12.31-11<span data-release-version="v2026.12.31-11" />
 
 Released on December 31, 2026
