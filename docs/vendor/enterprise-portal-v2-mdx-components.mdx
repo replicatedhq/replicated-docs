@@ -452,7 +452,16 @@ Displays release notes for the target update version. No props.
 
 ### `<ReleaseHistory />`
 
-Renders a release history timeline customers can browse, with version details and release notes. For air gap releases, each entry shows a build status badge (Ready, Building, Failed, or Not built). Props: `limit` (optional, max number of releases to show).
+Renders a release history timeline customers can browse, with version details and release notes. Props: `limit` (optional, max number of releases to show).
+
+If the customer's license supports air gap, each release also shows the status of its air gap bundle:
+
+* **Ready**: The bundle is available.
+* **Queued** or **Building**: The bundle is waiting to build, or is building.
+* **Bundle not available**: The bundle failed to build, or it was deleted. To see why a build failed, go to the channel's **Release history** page in the Vendor Portal.
+* **No air gap**: The release does not have an air gap bundle because none was requested.
+
+Customers whose license does not support air gap do not see this column.
 
 ### `<SupportBundleUpload />`
 
